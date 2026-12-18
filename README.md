@@ -1,5 +1,5 @@
 # project#1
-Electronic Device Management and IT Support System for the Back Office
+Back Office IT Support System
 
 ## Description
 Choose a new project idea, define clearly what it is for and what it does, then set up its codebase following the SDLC (Software Development Life Cycle) structure. The goal is to practice thinking before building: anyone who opens the repository should understand the project's purpose, scope and progress without asking for a verbal explanation.
