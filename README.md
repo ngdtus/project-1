@@ -1,36 +1,33 @@
-# project#1
-Back Office IT Support System
+# Back Office IT Support System
 
-## Description
-Choose a new project idea, define clearly what it is for and what it does, then set up its codebase following the SDLC (Software Development Life Cycle) structure. The goal is to practice thinking before building: anyone who opens the repository should understand the project's purpose, scope and progress without asking for a verbal explanation.
+## Objective
 
-Requirements
- Choose a small, realistic problem from a real business or everyday domain, such as booking, inventory, learning, finance or internal tools. The project must be finishable by one intern, but complete enough to include data, user actions and a result.
+Hệ thống hỗ trợ IT nội bộ giúp nhân viên Back Office tra cứu hướng dẫn sử dụng thiết bị, gửi và theo dõi yêu cầu bằng tài khoản hoặc mã ticket. Đội ngũ IT quản lý tập trung các yêu cầu, danh sách thiết bị, vị trí và nhu cầu bảo trì nhằm giảm gián đoạn công việc.
 
-Write docs/00.Objective.md
-Problem statement: who has the problem, what it is, and why it matters.
-Objective: one to three sentences on what the project achieves.
-Target users: who uses the system and their main goals.
-Scope: what is in and what is out.
-Feature list: a table with Feature ID (F-01, F-02, …), Feature Name, Description, Priority (Must / Should / Could) and Scope (Core / Supporting / Optional).
+## Scope
 
-prj1/
-├── docs/
-│   ├── 00.Objective.md
-│   ├── 01.Analysis/
-│   │   ├── F-01_Login_Logout.md
-│   │   └── F-02_Feature_Name.md
-│   ├── 02.Design/          # Wireframes, ERD, API contract, Mermaid diagrams
-│   ├── 03.Testing/         # Test cases and test results per feature
-│   └── 04.Deployment/      # Environment setup and deployment guide
-├── src/                    # Source code
-├── .gitattributes
-└── README.md               # Project name, objective summary, how to run, status
-Complete 00.Objective.md and 01.Analysis/ in this task. The other folders are created now and filled in the next phases.
-Work on a feature branch and open a pull request for review.
+- **Core:** Gửi, theo dõi, xử lý và xác nhận yêu cầu hỗ trợ IT; tra cứu hướng dẫn sử dụng và khắc phục sự cố; quản lý danh sách thiết bị, vị trí và nhu cầu bảo trì; gửi và tra cứu ticket không cần đăng nhập.
+- **Supporting:** Đăng nhập và phân quyền.
+- **Additional:** Trao đổi trên ticket và dashboard thống kê nếu thời gian cho phép.
 
-Deliverables
+Hệ thống phục vụ Back Office Employee (có hoặc không có tài khoản) và IT Support. MVP gồm 9 trong tổng số 11 tính năng.
 
-Repository link with the structure above
-00.Objective.md with the full feature list
-One analysis file for each feature in 01.Analysis/
+## Project Status
+
+| SDLC Phase | Status |
+| --- | --- |
+| Objective & Scope | Completed |
+| Feature Analysis | Pending |
+| Design | Pending |
+| Implementation | Pending |
+| Testing | Pending |
+| Deployment | Pending |
+
+## How to Run
+
+Dự án đang ở giai đoạn chuẩn bị phân tích yêu cầu, chưa có mã nguồn thực thi. Hướng dẫn cài đặt và chạy hệ thống sẽ được bổ sung khi hoàn thành triển khai.
+
+## Documentation
+
+- [Assignment Requirements](docs/input/Assignment.Requirements.md)
+- [Project Objective and Feature List](docs/00.Objective.md)
