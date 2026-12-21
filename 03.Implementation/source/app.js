@@ -1,13 +1,14 @@
 ﻿const $ = id => document.getElementById(id);
 const safe = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const badge = value => `<span class="badge ${safe(value.toLowerCase().replaceAll(' ', '-'))}">${safe(value)}</span>`;
-const catalog = [{"id":"D-01","group":"Computer","section":"Computer","name":"Laptop","vi":"Máy tính xách tay","source":"Layout","support":"Hướng dẫn sử dụng, khởi động, hiệu năng, pin, sạc, kết nối mạng."},{"id":"D-02","group":"Computer","section":"Computer","name":"Mac mini / Desktop PC","vi":"Máy tính để bàn (Mac mini/PC)","source":"Layout (Mac mini)","support":"Thiết lập máy, kết nối màn hình, bàn phím, chuột, ứng dụng và sự cố hệ điều hành."},{"id":"D-03","group":"Peripheral","section":"Peripheral","name":"Monitor","vi":"Màn hình máy tính","source":"Illustrated","support":"Chọn nguồn tín hiệu, cài đặt độ phân giải, lỗi hiển thị."},{"id":"D-04","group":"Peripheral","section":"Input \u0026 Audio","name":"Keyboard","vi":"Bàn phím","source":"Reference","support":"Ghép nối, cấu hình ngôn ngữ, lỗi phím."},{"id":"D-05","group":"Peripheral","section":"Input \u0026 Audio","name":"Mouse","vi":"Chuột","source":"Reference","support":"Ghép nối, lỗi con trỏ hoặc con lăn."},{"id":"D-06","group":"Peripheral","section":"Peripheral","name":"Docking Station / USB Hub","vi":"Đế kết nối / bộ chia USB","source":"Reference","support":"Kết nối màn hình và thiết bị ngoại vi."},{"id":"D-07","group":"Peripheral","section":"Input \u0026 Audio","name":"Webcam","vi":"Camera máy tính","source":"Reference","support":"Chọn camera, cấp quyền và lỗi hình ảnh."},{"id":"D-08","group":"Peripheral","section":"Input \u0026 Audio","name":"Headset / Microphone","vi":"Tai nghe / micro","source":"Reference","support":"Ghép nối, chọn thiết bị âm thanh, lỗi thu phát âm thanh."},{"id":"D-09","group":"Peripheral","section":"Power \u0026 Cabling","name":"Charger / Power Adapter","vi":"Bộ sạc / bộ nguồn","source":"Reference","support":"Sạc pin, cấp nguồn, lỗi kết nối."},{"id":"D-10","group":"Peripheral","section":"Peripheral","name":"External Storage","vi":"USB / ổ lưu trữ di động","source":"Reference","support":"Nhận diện thiết bị và truy cập tệp."},{"id":"D-11","group":"Printing \u0026 Scanning","section":"Printing \u0026 Scanning","name":"Printer","vi":"Máy in","source":"Reference","support":"Cài đặt máy in, lệnh in, kẹt giấy, kết nối."},{"id":"D-12","group":"Printing \u0026 Scanning","section":"Printing \u0026 Scanning","name":"Multifunction Printer (MFP)","vi":"Máy in đa chức năng","source":"Reference","support":"In, quét, sao chép và kết nối mạng."},{"id":"D-13","group":"Printing \u0026 Scanning","section":"Printing \u0026 Scanning","name":"Scanner","vi":"Máy quét","source":"Reference","support":"Thiết lập quét và lưu tệp."},{"id":"D-14","group":"Printing \u0026 Scanning","section":"Printing \u0026 Scanning","name":"Photocopier","vi":"Máy photocopy","source":"Reference","support":"Hướng dẫn sao chép và in qua mạng."},{"id":"D-15","group":"Printing \u0026 Scanning","section":"Printing \u0026 Scanning","name":"Label Printer","vi":"Máy in nhãn","source":"Reference","support":"Thiết lập mẫu nhãn và kết nối."},{"id":"D-16","group":"Meeting Equipment","section":"Meeting Equipment","name":"Projector","vi":"Máy chiếu","source":"Reference","support":"Kết nối và trình chiếu."},{"id":"D-17","group":"Meeting Equipment","section":"Meeting Equipment","name":"TV / Meeting Room Display","vi":"TV / màn hình phòng họp","source":"Layout","support":"Bật màn hình, chọn đầu vào, lỗi hiển thị và âm thanh."},{"id":"D-18","group":"Meeting Equipment","section":"Meeting Equipment","name":"Video Conferencing Camera","vi":"Camera hội nghị","source":"Reference","support":"Thiết lập cuộc họp, chọn camera và lỗi hình ảnh."},{"id":"D-19","group":"Meeting Equipment","section":"Meeting Equipment","name":"Conference Speakerphone","vi":"Loa và micro hội nghị","source":"Reference","support":"Chọn thiết bị âm thanh và lỗi thu phát."},{"id":"D-20","group":"Meeting Equipment","section":"Meeting Equipment","name":"IP Phone","vi":"Điện thoại IP","source":"Reference","support":"Cấu hình, lỗi cuộc gọi và kết nối."},{"id":"D-21","group":"Mobile Device","section":"Mobile Device","name":"Tablet / iPad","vi":"Máy tính bảng (iPad)","source":"Layout","support":"Preview nội dung, kết nối Wi-Fi, ứng dụng, hiển thị và đồng bộ."},{"id":"D-22","group":"Network Equipment","section":"Network Equipment","name":"Wi-Fi Access Point","vi":"Điểm truy cập Wi-Fi","source":"Reference","support":"Tín hiệu yếu, mất hoặc gián đoạn kết nối."},{"id":"D-23","group":"Network Equipment","section":"Network Equipment","name":"Router","vi":"Bộ định tuyến","source":"Reference","support":"Sự cố kết nối Internet và mạng nội bộ."},{"id":"D-24","group":"Network Equipment","section":"Network Equipment","name":"Network Switch","vi":"Bộ chuyển mạch","source":"Reference","support":"Mất kết nối mạng có dây."},{"id":"D-25","group":"Network Equipment","section":"Network Equipment","name":"Network Adapter","vi":"Bộ chuyển đổi mạng","source":"Reference","support":"Lỗi nhận diện Ethernet hoặc Wi-Fi."},{"id":"D-26","group":"Peripheral","section":"Power \u0026 Cabling","name":"Connection Cable","vi":"Cáp HDMI, USB-C, Ethernet","source":"Reference","support":"Kiểm tra kết nối, lỗi tín hiệu và tương thích."},{"id":"D-27","group":"Peripheral","section":"Power \u0026 Cabling","name":"UPS","vi":"Bộ lưu điện","source":"Reference","support":"Cảnh báo nguồn và gián đoạn cấp điện cho thiết bị."},{"id":"D-28","group":"Meeting Equipment","section":"Meeting Equipment","name":"Screen Sharing Device","vi":"Thiết bị chia sẻ màn hình","source":"Layout","support":"Hướng dẫn kết nối, chia sẻ hoặc dừng chia sẻ màn hình, lỗi trình chiếu."},{"id":"D-29","group":"Mobile Device","section":"Mobile Device","name":"Company Smartphone","vi":"Điện thoại công ty","source":"Reference","support":"Kết nối Wi-Fi và cấu hình ứng dụng công việc."}];
-const devices = [["EQ-001","Mac mini - Workspace 01","BO-WS-01","Unknown","Unknown","D-02","","",""],["EQ-002","Monitor - Workspace 01","BO-WS-01","Unknown","Unknown","D-03","","",""],["EQ-003","iPad Preview - Workspace 01","BO-WS-01","Unknown","Unknown","D-21","","",""],["EQ-004","Laptop - Workspace 02","BO-WS-02","Unknown","Unknown","D-01","","",""],["EQ-005","Laptop - Workspace 03","BO-WS-03","Unknown","Unknown","D-01","","",""],["EQ-006","TV / Display - Meeting Room","BO-MR-01","Unknown","Unknown","D-17","","",""],["EQ-007","Screen Sharing Device - Meeting Room","BO-MR-01","Unknown","Unknown","D-28","","",""]];
+const catalog = [{"id":"D-01","group":"Computer","section":"Computer","name":"Laptop","vi":"Máy tính xách tay","source":"Layout","support":"Hướng dẫn sử dụng, khởi động, hiệu năng, pin, sạc, kết nối mạng."},{"id":"D-02","group":"Computer","section":"Computer","name":"Mac mini","vi":"Máy tính Mac mini","source":"Layout","support":"Thiết lập máy, kết nối màn hình, bàn phím, chuột, ứng dụng và sự cố hệ điều hành."},{"id":"D-03","group":"Peripheral","section":"Peripheral","name":"Monitor","vi":"Màn hình máy tính rời","source":"Reference","support":"Chọn nguồn tín hiệu, cài đặt độ phân giải, lỗi hiển thị."},{"id":"D-04","group":"Peripheral","section":"Input \u0026 Audio","name":"Keyboard","vi":"Bàn phím","source":"Reference","support":"Ghép nối, cấu hình ngôn ngữ, lỗi phím."},{"id":"D-05","group":"Peripheral","section":"Input \u0026 Audio","name":"Mouse","vi":"Chuột","source":"Reference","support":"Ghép nối, lỗi con trỏ hoặc con lăn."},{"id":"D-06","group":"Peripheral","section":"Peripheral","name":"Docking Station / USB Hub","vi":"Đế kết nối / bộ chia USB","source":"Reference","support":"Kết nối màn hình và thiết bị ngoại vi."},{"id":"D-07","group":"Peripheral","section":"Input \u0026 Audio","name":"Webcam","vi":"Camera máy tính","source":"Reference","support":"Chọn camera, cấp quyền và lỗi hình ảnh."},{"id":"D-08","group":"Peripheral","section":"Input \u0026 Audio","name":"Headset / Microphone","vi":"Tai nghe / micro","source":"Reference","support":"Ghép nối, chọn thiết bị âm thanh, lỗi thu phát âm thanh."},{"id":"D-09","group":"Peripheral","section":"Power \u0026 Cabling","name":"Charger / Power Adapter","vi":"Bộ sạc / bộ nguồn","source":"Reference","support":"Sạc pin, cấp nguồn, lỗi kết nối."},{"id":"D-10","group":"Peripheral","section":"Peripheral","name":"External Storage","vi":"USB / ổ lưu trữ di động","source":"Reference","support":"Nhận diện thiết bị và truy cập tệp."},{"id":"D-11","group":"Printing \u0026 Scanning","section":"Printing \u0026 Scanning","name":"Printer","vi":"Máy in","source":"Layout","support":"Cài đặt máy in, lệnh in, kẹt giấy, kết nối."},{"id":"D-12","group":"Printing \u0026 Scanning","section":"Printing \u0026 Scanning","name":"Multifunction Printer (MFP)","vi":"Máy in đa chức năng","source":"Reference","support":"In, quét, sao chép và kết nối mạng."},{"id":"D-13","group":"Printing \u0026 Scanning","section":"Printing \u0026 Scanning","name":"Scanner","vi":"Máy quét","source":"Layout","support":"Thiết lập quét và lưu tệp."},{"id":"D-14","group":"Printing \u0026 Scanning","section":"Printing \u0026 Scanning","name":"Photocopier","vi":"Máy photocopy","source":"Reference","support":"Hướng dẫn sao chép và in qua mạng."},{"id":"D-15","group":"Printing \u0026 Scanning","section":"Printing \u0026 Scanning","name":"Label Printer","vi":"Máy in nhãn","source":"Reference","support":"Thiết lập mẫu nhãn và kết nối."},{"id":"D-16","group":"Meeting Equipment","section":"Meeting Equipment","name":"Projector","vi":"Máy chiếu","source":"Reference","support":"Kết nối và trình chiếu."},{"id":"D-17","group":"Meeting Equipment","section":"Meeting Equipment","name":"TV / Meeting Room Display","vi":"TV / màn hình phòng họp","source":"Layout","support":"Bật màn hình, chọn đầu vào, lỗi hiển thị và âm thanh."},{"id":"D-18","group":"Meeting Equipment","section":"Meeting Equipment","name":"Video Conferencing Camera","vi":"Camera hội nghị","source":"Reference","support":"Thiết lập cuộc họp, chọn camera và lỗi hình ảnh."},{"id":"D-19","group":"Meeting Equipment","section":"Meeting Equipment","name":"Conference Speakerphone","vi":"Loa và micro hội nghị","source":"Reference","support":"Chọn thiết bị âm thanh và lỗi thu phát."},{"id":"D-20","group":"Meeting Equipment","section":"Meeting Equipment","name":"IP Phone","vi":"Điện thoại IP","source":"Reference","support":"Cấu hình, lỗi cuộc gọi và kết nối."},{"id":"D-21","group":"Mobile Device","section":"Mobile Device","name":"Tablet / iPad","vi":"Máy tính bảng (iPad)","source":"Layout","support":"Preview nội dung, kết nối Wi-Fi, ứng dụng, hiển thị và đồng bộ."},{"id":"D-22","group":"Network Equipment","section":"Network Equipment","name":"Wi-Fi Access Point","vi":"Điểm truy cập Wi-Fi","source":"Reference","support":"Tín hiệu yếu, mất hoặc gián đoạn kết nối."},{"id":"D-23","group":"Network Equipment","section":"Network Equipment","name":"Router","vi":"Bộ định tuyến","source":"Reference","support":"Sự cố kết nối Internet và mạng nội bộ."},{"id":"D-24","group":"Network Equipment","section":"Network Equipment","name":"Network Switch","vi":"Bộ chuyển mạch","source":"Reference","support":"Mất kết nối mạng có dây."},{"id":"D-25","group":"Network Equipment","section":"Network Equipment","name":"Network Adapter","vi":"Bộ chuyển đổi mạng","source":"Reference","support":"Lỗi nhận diện Ethernet hoặc Wi-Fi."},{"id":"D-26","group":"Peripheral","section":"Power \u0026 Cabling","name":"Connection Cable","vi":"Cáp HDMI, USB-C, Ethernet","source":"Reference","support":"Kiểm tra kết nối, lỗi tín hiệu và tương thích."},{"id":"D-27","group":"Peripheral","section":"Power \u0026 Cabling","name":"UPS","vi":"Bộ lưu điện","source":"Reference","support":"Cảnh báo nguồn và gián đoạn cấp điện cho thiết bị."},{"id":"D-28","group":"Meeting Equipment","section":"Meeting Equipment","name":"Screen Sharing Device","vi":"Thiết bị chia sẻ màn hình","source":"Layout","support":"Hướng dẫn kết nối, chia sẻ hoặc dừng chia sẻ màn hình, lỗi trình chiếu."},{"id":"D-29","group":"Mobile Device","section":"Mobile Device","name":"Company Smartphone","vi":"Điện thoại công ty","source":"Reference","support":"Kết nối Wi-Fi và cấu hình ứng dụng công việc."},{"id":"D-30","group":"Computer","section":"Computer","name":"Desktop","vi":"Máy tính để bàn / trạm làm việc","source":"Illustrated","support":"Hỗ trợ khởi động, kết nối màn hình, thiết bị ngoại vi, mạng và ứng dụng."}];
+const initialEquipment = [["EQ-001","Mac mini - Table 2","BO-WS-02","Unknown","Unknown","D-02","","",""],["EQ-002","Desktop - Table 2 (Upper left)","BO-WS-02","Unknown","Unknown","D-30","","",""],["EQ-003","iPad - Table 1","BO-WS-01","Unknown","Unknown","D-21","","",""],["EQ-004","Laptop - Table 2 (Middle right)","BO-WS-02","Unknown","Unknown","D-01","","",""],["EQ-005","Laptop - Table 1 (Upper left)","BO-WS-01","Unknown","Unknown","D-01","","",""],["EQ-006","TV Display - Meeting Room","BO-MR-01","Unknown","Unknown","D-17","","",""],["EQ-007","Screen Sharing Device - Meeting Room","BO-MR-01","Unknown","Unknown","D-28","","",""],["EQ-008","Laptop - Table 1 (Lower right)","BO-WS-01","Unknown","Unknown","D-01","","",""],["EQ-009","Printer - Shared Workspace","BO-WS-00","Unknown","Unknown","D-11","","",""],["EQ-010","Scanner - Table 2","BO-WS-02","Unknown","Unknown","D-13","","",""],["EQ-011","Desktop - Table 1 (Upper right)","BO-WS-01","Unknown","Unknown","D-30","","",""],["EQ-012","Desktop - Table 1 (Middle left)","BO-WS-01","Unknown","Unknown","D-30","","",""],["EQ-013","Desktop - Table 1 (Lower left)","BO-WS-01","Unknown","Unknown","D-30","","",""],["EQ-014","Desktop - Table 2 (Upper right)","BO-WS-02","Unknown","Unknown","D-30","","",""],["EQ-015","Desktop - Table 2 (Middle left)","BO-WS-02","Unknown","Unknown","D-30","","",""],["EQ-016","Desktop - Table 2 (Lower left)","BO-WS-02","Unknown","Unknown","D-30","","",""],["EQ-017","Desktop - Table 2 (Lower right)","BO-WS-02","Unknown","Unknown","D-30","","",""]];
+const devices=initialEquipment.map(d=>[...d]);
 const tickets = [
   {id:'IT-1042', title:'Screen sharing not working',category:'Meeting & Presentation',device:'EQ-007',status:'In Progress',priority:'High',name:'Minh Tran',type:'Guest',code:'DEMO-7K4P',description:'The meeting room display does not show the shared screen.'},
   {id:'IT-1041', title:'Laptop cannot connect to Wi-Fi',category:'Network & Connectivity',device:'EQ-004',status:'Open',priority:'Medium',name:'Demo Employee',type:'Employee',description:'Wi-Fi disconnects during work.'},
   {id:'IT-1040', title:'iPad preview setup',category:'Device Usage',device:'EQ-003',status:'Resolved',priority:'Low',name:'Demo Employee',type:'Employee',description:'Help configuring preview mode.',resolution:'Preview setup completed. Please confirm it works.'},
-  {id:'IT-1039', title:'Monitor display settings',category:'Hardware & Peripheral',device:'EQ-002',status:'Closed',priority:'Low',name:'Demo Employee',type:'Employee',description:'Adjust display resolution.'}
+  {id:'IT-1039', title:'Desktop display settings',category:'Hardware & Peripheral',device:'EQ-002',status:'Closed',priority:'Low',name:'Demo Employee',type:'Employee',description:'Adjust display resolution.'}
 ];
 const guides = [
  ['Device Usage','Getting started with your Mac mini','Connect your monitor, keyboard and mouse.','1. Connect the Mac mini to its power supply and monitor.\n2. Connect the keyboard and mouse using the approved cable or Bluetooth connection.\n3. Power on the Mac mini and wait for the login screen.\n4. Open display settings and select the display and resolution appropriate for your setup.\n5. If the monitor or input devices are not detected, check their power and connections, then contact IT.'],
@@ -17,6 +18,7 @@ const guides = [
 ];
 const categories=['Device Usage','Hardware & Peripheral','Software & Application','Network & Connectivity','Printing & Scanning','Meeting & Presentation','Account & Access','Other'];
 const iconPaths = {
+  image: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5-5 5-2-2-6 6"/>',
   collapse: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16m8-11-3 3 3 3"/>',
   expand: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16m4-11 3 3-3 3"/>',
   printer: '<path d="M6 8V3h12v5M6 17H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6zM18 12h1"/>',
@@ -78,7 +80,7 @@ function updateSidebar(persist=false){
 }
 function toast(message){$('toast').textContent=message;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2200);}
 function modal(html){$('modal-content').innerHTML=html;if(!$('modal').open)$('modal').showModal();}
-function navigate(next){guestAccess=null;page=next==='track'&&role!=='guest'?'tickets':next;render();window.scrollTo(0,0);}
+function navigate(next){guestAccess=null;resetDraftAttachments();listPage=1;page=next==='track'&&role!=='guest'?'tickets':next;render();window.scrollTo(0,0);}
 function heading(title,subtitle,action=''){return `<div class="page-head"><div><h1>${title}</h1><p class="sub">${subtitle}</p></div>${action}</div>`;}
 function action(iconName,title,body,target,label){return `<article class="card action-card"><span class="tile-icon">${icon(iconName)}</span><h3>${title}</h3><p>${body}</p><button class="secondary" data-go="${target}">${label} ${icon("arrow")}</button></article>`;}
 const accounts = [
@@ -90,9 +92,18 @@ const statuses=['Open','In Progress','Resolved','Closed'];
 const priorities=['Unclassified','Low','Medium','High','Urgent'];
 const conditions=['Unknown','Operational','Issue Reported','Under Repair','Unavailable'];
 const maintenance=['Unknown','Not Required','Needs Maintenance'];
-const locations=['BO-WS-01','BO-WS-02','BO-WS-03','BO-MR-01','BO-CA-01'];
+const locations=['BO-WS-01','BO-WS-02','BO-WS-00','BO-MR-01','BO-ST-01','BO-CR-01','BO-CR-02'];
 const deviceSections=[...new Set(catalog.map(c=>c.section))];
-const locationNames={'BO-WS-01':'Workspace 01','BO-WS-02':'Workspace 02','BO-WS-03':'Workspace 03','BO-MR-01':'Meeting Room','BO-CA-01':'Common Area'};
+const locationNames={
+  'BO-WS-01':'Workspace · Table 1 (Right)',
+  'BO-WS-02':'Workspace · Table 2 (Left)',
+  'BO-WS-00':'Workspace · Shared Equipment',
+  'BO-MR-01':'Meeting Room',
+  'BO-ST-01':'Storage',
+  'BO-CR-01':'Corridor',
+  'BO-CR-02':'Stairs Down',
+  'BO-REVIEW':'Location needs review'
+};
 function deviceSymbol(type){
   return ({Computer:'laptop',Peripheral:'equipment','Input & Audio':'support','Power & Cabling':'wrench','Printing & Scanning':'printer','Meeting Equipment':'video','Mobile Device':'mobile','Network Equipment':'wifi'})[type?.section]||'equipment';
 }
@@ -127,19 +138,73 @@ const select=(name,list,value='',empty=null)=>`<select name="${name}">${options(
 const field=(label,name,value='',type='text',required=false)=>`<label class="field">${label}<input name="${name}" type="${type}" value="${safe(value)}" ${required?'required':''}></label>`;
 const area=(label,name,value='',required=false)=>`<label class="field">${label}<textarea name="${name}" ${required?'required':''}>${safe(value)}</textarea></label>`;
 const choose=(label,name,list,value='',empty=null)=>`<label class="field">${label}${select(name,list,value,empty)}</label>`;
-const submit=(label='Save changes')=>`<p class="error" id="form-error" role="alert"></p><div class="form-actions"><button class="primary">${label}</button></div>`;
+const submit=(label='Save changes',id='')=>`<p class="error" id="form-error" role="alert"></p><div class="form-actions"><button type="submit" class="primary" ${id?'id="'+safe(id)+'"':''}>${label}</button></div>`;
 const stamp=()=>({actor:account?.name||'Requester',at:now()});
 const key='ikigai-prototype-v2';
 const seedDate='2026-12-18T09:00:00+07:00';
 tickets.forEach((t,i)=>Object.assign(t,{owner:t.type==='Employee'?'demo.employee':null,created: new Date(Date.parse(seedDate)-i*3600000).toISOString(),updated:seedDate,history:[{at:seedDate,actor:t.name,text:'Request created'},{at:seedDate,actor:'IT Support',text:t.status}],comments:[]}));
 guides.push(['Meeting & Presentation','Connect a laptop to the meeting room TV','Choose the correct display input.','1. Turn on the meeting room display.\n2. Connect the laptop using an approved cable or the supported wireless display method.\n3. Select the matching input on the TV.\n4. Open display settings on your laptop and choose duplicate or extend.\n5. Verify the image and audio before the meeting.'],['Meeting & Presentation','Troubleshoot a blank meeting room display','Check the input and connection.','1. Check that the meeting room display is powered on.\n2. Confirm the selected input matches the connected device.\n3. Check the cable or reconnect the screen sharing device.\n4. Open your laptop display settings and check whether the external display is detected.\n5. If the screen remains blank, submit a support request with the equipment code and the steps you already tried.']);
 guides.forEach((g,i)=>g.push('Published',['D-02','D-28','D-21','D-01','D-17','D-17'][i],seedDate,'IT Support'));
+const layoutVersion='LayoutBO-2026-12-21';
+const newLayoutGuides=[
+ ['Hardware & Peripheral','Use a desktop at the workspace','Check display, power and peripherals.','1. Check that the desktop and display are powered on.\n2. Verify the display input and approved connections.\n3. Confirm that the keyboard and mouse respond.\n4. If the workstation remains unavailable, note its table, equipment code and symptoms before submitting a support request.','Published','D-30',seedDate,'IT Support'],
+ ['Printing & Scanning','Use the shared workspace printer','Connect to the printer between Table 1 and Table 2.','1. Confirm that the shared printer is powered on and has paper.\n2. Check the approved printer connection and select the correct printer in your application.\n3. Print a test page and verify the output.\n4. If the job fails, record the displayed error and contact IT; avoid opening internal printer components.','Published','D-11',seedDate,'IT Support'],
+ ['Printing & Scanning','Scan documents at Table 2','Prepare, scan and save a document.','1. Check that the scanner at Table 2 is powered on and connected.\n2. Open the approved scanning application and select the scanner.\n3. Position the document as indicated on the device, preview the scan and verify its orientation.\n4. Save the file to the approved location. If the scanner is unavailable, provide its equipment code and the error message to IT.','Published','D-13',seedDate,'IT Support']
+];
+guides.push(...newLayoutGuides);
+function migrateLayout(saved){
+  // Map the original demo identifiers to the new layout while retaining user-entered data.
+  const oldTypes=['D-02','D-03','D-21','D-01','D-01','D-17','D-28'];
+  const oldNames=[
+    ['Mac mini','Mac mini - Workspace 01'],
+    ['Monitor','Monitor - Workspace 01'],
+    ['iPad Preview','iPad Preview - Workspace 01'],
+    ['Laptop','Laptop - Workspace 02'],
+    ['Laptop','Laptop - Workspace 03'],
+    ['TV / Display','TV / Display - Meeting Room'],
+    ['Screen Sharing Device','Screen Sharing Device - Meeting Room']
+  ];
+  const existing=saved.devices.map(d=>[...d]);
+  const matched=new Set();
+  const used=new Set(existing.map(d=>d[0]));
+  let next=Math.max(17,...existing.map(d=>Number(/^EQ-(\d+)$/.exec(d[0])?.[1])||0));
+  for(const [index,seed] of initialEquipment.entries()){
+    const record=existing.find(d=>d[0]===seed[0]);
+    if(index<7&&record&&record[5]===oldTypes[index]){
+      if(oldNames[index].includes(record[1]))record[1]=seed[1];
+      record[2]=seed[2];record[5]=seed[5];
+      matched.add(record);continue;
+    }
+    if(record&&record[1]===seed[1]&&record[2]===seed[2]&&record[5]===seed[5]){
+      matched.add(record);continue;
+    }
+    const added=[...seed];
+    if(used.has(added[0])){
+      do{added[0]='EQ-'+String(++next).padStart(3,'0');}while(used.has(added[0]));
+    }
+    used.add(added[0]);existing.push(added);matched.add(added);
+  }
+  for(const record of existing){
+    // The original workstation and common-area positions do not map reliably to the new floor plan.
+    if(!matched.has(record)&&(!locations.includes(record[2])||record[2]==='BO-WS-01'||record[2]==='BO-WS-02'))record[2]='BO-REVIEW';
+  }
+  saved.devices=existing;
+  const sample=saved.tickets.find(t=>t.id==='IT-1039'&&t.title==='Monitor display settings');
+  if(sample)sample.title='Desktop display settings';
+  for(const article of newLayoutGuides)if(!saved.guides.some(g=>g[1]===article[1]))saved.guides.push([...article]);
+  saved.layoutVersion=layoutVersion;
+  return saved;
+}
 function loadSavedData() {
   try {
     const raw=localStorage.getItem(key);
     if(!raw) return true;
     const saved=JSON.parse(raw);
     if(!Array.isArray(saved.tickets)||!Array.isArray(saved.devices)||!Array.isArray(saved.guides))return false;
+    if(saved.layoutVersion!==layoutVersion){
+      migrateLayout(saved);
+      try{localStorage.setItem(key,JSON.stringify(saved));}catch{}
+    }
     tickets.splice(0,tickets.length,...saved.tickets);
     devices.splice(0,devices.length,...saved.devices);
     guides.splice(0,guides.length,...saved.guides);
@@ -147,7 +212,7 @@ function loadSavedData() {
   } catch { return false; }
 }
 loadSavedData();
-function save(){localStorage.setItem(key,JSON.stringify({tickets,devices,guides}));}
+function save(){localStorage.setItem(key,JSON.stringify({layoutVersion,tickets,devices,guides}));}
 const trackLimitKey='ikigai-track-attempts-v2';
 function readTrackLimit(){
   try {
@@ -164,7 +229,7 @@ function clearGuestAccess(){
 }
 function active(){
   if(role!=='guest'&&Date.now()>=expires){
-    role='guest';account=null;guestAccess=null;$('modal').close();page='login';render();toast('Session expired. Please sign in again.');return false;
+    role='guest';account=null;guestAccess=null;resetDraftAttachments();$('modal').close();page='login';render();toast('Session expired. Please sign in again.');return false;
   }
   if(role==='guest'&&guestAccess&&Date.now()>=guestAccess.until){
     clearGuestAccess();toast('Tracking access expired. Enter your ticket code again.');return false;
@@ -182,7 +247,8 @@ function refreshGuestTicket(){
   showTicket(t);
 }
 function visibleTickets(){return role==='it'?tickets:tickets.filter(t=>t.owner===account?.username);}
-function equipmentOptions(current=''){return '<option value="">Not specified</option>'+devices.map(d=>`<option value="${safe(d[0])}" ${d[0]===current?'selected':''}>${safe(d.slice(0,3).join(' · '))}</option>`).join('');}
+function equipmentLabel(d){return [d[0],d[1],locationNames[d[2]]||d[2],d[2]].join(' · ');}
+function equipmentOptions(current=''){return '<option value="">Not specified</option>'+devices.map(d=>`<option value="${safe(d[0])}" ${d[0]===current?'selected':''}>${safe(equipmentLabel(d))}</option>`).join('');}
 function ticketCards(list) {
   if (!list.length) return '<div class="card empty">No matching requests. Try clearing filters.</div>';
   return `<p class="result-count">${list.length} ${list.length===1?'request':'requests'}</p>
@@ -234,7 +300,7 @@ function equipmentCards(list) {
 }
 function ticketList(list) {
   if(!list.length)return '<div class="card empty">No matching requests. Try clearing filters.</div>';
-  return `<p class="result-count">${list.length} ${list.length===1?'request':'requests'}</p><div class="card table-wrap record-table"><table class="table"><thead><tr><th>Request</th><th>Status</th><th>Priority</th><th>Category</th>${role==='it'?'<th>Requester</th>':''}<th>Equipment</th><th>Created</th><th>Action</th></tr></thead><tbody>${list.map(t=>{
+  return `<div class="card table-wrap record-table"><table class="table"><thead><tr><th>Request</th><th>Status</th><th>Priority</th><th>Category</th>${role==='it'?'<th>Requester</th>':''}<th>Equipment</th><th>Created</th><th>Action</th></tr></thead><tbody>${list.map(t=>{
     const device=devices.find(d=>d[0]===t.device);
     const canManage=role==='it'&&['Open','In Progress'].includes(t.status);
     const label=canManage?'Manage':role==='employee'&&t.status==='Resolved'?'Review resolution':'View';
@@ -243,10 +309,10 @@ function ticketList(list) {
 }
 function equipmentList(list) {
   if(!list.length)return '<div class="card empty">No matching equipment. Try clearing filters.</div>';
-  return `<p class="result-count">${list.length} ${list.length===1?'device':'devices'}</p><div class="card table-wrap record-table"><table class="table"><thead><tr><th>Equipment</th><th>Type</th><th>Location</th><th>Assigned to</th><th>Condition</th><th>Maintenance</th><th>Actions</th></tr></thead><tbody>${list.map(d=>{
+  return `<div class="card table-wrap record-table"><table class="table"><thead><tr><th>Equipment</th><th>Type</th><th>Location</th><th>Assigned to</th><th>Condition</th><th>Maintenance</th><th>Actions</th></tr></thead><tbody>${list.map(d=>{
     const type=catalog.find(c=>c.id===d[5]);
     const assigned=accounts.find(a=>a.username===d[6]);
-    return `<tr><td><button class="ticket-link" data-device="${safe(d[0])}">${safe(d[1])}</button><div class="record-code">${safe(d[0])}</div></td><td>${safe(type?.name||'Unknown')}</td><td>${safe(d[2])}</td><td>${safe(assigned?.name||'Unassigned')}</td><td>${badge(d[3])}</td><td>${badge(d[4])}</td><td><div class="list-actions"><button class="secondary" data-device="${safe(d[0])}">Details</button>${role==='it'?'<button class="primary" data-edit-device="'+safe(d[0])+'">'+icon('edit')+' Edit</button>':''}</div></td></tr>`;
+    return `<tr><td><button class="ticket-link" data-device="${safe(d[0])}">${safe(d[1])}</button><div class="record-code">${safe(d[0])}</div></td><td>${safe(type?.name||'Unknown')}</td><td>${safe(locationNames[d[2]]||d[2])}<div class="record-code">${safe(d[2])}</div></td><td>${safe(assigned?.name||'Unassigned')}</td><td>${badge(d[3])}</td><td>${badge(d[4])}</td><td><div class="list-actions"><button class="secondary" data-device="${safe(d[0])}">Details</button>${role==='it'?'<button class="primary" data-edit-device="'+safe(d[0])+'">'+icon('edit')+' Edit</button>':''}</div></td></tr>`;
   }).join('')}</tbody></table></div>`;
 }
 function showDevice(d) {
@@ -326,12 +392,144 @@ return `<section class="hero"><div><h1>${role==='guest'?'How can we help you?':'
   <span class="hero-symbol hero-symbol-tools">${icon('wrench')}</span>
   <span class="hero-symbol hero-symbol-check">${icon('check')}</span>
 </div></section><div class="grid">${action('submit','Submit a request','Report an issue or ask for help.','submit','Create request')}${role==='guest'?action('search','Track a request','Access your request using your private ticket code.','track','Track request'):action('tickets','My requests','Review your requests and confirm results.','tickets','View requests')}${action('book','IT Guides','Find step-by-step device guides.','knowledge','Browse guides')}</div><section class="card overview-guides"><div class="section-head"><div><h2>Find a solution in IT Guides</h2><p class="sub">Explore common fixes before submitting a support request.</p></div><button class="secondary" data-go="knowledge">View all guides ${icon('arrow')}</button></div>${guideSearchForm()}</section><div class="section-head"><h2>Popular guides</h2></div>${guideList(guides.filter(g=>g[4]==='Published').slice(0,3))}`;}
-function requestForm(){return heading(role==='guest'?'Quick support request':'Submit support request','Tell us what you need help with.')+`<form id="request-form" class="card form-card">${role==='guest'?field('Your name','name','', 'text',true):'<p class="notice">Submitting as '+safe(account.name)+'</p>'}${field('Title','title','','text',true)}${choose('Category','category',categories,'','Select a category')}<label class="field">Find related equipment<input id="equipment-query" placeholder="Search by name, code or location"></label><label class="field">Related equipment (optional)<select name="device" id="equipment-picker">${equipmentOptions()}</select></label>${area('Description','description','',true)}<p class="sub">Do not include passwords or other sensitive information.</p><div class="form-actions"><button type="button" class="secondary" data-go="home">Cancel</button></div>${submit('Submit request')}</form>`;}
-function showTicket(t){if(!allowed(t))return toast('Request unavailable.');const device=devices.find(d=>d[0]===t.device);const editable=role==='it'&&['Open','In Progress'].includes(t.status);modal(`${role==='guest'?'<div class="track-tools"><button class="secondary" id="track-refresh">Refresh status</button><button class="secondary" id="track-another">Track another request</button></div>':''}<h2>${safe(t.title)}</h2><p class="sub">${safe(t.id)} · ${badge(t.status)}</p><dl class="detail-grid"><div><dt>Category</dt><dd>${safe(t.category)}</dd></div><div><dt>Equipment</dt><dd>${safe(device?device.slice(0,3).join(' · '):'Not specified')}</dd></div><div><dt>Requester</dt><dd>${safe(t.name)}</dd></div><div><dt>Priority</dt><dd>${badge(t.priority)}</dd></div><div><dt>Created</dt><dd>${date(t.created)}</dd></div><div><dt>Updated</dt><dd>${date(t.updated)}</dd></div></dl><h3>Description</h3><p class="pre">${safe(t.description)}</p>${t.resolution?'<h3>Resolution</h3><p class="notice pre">'+safe(t.resolution)+'</p>':''}${t.feedback?'<h3>Requester feedback</h3><p class="notice pre">'+safe(t.feedback)+'</p>':''}${linkedGuideSection(t)}${editable?`<form id="update-ticket" data-id="${t.id}" data-version="${safe(t.updated)}">${choose('Category','category',categories,t.category)}${choose('Priority','priority',priorities,t.priority)}<label class="field">Equipment<select name="device">${equipmentOptions(t.device)}</select></label>${choose('Status','status',t.status==='Open'?['Open','In Progress']:['In Progress','Resolved'],t.status)}${area('Public resolution','resolution',t.resolution)}${guideAttachments(t)}${submit('Save update')}</form>`:''}${role!=='it'&&t.status==='Resolved'?`<form id="decision-form" data-id="${t.id}" data-version="${safe(t.updated)}">${choose('Resolution decision','decision',['Confirm resolved','Still need support'])}${area('Feedback (required if support is still needed)','feedback')}${submit('Submit decision')}</form>`:''}<section class="detail-section"><h3>Activity history</h3>${t.history.map(h=>`<div class="timeline"><small>${date(h.at)} · ${safe(h.actor)}</small><p class="pre">${safe(h.text)}</p></div>`).join('')}</section><section class="detail-section"><h3>Conversation</h3>${t.comments.map(c=>`<div class="timeline"><small>${safe(c.actor)} · ${date(c.at)}</small><p class="pre">${safe(c.text)}</p></div>`).join('')||'<p class="sub">No comments yet.</p>'}${t.status!=='Closed'?`<form id="comment-form" data-id="${t.id}">${area('Add a comment','comment','',true)}${submit('Post comment')}</form>`:''}</section>`);}
+const attachmentLimit=3;
+const attachmentFileLimit=8*1024*1024;
+const attachmentDataLimit=400000;
+const allowedImageTypes=['image/png','image/jpeg','image/webp'];
+let draftAttachments=[];
+let attachmentRevision=0;
+let processingAttachments=false;
+function resetDraftAttachments(){
+  draftAttachments=[];attachmentRevision++;processingAttachments=false;
+}
+function attachmentPicker(){
+  return `<fieldset class="attachment-field"><legend>Screenshots or photos <span class="optional">(optional)</span></legend>
+    <label class="attachment-upload" for="attachment-input">${icon('image')}<span><strong>Add screenshots or photos</strong><small>Choose files or paste an image from your clipboard.</small></span></label>
+    <input class="attachment-input" type="file" id="attachment-input" accept="image/png,image/jpeg,image/webp" multiple aria-describedby="attachment-hint">
+    <p class="sub attachment-hint" id="attachment-hint">PNG, JPG or WebP · Up to 3 images · 8 MB per original file. Large images are optimized for the prototype.</p>
+    <p id="attachment-status" class="attachment-status" role="status"></p><p id="attachment-error" class="error" role="alert"></p>
+    <div class="attachment-grid" id="attachment-previews"></div>
+  </fieldset>`;
+}
+function validImageData(value){
+  return typeof value==='string'&&value.length<=attachmentDataLimit&&/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(value);
+}
+function renderAttachmentDraft(){
+  const previews=$('attachment-previews');
+  if(!previews)return;
+  previews.innerHTML=draftAttachments.map((a,i)=>`<article class="attachment-preview"><img src="${safe(a.dataUrl)}" alt="${safe(a.name)}"><div class="attachment-caption"><span title="${safe(a.name)}">${safe(a.name)}</span><button type="button" class="secondary attachment-remove" data-remove-attachment="${i}" aria-label="Remove ${safe(a.name)}" ${processingAttachments?'disabled':''}>×</button></div></article>`).join('');
+  $('attachment-status').textContent=processingAttachments?'Preparing images…':`${draftAttachments.length} of ${attachmentLimit} images attached`;
+  $('attachment-input').disabled=processingAttachments||draftAttachments.length>=attachmentLimit;
+  $('request-submit').disabled=processingAttachments;
+}
+function attachmentError(message){
+  const error=$('attachment-error');
+  if(error)error.textContent=message;
+}
+function readImageFile(file){
+  return new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onload=()=>resolve(String(reader.result));
+    reader.onerror=()=>reject(new Error('Unable to read this image.'));
+    reader.readAsDataURL(file);
+  });
+}
+function decodeImage(dataUrl){
+  return new Promise((resolve,reject)=>{
+    const image=new Image();
+    image.onload=()=>resolve(image);
+    image.onerror=()=>reject(new Error('The selected file is not a valid image.'));
+    image.src=dataUrl;
+  });
+}
+async function prepareAttachment(file){
+  if(!allowedImageTypes.includes(file.type))throw new Error('Only PNG, JPG and WebP images are supported.');
+  if(!file.size||file.size>attachmentFileLimit)throw new Error('Each image must be smaller than 8 MB.');
+  const original=await readImageFile(file);
+  const image=await decodeImage(original);
+  const name=file.name||'Screenshot';
+  if(validImageData(original))return {name,dataUrl:original};
+  const canvas=document.createElement('canvas');
+  const context=canvas.getContext('2d');
+  if(!context)throw new Error('Unable to optimize this image.');
+  let scale=Math.min(1,1600/Math.max(image.naturalWidth,image.naturalHeight));
+  for(let attempt=0;attempt<5;attempt++){
+    canvas.width=Math.max(1,Math.round(image.naturalWidth*scale));
+    canvas.height=Math.max(1,Math.round(image.naturalHeight*scale));
+    context.drawImage(image,0,0,canvas.width,canvas.height);
+    const dataUrl=canvas.toDataURL('image/webp',0.86);
+    if(validImageData(dataUrl))return {name,dataUrl};
+    scale*=0.78;
+  }
+  throw new Error('This image is too large to store in the prototype. Choose a smaller image.');
+}
+async function addRequestAttachments(files){
+  const selected=Array.from(files||[]);
+  if(!selected.length||page!=='submit'||role==='it'||!active()||processingAttachments)return;
+  attachmentError('');
+  if(draftAttachments.length+selected.length>attachmentLimit){
+    attachmentError('You can attach up to 3 images per request. Remove an image or select fewer files.');
+    return;
+  }
+  const revision=attachmentRevision;
+  processingAttachments=true;
+  renderAttachmentDraft();
+  try{
+    const prepared=[];
+    for(const file of selected)prepared.push(await prepareAttachment(file));
+    if(revision===attachmentRevision)draftAttachments.push(...prepared);
+  }catch(error){
+    if(revision===attachmentRevision)attachmentError(error.message||'Unable to add the image.');
+  }finally{
+    if(revision===attachmentRevision){processingAttachments=false;renderAttachmentDraft();}
+  }
+}
+function ticketAttachments(t){
+  return Array.isArray(t.attachments)?t.attachments.filter(a=>a&&validImageData(a.dataUrl)):[];
+}
+function attachmentSection(t){
+  const images=ticketAttachments(t);
+  if(!images.length)return '';
+  return `<section class="detail-section"><h3>Attached images (${images.length})</h3><div class="attachment-grid">${images.map((a,i)=>`<button type="button" class="attachment-preview attachment-open" data-attachment-ticket="${safe(t.id)}" data-attachment-index="${i}" aria-label="View ${safe(a.name)}"><img src="${safe(a.dataUrl)}" alt="${safe(a.name)}"><span class="attachment-caption"><span>${safe(a.name)}</span>${icon('search')}</span></button>`).join('')}</div></section>`;
+}
+function showAttachment(ticketId,index){
+  const t=tickets.find(t=>t.id===ticketId);
+  if(!t||!allowed(t))return toast('Attachment unavailable.');
+  const image=ticketAttachments(t)[index];
+  if(!image)return toast('Attachment unavailable.');
+  modal(`<h2>${safe(image.name)}</h2><p class="sub">Attachment · ${safe(t.id)}</p><img class="attachment-full" src="${safe(image.dataUrl)}" alt="${safe(image.name)}"><div class="form-actions"><button class="secondary" data-back-ticket="${safe(t.id)}">Back to request</button></div>`);
+}
+function requestForm(){return heading(role==='guest'?'Quick support request':'Submit support request','Tell us what you need help with.')+`<form id="request-form" class="card form-card">${role==='guest'?field('Your name','name','', 'text',true):'<p class="notice">Submitting as '+safe(account.name)+'</p>'}${field('Title','title','','text',true)}${choose('Category','category',categories,'','Select a category')}<label class="field">Find related equipment<input id="equipment-query" placeholder="Search by name, code or location"></label><label class="field">Related equipment (optional)<select name="device" id="equipment-picker">${equipmentOptions()}</select></label>${area('Description','description','',true)}${attachmentPicker()}<p class="sub">Do not include passwords or sensitive information in your description or images.</p><div class="form-actions"><button type="button" class="secondary" data-go="home">Cancel</button></div>${submit('Submit request','request-submit')}</form>`;}
+function showTicket(t){if(!allowed(t))return toast('Request unavailable.');const device=devices.find(d=>d[0]===t.device);const editable=role==='it'&&['Open','In Progress'].includes(t.status);modal(`${role==='guest'?'<div class="track-tools"><button class="secondary" id="track-refresh">Refresh status</button><button class="secondary" id="track-another">Track another request</button></div>':''}<h2>${safe(t.title)}</h2><p class="sub">${safe(t.id)} · ${badge(t.status)}</p><dl class="detail-grid"><div><dt>Category</dt><dd>${safe(t.category)}</dd></div><div><dt>Equipment</dt><dd>${safe(device?equipmentLabel(device):'Not specified')}</dd></div><div><dt>Requester</dt><dd>${safe(t.name)}</dd></div><div><dt>Priority</dt><dd>${badge(t.priority)}</dd></div><div><dt>Created</dt><dd>${date(t.created)}</dd></div><div><dt>Updated</dt><dd>${date(t.updated)}</dd></div></dl><h3>Description</h3><p class="pre">${safe(t.description)}</p>${attachmentSection(t)}${t.resolution?'<h3>Resolution</h3><p class="notice pre">'+safe(t.resolution)+'</p>':''}${t.feedback?'<h3>Requester feedback</h3><p class="notice pre">'+safe(t.feedback)+'</p>':''}${linkedGuideSection(t)}${editable?`<form id="update-ticket" data-id="${t.id}" data-version="${safe(t.updated)}">${choose('Category','category',categories,t.category)}${choose('Priority','priority',priorities,t.priority)}<label class="field">Equipment<select name="device">${equipmentOptions(t.device)}</select></label>${choose('Status','status',t.status==='Open'?['Open','In Progress']:['In Progress','Resolved'],t.status)}${area('Public resolution','resolution',t.resolution)}${guideAttachments(t)}${submit('Save update')}</form>`:''}${role!=='it'&&t.status==='Resolved'?`<form id="decision-form" data-id="${t.id}" data-version="${safe(t.updated)}">${choose('Resolution decision','decision',['Confirm resolved','Still need support'])}${area('Feedback (required if support is still needed)','feedback')}${submit('Submit decision')}</form>`:''}<section class="detail-section"><h3>Activity history</h3>${t.history.map(h=>`<div class="timeline"><small>${date(h.at)} · ${safe(h.actor)}</small><p class="pre">${safe(h.text)}</p></div>`).join('')}</section><section class="detail-section"><h3>Conversation</h3>${t.comments.map(c=>`<div class="timeline"><small>${safe(c.actor)} · ${date(c.at)}</small><p class="pre">${safe(c.text)}</p></div>`).join('')||'<p class="sub">No comments yet.</p>'}${t.status!=='Closed'?`<form id="comment-form" data-id="${t.id}">${area('Add a comment','comment','',true)}${submit('Post comment')}</form>`:''}</section>`);}
 function deviceForm(d,selectedType=''){const type=catalog.find(c=>c.id===selectedType);modal(`<h2>${d?'Edit equipment':'Add equipment'}</h2><form id="device-form" data-id="${safe(d?.[0]||'')}">${d?'<p class="notice">'+safe(d[0])+'</p>':field('Equipment code','code',nextEquipmentCode(),'text',true)}${field('Equipment name','name',d?.[1]||type?.name,'text',true)}<label class="field">Device type<select name="type" required>${typeOptions(d?.[5]||selectedType,true)}</select></label><label class="field">Location<select name="location" required>${locationOptions(d?.[2])}</select></label>${choose('Assigned employee','user',accounts.filter(a=>a.role==='employee').map(a=>a.username),d?.[6],'Unassigned')}${choose('Condition','condition',conditions,d?.[3]||'Unknown')}${choose('Maintenance need','maintenance',maintenance,d?.[4]||'Unknown')}${area('Maintenance reason / note','note',d?.[7])}${field('Record completed maintenance date','date','','date')}${area('Maintenance result','result')}${d?.[8]?'<p class="sub">Last maintenance: '+safe(d[8])+'</p>':''}${submit()}</form>${d?`<div class="detail-section"><h3>Related support tickets</h3>${ticketCards(tickets.filter(t=>t.device===d[0]))}</div>`:''}`);}
 function guideForm(g){modal(`<h2>${g?'Edit guide':'New guide'}</h2><form id="guide-form" data-id="${g?guides.indexOf(g):''}">${field('Title','title',g?.[1],'text',true)}${choose('Category','category',categories,g?.[0])}<label class="field">Device type<select name="type"><option value="">General</option>${catalog.map(c=>`<option value="${c.id}" ${c.id===g?.[5]?'selected':''}>${safe(c.name)}</option>`).join('')}</select></label>${field('Summary','summary',g?.[2])}${area('Content','content',g?.[3],true)}${choose('Publication status','status',['Draft','Published','Hidden'],g?.[4]||'Draft')}${submit(g?'Save guide':'Create guide')}</form>`);}
 function filterSelect(id,list,current='All'){return `<select id="${id}" aria-label="${id}">${options(list,current)}</select>`;}
 const viewModes={tickets:'cards',equipment:'cards'};
+const pageSizes=[5,10,20];
+let listPage=1;
+let listPageSize=5;
+try{
+  const savedSize=Number(localStorage.getItem('ikigai-list-page-size'));
+  if(pageSizes.includes(savedSize))listPageSize=savedSize;
+}catch{}
+function paginatedList(list,renderRows){
+  const total=list.length;
+  const pageCount=Math.max(1,Math.ceil(total/listPageSize));
+  listPage=Math.max(1,Math.min(listPage,pageCount));
+  if(!total)return renderRows(list);
+  const start=(listPage-1)*listPageSize;
+  const end=Math.min(start+listPageSize,total);
+  const pageNumbers=pageCount<=7
+    ?Array.from({length:pageCount},(_,i)=>i+1)
+    :[...new Set([1,listPage-1,listPage,listPage+1,pageCount])].filter(n=>n>=1&&n<=pageCount).sort((a,b)=>a-b);
+  const numbers=pageNumbers.map((n,i)=>`${i>0&&n-pageNumbers[i-1]>1?'<span class="pagination-gap" aria-hidden="true">…</span>':''}<button type="button" data-list-page="${n}" ${n===listPage?'class="current" aria-current="page"':''} aria-label="Page ${n}">${n}</button>`).join('');
+  return `<p class="result-count">${total} ${page==='tickets'?(total===1?'request':'requests'):(total===1?'device':'devices')}</p>
+    ${renderRows(list.slice(start,end))}
+    <div class="list-pagination" aria-label="List pagination">
+      <div class="pagination-summary"><label for="list-page-size">Rows per page</label><select id="list-page-size">${pageSizes.map(size=>`<option value="${size}" ${size===listPageSize?'selected':''}>${size}</option>`).join('')}</select><span class="pagination-range">${start+1}–${end} of ${total}</span></div>
+      <nav class="pagination-controls" aria-label="Pagination"><button type="button" data-list-page="${listPage-1}" aria-label="Previous page" ${listPage===1?'disabled':''}>‹</button>${numbers}<button type="button" data-list-page="${listPage+1}" aria-label="Next page" ${listPage===pageCount?'disabled':''}>›</button></nav>
+    </div>`;
+}
 try {
   const saved=JSON.parse(localStorage.getItem('ikigai-record-view'));
   for(const section of Object.keys(viewModes))if(['cards','list'].includes(saved?.[section]))viewModes[section]=saved[section];
@@ -354,7 +552,7 @@ function recordFilters(section,maintenanceOnly=false) {
       labeledFilter('Requester','type-filter',['All','Employee','Guest'],'All','All requesters'):'')
     : labeledFilter('Type group','group-filter',['All',...deviceSections],'All','All groups')+
       `<label class="filter-field"><span>Device type</span><select id="device-type-filter"><option value="All">All device types</option>${typeOptions()}</select></label>`+
-      `<label class="filter-field"><span>Location</span><select id="location-filter"><option value="All">All locations</option>${locations.map(code=>`<option value="${code}">${safe(locationNames[code]+' · '+code)}</option>`).join('')}</select></label>`+
+      `<label class="filter-field"><span>Location</span><select id="location-filter"><option value="All">All locations</option>${[...locations,...(devices.some(d=>d[2]==='BO-REVIEW')?['BO-REVIEW']:[])].map(code=>`<option value="${code}">${safe(locationNames[code]+' · '+code)}</option>`).join('')}</select></label>`+
       labeledFilter('Condition','condition-filter',['All',...conditions],'All','All conditions')+
       labeledFilter('Maintenance','maintenance-filter',['All',...maintenance],maintenanceOnly?'Needs Maintenance':'All','All maintenance');
   const sorting=isTicket?labeledFilter('Sort by','sort-filter',['Newest first','Oldest first'],role==='it'?'Oldest first':'Newest first')
@@ -366,6 +564,7 @@ function recordFilters(section,maintenanceOnly=false) {
   </section><div id="results" aria-live="polite"></div>`;
 }
 function clearRecordFilters(){
+  listPage=1;
   if(!['tickets','equipment','maintenance','catalog','knowledge'].includes(page)){render();return;}
   $('search').value='';
   document.querySelectorAll('.record-filters select:not(#sort-filter)').forEach(select=>select.value=page==='maintenance'&&select.id==='maintenance-filter'?'Needs Maintenance':'All');
@@ -377,11 +576,11 @@ if(page==='submit')html=requestForm();
 if(page==='track')html=heading('Track request','Enter the private code you received when submitting your request.')+`<form id="track-form" class="card form-card" novalidate><label class="field">Ticket code<input name="code" autocomplete="off" spellcheck="false" placeholder="Enter your ticket code" required></label><p class="sub">Sample code: DEMO-7K4P. Keep your own code private.</p>${submit('Track request')}<p class="sub">Lost your code? Contact IT directly or <button type="button" class="ticket-link" data-go="submit">submit a new request</button>.</p></form>`;
 if(page==='login')html=heading('Sign in','Access your employee or IT support account.')+`<form id="login-form" class="card form-card"><label class="field">Username<input name="username" autocomplete="username" required></label><label class="field">Password<input name="password" id="password" type="password" autocomplete="current-password" required></label><button type="button" class="secondary" id="show-password">Show password</button><p class="notice">Demo accounts: demo.employee / demo.employee2 / demo.it<br>Password: Demo123!</p>${submit('Sign in')}<div class="form-actions"><button type="button" class="secondary" data-go="submit">Quick support</button><button type="button" class="secondary" data-go="track">Track request</button></div></form>`;
 if(page==='tickets')html=heading(role==='it'?'Support requests':'My requests','Find and manage support requests.',role==='employee'?'<button class="primary" data-go="submit">New request</button>':'')+recordFilters('tickets');
-if(page==='equipment')html=heading('Equipment Management','Manage registered devices, locations and maintenance.','<button class="primary" id="add-device">Add equipment</button>')+equipmentTabs()+`<details class="card layout"><summary>Back Office layout</summary><img src="../../00.Planning/input/BOlayout.webp" alt="Back Office equipment layout"></details>`+recordFilters('equipment');
+if(page==='equipment')html=heading('Equipment Management','Manage registered devices, locations and maintenance.','<button class="primary" id="add-device">Add equipment</button>')+equipmentTabs()+`<details class="card layout"><summary>Back Office layout · 4 areas</summary><img src="../../00.Planning/input/LayoutBO.png" alt="Back Office layout showing Table 1, Table 2, shared printer, meeting room, storage, corridor and stairs"><p class="sub">Workspace (Table 1, Table 2 and shared equipment), Meeting Room, Storage and Corridor including Stairs Down. Equipment records are based on the illustrated locations.</p></details>`+recordFilters('equipment');
 if(page==='maintenance')html=heading('Maintenance','Review equipment requiring maintenance and record inspection results.')+equipmentTabs()+recordFilters('equipment',true);
 if(page==='catalog')html=catalogPage();
 if(page==='knowledge')html=guidePage();
-$('content').innerHTML=html;if($('results'))applyFilters();}
+$('content').innerHTML=html;if(page==='submit')renderAttachmentDraft();if($('results'))applyFilters();}
 function applyFilters(){
   const q=($('search')?.value||'').trim().toLowerCase();
   const match=(id,v)=>!$(id)||$(id).value==='All'||$(id).value===v;
@@ -392,7 +591,7 @@ function applyFilters(){
       return query.includes(q)&&($('status-filter').value==='Pending'?t.status!=='Closed':match('status-filter',t.status))&&match('category-filter',t.category)&&match('priority-filter',t.priority)&&match('type-filter',t.type);
     });
     list.sort((a,b)=>$('sort-filter').value==='Oldest first'?a.created.localeCompare(b.created):b.created.localeCompare(a.created));
-    $('results').innerHTML=viewModes.tickets==='list'?ticketList(list):ticketCards(list);
+    $('results').innerHTML=viewModes.tickets==='list'?paginatedList(list,ticketList):ticketCards(list);
   }
   if(page==='equipment'||page==='maintenance'){
     const list=devices.filter(d=>{
@@ -402,7 +601,7 @@ function applyFilters(){
       return query.includes(q)&&match('group-filter',type?.section)&&match('device-type-filter',d[5])&&match('location-filter',d[2])&&match('condition-filter',d[3])&&match('maintenance-filter',d[4]);
     });
     list.sort((a,b)=>$('sort-filter').value==='Name A–Z'?a[1].localeCompare(b[1]):a[0].localeCompare(b[0],undefined,{numeric:true}));
-    $('results').innerHTML=viewModes.equipment==='list'?equipmentList(list):equipmentCards(list);
+    $('results').innerHTML=viewModes.equipment==='list'?paginatedList(list,equipmentList):equipmentCards(list);
   }
   if(page==='catalog'){
     $('catalog-record-count').textContent=devices.length;
@@ -436,12 +635,25 @@ if(b.id==='copy-issued-code'&&role==='guest'){
 if(b.id==='logout'){role='guest';account=null;guestAccess=null;$('modal').close();navigate('home');}
 if(b.id==='show-password'){$('password').type=$('password').type==='password'?'text':'password';b.textContent=$('password').type==='password'?'Show password':'Hide password';}
 if(b.id==='clear-filters'){clearRecordFilters();return;}
+if(b.dataset.listPage!==undefined&&['tickets','equipment','maintenance'].includes(page)){
+  if(b.disabled)return;
+  const target=Number(b.dataset.listPage);
+  if(!Number.isInteger(target)||target<1)return;
+  listPage=target;applyFilters();document.querySelector('.pagination-controls button.current')?.focus();return;
+}
 if(b.dataset.view&&['tickets','equipment','maintenance'].includes(page)&&['cards','list'].includes(b.dataset.view)){
+  listPage=1;
   viewModes[page==='maintenance'?'equipment':page]=b.dataset.view;
   try{localStorage.setItem('ikigai-record-view',JSON.stringify(viewModes));}catch{}
   document.querySelectorAll('.view-switch button').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.view===b.dataset.view)));
   applyFilters();return;
 }
+if(b.dataset.removeAttachment!==undefined&&page==='submit'&&!processingAttachments){
+  const index=Number(b.dataset.removeAttachment);
+  if(Number.isInteger(index)&&index>=0&&index<draftAttachments.length){draftAttachments.splice(index,1);attachmentError('');renderAttachmentDraft();}
+  return;
+}
+if(b.dataset.attachmentTicket!==undefined){showAttachment(b.dataset.attachmentTicket,Number(b.dataset.attachmentIndex));return;}
 if(b.dataset.ticket){const t=tickets.find(t=>t.id===b.dataset.ticket);if(t&&allowed(t))showTicket(t);}
 if(b.dataset.device&&role==='it')showDevice(devices.find(d=>d[0]===b.dataset.device));
 if(b.dataset.editDevice&&role==='it')deviceForm(devices.find(d=>d[0]===b.dataset.editDevice));
@@ -458,8 +670,27 @@ if(b.dataset.backTicket){const t=tickets.find(t=>t.id===b.dataset.backTicket);if
 if(b.dataset.metric&&role==='it'){const m=b.dataset.metric;navigate(m==='Needs Maintenance'?'maintenance':'tickets');$(m==='Needs Maintenance'?'maintenance-filter':'status-filter').value=m;applyFilters();}
 if(b.dataset.category&&role==='it'){navigate('tickets');$('status-filter').value='All';$('category-filter').value=b.dataset.category;applyFilters();}
 });
-document.addEventListener('input',e=>{if(e.target.id==='equipment-query'){const q=e.target.value.toLowerCase();$('equipment-picker').innerHTML='<option value="">Not specified</option>'+devices.filter(d=>d.slice(0,3).join(' ').toLowerCase().includes(q)).map(d=>`<option value="${safe(d[0])}">${safe(d.slice(0,3).join(' · '))}</option>`).join('');}else if(e.target.id==='search'&&$('results'))applyFilters();});
-document.addEventListener('change',e=>{if(e.target.matches('.record-filters select, .toolbar select')&&$('results'))applyFilters();});
+document.addEventListener('input',e=>{if(e.target.id==='equipment-query'){const q=e.target.value.toLowerCase();$('equipment-picker').innerHTML='<option value="">Not specified</option>'+devices.filter(d=>equipmentLabel(d).toLowerCase().includes(q)).map(d=>`<option value="${safe(d[0])}">${safe(equipmentLabel(d))}</option>`).join('');}else if(e.target.id==='search'&&$('results')){listPage=1;applyFilters();}});
+document.addEventListener('paste',e=>{
+  if(page!=='submit'||role==='it')return;
+  const files=Array.from(e.clipboardData?.files||[]).filter(file=>file.type.startsWith('image/'));
+  if(files.length){e.preventDefault();void addRequestAttachments(files);}
+});
+document.addEventListener('change',e=>{
+  if(e.target.id==='attachment-input'){
+    const files=Array.from(e.target.files||[]);
+    e.target.value='';
+    void addRequestAttachments(files);return;
+  }
+  if(e.target.id==='list-page-size'&&['tickets','equipment','maintenance'].includes(page)){
+    const size=Number(e.target.value);
+    if(!pageSizes.includes(size))return;
+    listPageSize=size;listPage=1;
+    try{localStorage.setItem('ikigai-list-page-size',String(size));}catch{}
+    applyFilters();$('list-page-size')?.focus();return;
+  }
+  if(e.target.matches('.record-filters select, .toolbar select')&&$('results')){listPage=1;applyFilters();}
+});
 document.addEventListener('submit',e=>{e.preventDefault();if(!active())return;const f=e.target,d=new FormData(f),v=n=>String(d.get(n)||'').trim(),ticketAction=['update-ticket','decision-form','comment-form'].includes(f.id);
 if((ticketAction||f.id==='request-form')&&!loadSavedData())return fail(f,'Unable to load current data. Please try again.');
 const t=tickets.find(t=>t.id===f.dataset.id);
@@ -470,7 +701,7 @@ if(f.id==='guide-search-form'){
   navigate('knowledge');$('search').value=v('query');applyFilters();return;
 }
 if(f.id==='login-form'){if(Date.now()<blockedUntil)return fail(f,'Too many sign-in attempts. Try again later.');const a=accounts.find(a=>a.username===v('username').toLowerCase()&&a.password===v('password'));if(!a){if(++failures>=5){blockedUntil=Date.now()+60000;failures=0;}return fail(f,'Unable to sign in. Check your credentials and try again.');}account=a;role=a.role;expires=Date.now()+8*3600000;failures=0;guestAccess=null;navigate('home');return;}
-if(f.id==='request-form'&&role!=='it'){if(!v('title')||!v('description')||!categories.includes(v('category'))||role==='guest'&&!v('name')||v('device')&&!devices.some(d=>d[0]===v('device')))return fail(f,'Complete all required fields.');const id='IT-'+(Math.max(1042,...tickets.map(t=>Number(t.id.slice(3))))+1);const code=role==='guest'?'G-'+Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('').toUpperCase():id;const name=account?.name||v('name');const newTicket={id,code,name,owner:account?.username||null,type:role==='guest'?'Guest':'Employee',title:v('title'),category:v('category'),description:v('description'),device:v('device'),status:'Open',priority:'Unclassified',created:now(),updated:now(),history:[{actor:name,at:now(),text:'Request created'}],comments:[]};tickets.unshift(newTicket);try{save();}catch{tickets.shift();return fail(f,'Unable to save your request. Please try again.');}f.reset();modal(`<h2>Request submitted</h2><p class="notice code" id="issued-code">${safe(code)}</p>${role==='guest'?'<button type="button" class="secondary" id="copy-issued-code">Copy ticket code</button>':''}<p>${role==='guest'?'Save this private code to track and confirm your request.':'Your request is available in My Requests.'}</p><div class="form-actions"><button class="primary" data-go="${role==='guest'?'track':'tickets'}">Continue</button></div>`);return;}
+if(f.id==='request-form'&&role!=='it'){if(processingAttachments)return fail(f,'Please wait until the images are ready.');if(!v('title')||!v('description')||!categories.includes(v('category'))||role==='guest'&&!v('name')||v('device')&&!devices.some(d=>d[0]===v('device')))return fail(f,'Complete all required fields.');const id='IT-'+(Math.max(1042,...tickets.map(t=>Number(t.id.slice(3))))+1);const code=role==='guest'?'G-'+Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('').toUpperCase():id;const name=account?.name||v('name');const newTicket={id,code,name,owner:account?.username||null,type:role==='guest'?'Guest':'Employee',title:v('title'),category:v('category'),description:v('description'),device:v('device'),status:'Open',priority:'Unclassified',created:now(),updated:now(),history:[{actor:name,at:now(),text:'Request created'}],comments:[],attachments:[...draftAttachments]};tickets.unshift(newTicket);try{save();}catch{tickets.shift();return fail(f,draftAttachments.length?'Unable to save the request. Browser storage may be full; remove some images and try again.':'Unable to save your request. Please try again.');}resetDraftAttachments();f.reset();renderAttachmentDraft();attachmentError('');modal(`<h2>Request submitted</h2><p class="notice code" id="issued-code">${safe(code)}</p>${role==='guest'?'<button type="button" class="secondary" id="copy-issued-code">Copy ticket code</button>':''}<p>${role==='guest'?'Save this private code to track and confirm your request.':'Your request is available in My Requests.'}</p><div class="form-actions"><button class="primary" data-go="${role==='guest'?'track':'tickets'}">Continue</button></div>`);return;}
 if(f.id==='track-form'){
   if(role!=='guest'){navigate('tickets');return;}
   clearGuestAccess();
@@ -499,20 +730,3 @@ if(f.id==='guide-form'&&role==='it'){if(!v('title')||!v('content'))return fail(f
 updateSidebar();
 render();
 setInterval(active,15000);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
