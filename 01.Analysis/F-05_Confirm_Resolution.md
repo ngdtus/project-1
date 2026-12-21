@@ -239,7 +239,7 @@ flowchart TD
 
 ### 7.4 Business Example
 
-IT đã hỗ trợ kết nối Laptop với TV phòng họp BO-MR-01 và chuyển ticket Resolved. Nếu nhân viên thử chia sẻ màn hình thành công, chọn Confirm Resolved để đóng ticket. Nếu TV vẫn không hiển thị khi chuyển nguồn, chọn Still Need Support và ghi rõ hiện tượng; ticket quay lại In Progress để IT tiếp tục chẩn đoán. Lịch sử cho thấy kết quả trước và phản hồi thực tế của người gửi.
+Guest báo Scanner EQ-010 tại Table 2 (BO-WS-02) không lưu được PDF. Sau khi IT kiểm tra ứng dụng quét và thư mục lưu, ticket IT-1044 chuyển Resolved. Guest nhập mã tra cứu riêng, thử quét lại và chọn Confirm Resolved nếu lưu thành công. Nếu vẫn lỗi khi lưu PDF, chọn Still Need Support và mô tả hiện tượng; ticket quay lại In Progress. Với Employee, ticket IT-1040 về iPad EQ-003 tại Table 1 được xác nhận tương tự trong My Requests sau khi đăng nhập.
 
 ## 8. Acceptance Criteria
 

@@ -25,7 +25,7 @@ Nguồn: [F-02_Submit_Support_Request.md](../F-02_Submit_Support_Request.md).
 4. Nếu không tìm thấy, nhân viên có thể thay đổi từ khóa để tìm lại hoặc bỏ trống liên kết.
 5. Hệ thống quay lại form, giữ thông tin thiết bị đã chọn nếu có.
 
-**Ví dụ:** Tìm vị trí BO-MR-01 để chọn EQ-006 TV Display hoặc EQ-007 Screen Sharing Device. Nếu chỉ biết phòng họp không trình chiếu được, nhân viên vẫn gửi được yêu cầu bằng cách mô tả sự cố.
+**Ví dụ:** Tìm vị trí BO-MR-01 để chọn EQ-006 TV Display hoặc EQ-007 Screen Sharing Device. Tìm BO-WS-00 để chọn EQ-009 Printer khi hàng đợi in bị lỗi, hoặc BO-WS-02 để chọn EQ-010 Scanner khi không lưu được PDF. Nếu chưa xác định thiết bị, nhân viên vẫn gửi được yêu cầu bằng cách mô tả sự cố.
 
 ## 3. Sơ đồ 5.3 – Kiểm tra dữ liệu và thử gửi lại an toàn
 
@@ -37,7 +37,7 @@ Nguồn: [F-02_Submit_Support_Request.md](../F-02_Submit_Support_Request.md).
 4. Hệ thống kiểm tra thiết bị liên quan. Thiết bị có thể để trống, nhưng nếu chọn thì phải còn tồn tại. Nếu không hợp lệ, yêu cầu chọn lại hoặc bỏ liên kết.
 5. Hệ thống lưu ticket cùng định danh lần gửi. Nếu lưu thành công, trả về mã ticket và trạng thái Open. Nếu thất bại hoặc chưa biết kết quả, trả thông báo phù hợp và kiểm tra lại lần gửi trước khi tạo mới.
 
-**Ví dụ:** Nhân viên nhấn Submit nhưng mạng gián đoạn sau khi ticket đã được lưu. Khi gửi lại cùng lần gửi, hệ thống trả mã ticket cũ, tránh tạo thêm một ticket cho cùng thao tác.
+**Ví dụ:** Nhân viên gửi IT-1043 về hàng đợi Printer EQ-009 nhưng mạng gián đoạn sau khi ticket đã được lưu. Khi gửi lại cùng lần gửi, hệ thống trả mã ticket cũ, tránh tạo thêm một ticket cho cùng thao tác.
 
 ## 4. Mối liên hệ giữa ba sơ đồ
 

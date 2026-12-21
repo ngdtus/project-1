@@ -44,7 +44,7 @@ Nếu chọn Still Need Support nhưng chưa có nội dung phản hồi, hệ t
 
 Hệ thống lưu quyết định, trạng thái và lịch sử cùng nhau. Nếu thành công, hiển thị kết quả mới và quay lại chi tiết. Nếu thất bại hoặc chưa xác định kết quả, kiểm tra lần gửi trước và cho phép thử lại an toàn.
 
-**Ví dụ:** IT đã sửa lỗi chia sẻ màn hình và chuyển Resolved. Nếu nhân viên thử thấy hoạt động bình thường, xác nhận để đóng ticket. Nếu vẫn bị mất tín hiệu sau vài phút, nhập hiện tượng còn gặp; ticket quay về In Progress để IT tiếp tục xử lý.
+**Ví dụ:** IT đã hỗ trợ Scanner EQ-010 tại Table 2 không lưu được PDF và chuyển IT-1044 sang Resolved. Guest dùng mã tra cứu, thử quét và lưu tài liệu. Nếu thành công, chọn Confirm Resolved. Nếu vẫn lỗi lưu PDF, nhập hiện tượng còn gặp; ticket quay về In Progress.
 
 ## 3. Sơ đồ 5.3 – Xử lý xác nhận lặp hoặc đã cũ
 
@@ -58,7 +58,7 @@ Hệ thống lưu quyết định, trạng thái và lịch sử cùng nhau. N�
 6. Hệ thống lưu chuyển trạng thái, phản hồi, lịch sử và định danh lần gửi cùng một giao dịch; kiểm tra rằng phiên bản hiện tại chưa bị thay đổi trong lúc lưu.
 7. Nếu lưu thành công, trả trạng thái mới. Nếu không thành công hoặc chưa rõ kết quả, kiểm tra lần gửi trước hoặc thông báo cho phép thử lại.
 
-**Ví dụ:** Người gửi đã phản hồi vấn đề còn tồn tại, đưa ticket về In Progress. IT sửa lại và chuyển Resolved lần nữa. Một form xác nhận từ lượt xử lý trước không thể dùng để đóng ticket mới này; người gửi phải đọc và xác nhận kết quả mới.
+**Ví dụ:** Guest báo Scanner EQ-010 vẫn không lưu PDF, đưa IT-1044 về In Progress. IT kiểm tra lại thư mục lưu và chuyển Resolved lần nữa. Một form xác nhận từ lượt xử lý trước không thể dùng để đóng ticket mới này; người gửi phải đọc và xác nhận kết quả mới.
 
 ## 4. Mối liên hệ giữa ba sơ đồ
 

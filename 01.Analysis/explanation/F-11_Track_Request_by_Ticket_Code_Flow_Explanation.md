@@ -14,7 +14,7 @@ Nguồn: [F-11_Track_Request_by_Ticket_Code.md](../F-11_Track_Request_by_Ticket_
 6. Nếu mã không khớp, không tồn tại hoặc thuộc ticket Employee, hiển thị cùng thông báo chung để không tiết lộ ticket khác.
 7. Khi mã hợp lệ, hiển thị trạng thái và thông tin của đúng một ticket Guest, trong phạm vi người gửi được phép xem.
 
-**Ví dụ:** Một nhân viên tên An lưu mã từ yêu cầu hỗ trợ tài khoản. An nhập mã ở Track Request để xem IT đang xử lý tới đâu. Hệ thống không cho An tìm mọi ticket có người gửi tên An.
+**Ví dụ:** Guest tên An báo Scanner EQ-010 tại Table 2 không lưu được PDF. Trong prototype, An nhập mã demo DEMO-SC4N để xem IT-1044 và thử lại kết quả Resolved. Hệ thống chỉ cấp quyền trên ticket tương ứng với mã, không tra cứu theo tên An.
 
 ## 2. Sơ đồ 5.2 – Xem tiến độ và thao tác tiếp theo
 
@@ -39,7 +39,7 @@ Nguồn: [F-11_Track_Request_by_Ticket_Code.md](../F-11_Track_Request_by_Ticket_
 4. Nếu không được phép, từ chối thao tác và hiển thị trạng thái hiện tại được phép xem.
 5. Nếu được phép, cung cấp dữ liệu hoặc chuyển F-05/F-08, các chức năng này tiếp tục kiểm tra quyền và trạng thái trước khi ghi.
 
-**Ví dụ:** Guest tra cứu thành công ticket A, sau đó cố truy cập trực tiếp ticket B bằng cách thay định danh. Hệ thống không cấp dữ liệu của B; mã A chỉ cho quyền trên A. Nếu ticket A đã Closed, guest vẫn xem được lịch sử nhưng không xác nhận lại.
+**Ví dụ:** Guest tra cứu IT-1044 về Scanner bằng mã riêng rồi cố truy cập IT-1047 về TV Display bằng cách đổi định danh. Hệ thống từ chối vì mã Scanner chỉ cấp quyền trên IT-1044. Sau khi IT-1044 Closed, Guest vẫn xem được lịch sử nhưng không xác nhận lại.
 
 ## 4. Mối liên hệ giữa ba sơ đồ
 

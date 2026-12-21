@@ -19,7 +19,7 @@ Nguồn: [F-09_Support_Dashboard.md](../F-09_Support_Dashboard.md).
 | Tickets by Category | Số lượng theo nhóm vấn đề hiện tại. |
 | Needs Maintenance | Số hồ sơ thiết bị có nhu cầu bảo trì bằng Needs Maintenance. Unknown không tính vào chỉ số này. |
 
-Ví dụ, 2 Open + 3 In Progress + 1 Resolved + 4 Closed = 10 ticket tổng và 6 ticket chưa đóng. Một thiết bị có ba ticket vẫn chỉ tính là một thiết bị trong thống kê Equipment.
+Trong bộ 12 request mẫu, 4 Open + 3 In Progress + 3 Resolved + 2 Closed = 12 ticket tổng và 10 ticket chưa đóng. Một thiết bị có nhiều ticket vẫn chỉ tính là một thiết bị trong thống kê Equipment.
 
 ## 2. Sơ đồ 5.2 – Mở danh sách chi tiết từ chỉ số
 
@@ -28,7 +28,7 @@ Ví dụ, 2 Open + 3 In Progress + 1 Resolved + 4 Closed = 10 ticket tổng và 
 3. Hệ thống chuẩn bị bộ lọc tương ứng và mở chức năng đích.
 4. Chức năng đích kiểm tra quyền và tải hồ sơ hiện tại. Nếu thành công, hiển thị các bản ghi phù hợp; nếu lỗi, thông báo tại trang đích.
 
-**Ví dụ:** Chọn Needs Maintenance = 2 để mở Equipment List lọc đúng hai thiết bị cần kiểm tra ở thời điểm đó. Nếu IT vừa cập nhật một hồ sơ, danh sách mới có thể chỉ còn một thiết bị; Refresh dashboard để cập nhật số liệu.
+**Ví dụ:** Giả sử sau khi khảo sát IT đánh dấu EQ-008 Laptop tại Table 1 và EQ-009 Printer dùng chung là Needs Maintenance, Dashboard hiển thị 2 hồ sơ cần bảo trì. Chọn chỉ số để mở danh sách hai thiết bị; nếu một hồ sơ được cập nhật Not Required, chỉ số còn 1. Dữ liệu mẫu ban đầu có Maintenance Need = Unknown.
 
 ## 3. Mối liên hệ giữa hai sơ đồ
 

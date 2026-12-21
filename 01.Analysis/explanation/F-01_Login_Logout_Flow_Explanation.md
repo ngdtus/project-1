@@ -48,7 +48,7 @@ Ba lựa chọn đầu chuyển người dùng đến tính năng tương ứng 
 | IT Support | Mở IT Support Workspace, nơi IT quản lý ticket, thiết bị và bài hướng dẫn. |
 | Invalid role | Hủy phiên, từ chối truy cập và đưa người dùng về trang hỗ trợ công khai. |
 
-**Ví dụ:** Một nhân viên gặp sự cố đăng nhập trên laptop vẫn có thể mở Quick Support Request, nhập tên và gửi yêu cầu hỗ trợ. Nếu đăng nhập thành công bằng tài khoản Employee, người dùng được điều hướng đến khu vực quản lý yêu cầu cá nhân.
+**Ví dụ:** Một nhân viên dùng Laptop EQ-005 tại Table 1 (BO-WS-01) gặp sự cố đăng nhập dịch vụ nội bộ vẫn có thể mở Quick Support Request, nhập tên và gửi yêu cầu hỗ trợ. Nếu đăng nhập thành công bằng tài khoản Employee, người dùng được điều hướng đến khu vực quản lý yêu cầu cá nhân.
 
 ## 2. Sơ đồ 5.2 – Truy cập chức năng yêu cầu quyền
 

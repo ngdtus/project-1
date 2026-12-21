@@ -248,14 +248,35 @@ Mỗi lần gửi logic cần có một định danh chống gửi trùng trong 
 | Field | Example |
 | --- | --- |
 | Requester Type | Employee |
-| Requester | Tài khoản nhân viên hiện tại |
-| Title | Không chia sẻ được màn hình lên TV phòng họp |
-| Category | Meeting & Presentation |
-| Description | Khi kết nối laptop với thiết bị Screen Share tại phòng họp, TV không hiển thị nội dung. Cần IT hỗ trợ kiểm tra kết nối và hướng dẫn sử dụng. |
-| Equipment | EQ-007 – Screen Sharing Device – BO-MR-01 |
-| Ticket Code | TKT-EXAMPLE-001 (mã minh họa) |
+| Requester | demo.employee (tài khoản mẫu) |
+| Title | Shared printer queue is stuck |
+| Category | Printing & Scanning |
+| Description | Yêu cầu in gửi đến máy in dùng chung giữa Table 1 và Table 2 bị giữ trong hàng đợi; máy không in ra giấy. |
+| Equipment | EQ-009 – Printer - Shared Workspace – BO-WS-00 |
+| Ticket Code | IT-1043 (mã minh họa) |
 | Status | Open |
 | Priority | Chưa xác định |
+
+### 7.5 Sample Request Scenarios
+
+Các request dưới đây là dữ liệu minh họa được đưa vào prototype theo [danh mục thiết bị](../00.Planning/input/Device.md) và [LayoutBO.png](../00.Planning/input/LayoutBO.png). Trạng thái và Priority phản ánh thời điểm trình diễn, không thể hiện sự cố đã được xác minh tại văn phòng.
+
+| Request Reference | Requester | Title / Issue | Category | Equipment / Location | Status | Priority |
+| --- | --- | --- | --- | --- | --- | --- |
+| IT-1039 | Employee | Desktop display settings | Hardware & Peripheral | EQ-002 Desktop, BO-WS-02 | Closed | Low |
+| IT-1040 | Employee | iPad preview setup | Device Usage | EQ-003 iPad, BO-WS-01 | Resolved | Low |
+| IT-1041 | Employee | Laptop cannot connect to Wi-Fi | Network & Connectivity | EQ-004 Laptop, BO-WS-02 | Open | Unclassified |
+| IT-1042 | Guest | Screen sharing not working | Meeting & Presentation | EQ-007 Screen Sharing Device, BO-MR-01 | In Progress | High |
+| IT-1043 | Employee | Shared printer queue is stuck | Printing & Scanning | EQ-009 Printer, BO-WS-00 | Open | Unclassified |
+| IT-1044 | Guest | Scanner cannot save PDF | Printing & Scanning | EQ-010 Scanner, BO-WS-02 | Resolved | Medium |
+| IT-1045 | Employee | Desktop screen is blank | Hardware & Peripheral | EQ-011 Desktop, BO-WS-01 | In Progress | High |
+| IT-1046 | Employee 2 | Mac mini cannot launch the work app | Software & Application | EQ-001 Mac mini, BO-WS-02 | Resolved | Medium |
+| IT-1047 | Guest | Meeting room TV shows no input | Meeting & Presentation | EQ-006 TV Display, BO-MR-01 | Open | Unclassified |
+| IT-1048 | Employee | Laptop charging is intermittent | Hardware & Peripheral | EQ-008 Laptop, BO-WS-01 | In Progress | Medium |
+| IT-1049 | Employee 2 | Cannot sign in to the internal work service | Account & Access | Chưa xác định thiết bị; người gửi làm việc tại Table 2 | Open | Unclassified |
+| IT-1050 | Employee | Desktop application update assistance | Software & Application | EQ-017 Desktop, BO-WS-02 | Closed | Low |
+
+Mã tra cứu Guest trong prototype là DEMO-7K4P (Screen Share), DEMO-SC4N (Scanner) và DEMO-TV01 (TV Display). Đây là mã demo công khai; mã thực tế phải được giữ riêng và cấp theo F-10/F-11. Các mã tham chiếu và thiết bị của hồ sơ mẫu có thể khác khi dữ liệu trình duyệt đã có bản ghi trùng mã.
 
 ## 8. Acceptance Criteria
 

@@ -13,7 +13,7 @@ Nguồn: [F-06_Knowledge_Base.md](../F-06_Knowledge_Base.md).
 5. Người dùng đọc hướng dẫn và thử thao tác thực tế. Nếu vấn đề được giải quyết, luồng kết thúc.
 6. Nếu vẫn cần hỗ trợ, người dùng có thể tạo ticket: Employee chuyển F-02, Guest chuyển F-10; IT quay về khu vực làm việc của mình.
 
-**Ví dụ:** Nhân viên tìm từ khóa iPad để đọc hướng dẫn preview. Nếu không thể thực hiện sau khi đọc, mở Quick Support Request để mô tả vấn đề đang gặp.
+**Ví dụ:** Nhân viên tìm Printer hoặc Scanner để đọc hướng dẫn sử dụng EQ-009 tại Shared Workspace hoặc EQ-010 tại Table 2. Nếu chưa xử lý được sau khi đọc, mở Quick Support Request và chọn thiết bị tương ứng.
 
 ## 2. Sơ đồ 5.2 – Tạo, chỉnh sửa và công bố bài viết
 
@@ -37,7 +37,7 @@ Nguồn: [F-06_Knowledge_Base.md](../F-06_Knowledge_Base.md).
 3. Hệ thống kiểm tra trạng thái, phiên bản hiện tại và hành động. Nếu có thay đổi đồng thời hoặc dữ liệu không hợp lệ, báo lỗi và yêu cầu tải lại.
 4. Khi lưu thành công, hệ thống cập nhật trạng thái công bố và thời điểm thay đổi. Bài Hidden không còn xuất hiện trong tìm kiếm hoặc trang chi tiết công khai; bài Published xuất hiện khi người đọc tải lại.
 
-**Ví dụ:** IT nhận thấy hướng dẫn Screen Share không phù hợp với model mới. IT ẩn bài, cập nhật theo thiết bị đã xác minh và công bố lại.
+**Ví dụ:** IT nhận thấy hướng dẫn Screen Share tại Meeting Room (EQ-007, BO-MR-01) không phù hợp với model đã xác minh. IT ẩn bài, cập nhật theo thiết bị đã xác minh và công bố lại.
 
 ## 4. Mối liên hệ giữa ba sơ đồ
 

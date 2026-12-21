@@ -19,7 +19,7 @@ Nguồn: [F-08_Ticket_Comments.md](../F-08_Ticket_Comments.md).
 5. Hệ thống gán danh tính người gửi và thời điểm, lưu comment trong điều kiện ticket vẫn được phép nhận trao đổi.
 6. Nếu lưu thành công, cập nhật hội thoại. Nếu kết quả chưa xác định, kiểm tra lần gửi trước hoặc cho phép thử lại, tránh gửi trùng.
 
-**Ví dụ:** IT hỏi nhân viên đã thử cắm lại cáp màn hình chưa. Nhân viên trả lời trong ticket và mô tả thêm hiện tượng. Nếu ticket đang Resolved nhưng sự cố vẫn tồn tại, nhân viên dùng Still Need Support trong F-05 để đưa ticket trở lại In Progress; gửi comment đơn thuần không thực hiện chuyển trạng thái.
+**Ví dụ:** Trong IT-1045, IT hỏi nhân viên đã kiểm tra kết nối màn hình Desktop EQ-011 tại Table 1 chưa. Nhân viên trả lời trong ticket và mô tả thêm trạng thái đèn nguồn. Nếu ticket đang Resolved nhưng sự cố vẫn tồn tại, nhân viên dùng Still Need Support trong F-05 để đưa ticket trở lại In Progress; gửi comment đơn thuần không thực hiện chuyển trạng thái.
 
 ## 3. Mối liên hệ giữa hai sơ đồ
 

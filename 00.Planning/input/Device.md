@@ -93,18 +93,18 @@ Tổng theo loại: 8 Desktop, 3 Laptop, 1 Mac mini, 1 iPad, 1 Printer, 1 Scanne
 
 Nhóm yêu cầu được chọn theo vấn đề người dùng cần hỗ trợ. Một ticket có thể liên kết với một hồ sơ thiết bị cụ thể khi xác định được.
 
-| Request Category | Ví dụ |
+| Request Category | Ví dụ theo LayoutBO.png |
 | --- | --- |
-| Device Usage | Hướng dẫn sử dụng Desktop, Mac mini, iPad, Printer, Scanner, TV hoặc thiết bị Screen Share. |
-| Hardware & Peripheral | Desktop hoặc Laptop không bật, màn hình không hiển thị, chuột không kết nối. |
-| Software & Application | Hỗ trợ cài đặt và cấu hình phần mềm, lỗi ứng dụng công việc. |
-| Network & Connectivity | Không vào được mạng, lỗi Wi-Fi hoặc kết nối có dây. |
-| Printing & Scanning | Cài đặt, kết nối máy in, lỗi in hoặc quét tài liệu. |
-| Meeting & Presentation | Kết nối phòng họp, trình chiếu, lỗi âm thanh hoặc chia sẻ màn hình. |
-| Account & Access | Hỗ trợ đăng nhập hoặc truy cập dịch vụ nội bộ. |
-| Other | Vấn đề IT chưa thuộc các nhóm trên. |
+| Device Usage | Nhân viên cần hướng dẫn preview trên iPad EQ-003 tại Table 1 (BO-WS-01). |
+| Hardware & Peripheral | Desktop EQ-011 tại Table 1 không hiển thị; Laptop EQ-008 tại Table 1 ngắt sạc liên tục. |
+| Software & Application | Ứng dụng công việc trên Mac mini EQ-001 tại Table 2 không khởi chạy; Desktop EQ-017 cần cập nhật ứng dụng. |
+| Network & Connectivity | Laptop EQ-004 tại Table 2 thường xuyên mất kết nối Wi-Fi. |
+| Printing & Scanning | Lệnh in bị giữ tại Printer EQ-009 dùng chung (BO-WS-00); Scanner EQ-010 tại Table 2 không lưu được PDF. |
+| Meeting & Presentation | Screen Sharing Device EQ-007 kết nối nhưng TV Display không hiển thị; TV Display EQ-006 báo No Signal trong Meeting Room. |
+| Account & Access | Nhân viên tại Table 2 không đăng nhập được dịch vụ nội bộ, có thể gửi ticket mà chưa xác định thiết bị. |
+| Other | Nhân viên cần IT khảo sát nhu cầu bố trí thiết bị tại Workspace, chưa xác định thiết bị liên quan. |
 
-Với các yêu cầu liên quan đến phần mềm, tài khoản hoặc kết nối chung, trường thiết bị có thể để trống.
+Với các yêu cầu liên quan đến phần mềm, tài khoản hoặc kết nối chung, trường thiết bị có thể để trống. Danh sách 12 request minh họa cùng trạng thái và mã tham chiếu được mô tả tại [F-02 – Sample Request Scenarios](../../01.Analysis/F-02_Submit_Support_Request.md#75-sample-request-scenarios).
 
 ## 5. Knowledge Base - Initial Topics
 

@@ -14,7 +14,7 @@ Nguồn: [F-03_View_My_Requests.md](../F-03_View_My_Requests.md).
 6. Khi tìm kiếm/lọc, hệ thống áp dụng từ khóa mã hoặc tiêu đề và bộ lọc trạng thái trong phạm vi ticket cá nhân. Nếu không có kết quả, người dùng có thể đổi hoặc xóa bộ lọc. Nếu có kết quả, hiển thị danh sách đã lọc.
 7. Khi chọn một ticket, hệ thống chuyển sang luồng xem chi tiết tại sơ đồ 5.2.
 
-**Ví dụ:** Nhân viên muốn tìm các vấn đề chưa được IT tiếp nhận, chọn Open. Nếu có nhiều yêu cầu về phòng họp, nhập thêm từ khóa TV để thu hẹp kết quả.
+**Ví dụ:** Nhân viên demo.employee muốn tìm yêu cầu IT-1043 về Printer EQ-009 dùng chung, chọn Open rồi nhập Printer để thu hẹp kết quả.
 
 ## 2. Sơ đồ 5.2 – Xem chi tiết và hành động có thể thực hiện
 
@@ -35,7 +35,7 @@ Nguồn: [F-03_View_My_Requests.md](../F-03_View_My_Requests.md).
 | Resolved | Có kết quả xử lý; kiểm tra và chuyển sang F-05 để xác nhận. |
 | Closed | Đã hoàn tất; xem lại lịch sử. |
 
-**Ví dụ:** IT sửa lỗi trình chiếu và chuyển ticket sang Resolved. Khi nhân viên tải lại chi tiết, kết quả mới xuất hiện cùng nút xác nhận. Nhân viên thử thiết bị trước khi lựa chọn kết quả tại F-05.
+**Ví dụ:** IT hỗ trợ cấu hình preview cho iPad EQ-003 tại Table 1 và chuyển IT-1040 sang Resolved. Khi nhân viên tải lại chi tiết, kết quả mới xuất hiện cùng nút xác nhận. Nhân viên thử phát nội dung preview trước khi xác nhận tại F-05.
 
 ## 3. Mối liên hệ giữa hai sơ đồ
 

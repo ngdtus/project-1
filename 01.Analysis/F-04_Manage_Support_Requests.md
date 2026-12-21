@@ -57,11 +57,11 @@ Hàng đợi mặc định hiển thị ticket chưa Closed theo thứ tự tạ
 
 | Priority | Meaning | Example |
 | --- | --- | --- |
-| Unclassified | Chưa được IT đánh giá khi ticket mới tạo. | Yêu cầu Open mới. |
-| Low | Vấn đề ít ảnh hưởng, người dùng vẫn làm việc bình thường. | Hỏi cách sử dụng chức năng preview. |
-| Medium | Ảnh hưởng một phần công việc, có thể xử lý theo thứ tự thông thường. | Thiết bị ngoại vi hoạt động không ổn định. |
-| High | Công việc chính bị gián đoạn hoặc nhiều người bị ảnh hưởng. | Laptop của nhân viên không khởi động. |
-| Urgent | Gián đoạn nghiêm trọng hoặc gần như không có phương án thay thế phù hợp. | Thiết bị chia sẻ màn hình lỗi ngay trước cuộc họp quan trọng. |
+| Unclassified | Chưa được IT đánh giá khi ticket mới tạo. | Guest báo TV Display EQ-006 tại Meeting Room hiển thị No Signal (IT-1047, Open). |
+| Low | Vấn đề ít ảnh hưởng, người dùng vẫn làm việc bình thường. | Hỏi cách preview nội dung trên iPad EQ-003 tại Table 1 (IT-1040). |
+| Medium | Ảnh hưởng một phần công việc, có thể xử lý theo thứ tự thông thường. | Scanner EQ-010 tại Table 2 không lưu được PDF (IT-1044). |
+| High | Công việc chính bị gián đoạn hoặc nhiều người bị ảnh hưởng. | Desktop EQ-011 tại Table 1 hiển thị màn hình đen, nhân viên chưa thể làm việc (IT-1045). |
+| Urgent | Gián đoạn nghiêm trọng hoặc gần như không có phương án thay thế phù hợp. | Screen Sharing Device EQ-007 lỗi ngay trước cuộc họp quan trọng và chưa có phương án trình chiếu thay thế. |
 
 Mức Priority là đề xuất cho MVP. IT đánh giá dựa trên tình huống thực tế; loại thiết bị hoặc Category không tự xác định Priority.
 
