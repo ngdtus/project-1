@@ -4,12 +4,82 @@ const badge = value => `<span class="badge ${safe(value.toLowerCase().replaceAll
 const catalog = [{"id":"D-01","group":"Computer","section":"Computer","name":"Laptop","vi":"Máy tính xách tay","source":"Layout","support":"Hướng dẫn sử dụng, khởi động, hiệu năng, pin, sạc, kết nối mạng."},{"id":"D-02","group":"Computer","section":"Computer","name":"Mac mini","vi":"Máy tính Mac mini","source":"Layout","support":"Thiết lập máy, kết nối màn hình, bàn phím, chuột, ứng dụng và sự cố hệ điều hành."},{"id":"D-03","group":"Peripheral","section":"Peripheral","name":"Monitor","vi":"Màn hình máy tính rời","source":"Reference","support":"Chọn nguồn tín hiệu, cài đặt độ phân giải, lỗi hiển thị."},{"id":"D-04","group":"Peripheral","section":"Input \u0026 Audio","name":"Keyboard","vi":"Bàn phím","source":"Reference","support":"Ghép nối, cấu hình ngôn ngữ, lỗi phím."},{"id":"D-05","group":"Peripheral","section":"Input \u0026 Audio","name":"Mouse","vi":"Chuột","source":"Reference","support":"Ghép nối, lỗi con trỏ hoặc con lăn."},{"id":"D-06","group":"Peripheral","section":"Peripheral","name":"Docking Station / USB Hub","vi":"Đế kết nối / bộ chia USB","source":"Reference","support":"Kết nối màn hình và thiết bị ngoại vi."},{"id":"D-07","group":"Peripheral","section":"Input \u0026 Audio","name":"Webcam","vi":"Camera máy tính","source":"Reference","support":"Chọn camera, cấp quyền và lỗi hình ảnh."},{"id":"D-08","group":"Peripheral","section":"Input \u0026 Audio","name":"Headset / Microphone","vi":"Tai nghe / micro","source":"Reference","support":"Ghép nối, chọn thiết bị âm thanh, lỗi thu phát âm thanh."},{"id":"D-09","group":"Peripheral","section":"Power \u0026 Cabling","name":"Charger / Power Adapter","vi":"Bộ sạc / bộ nguồn","source":"Reference","support":"Sạc pin, cấp nguồn, lỗi kết nối."},{"id":"D-10","group":"Peripheral","section":"Peripheral","name":"External Storage","vi":"USB / ổ lưu trữ di động","source":"Reference","support":"Nhận diện thiết bị và truy cập tệp."},{"id":"D-11","group":"Printing \u0026 Scanning","section":"Printing \u0026 Scanning","name":"Printer","vi":"Máy in","source":"Layout","support":"Cài đặt máy in, lệnh in, kẹt giấy, kết nối."},{"id":"D-12","group":"Printing \u0026 Scanning","section":"Printing \u0026 Scanning","name":"Multifunction Printer (MFP)","vi":"Máy in đa chức năng","source":"Reference","support":"In, quét, sao chép và kết nối mạng."},{"id":"D-13","group":"Printing \u0026 Scanning","section":"Printing \u0026 Scanning","name":"Scanner","vi":"Máy quét","source":"Layout","support":"Thiết lập quét và lưu tệp."},{"id":"D-14","group":"Printing \u0026 Scanning","section":"Printing \u0026 Scanning","name":"Photocopier","vi":"Máy photocopy","source":"Reference","support":"Hướng dẫn sao chép và in qua mạng."},{"id":"D-15","group":"Printing \u0026 Scanning","section":"Printing \u0026 Scanning","name":"Label Printer","vi":"Máy in nhãn","source":"Reference","support":"Thiết lập mẫu nhãn và kết nối."},{"id":"D-16","group":"Meeting Equipment","section":"Meeting Equipment","name":"Projector","vi":"Máy chiếu","source":"Reference","support":"Kết nối và trình chiếu."},{"id":"D-17","group":"Meeting Equipment","section":"Meeting Equipment","name":"TV / Meeting Room Display","vi":"TV / màn hình phòng họp","source":"Layout","support":"Bật màn hình, chọn đầu vào, lỗi hiển thị và âm thanh."},{"id":"D-18","group":"Meeting Equipment","section":"Meeting Equipment","name":"Video Conferencing Camera","vi":"Camera hội nghị","source":"Reference","support":"Thiết lập cuộc họp, chọn camera và lỗi hình ảnh."},{"id":"D-19","group":"Meeting Equipment","section":"Meeting Equipment","name":"Conference Speakerphone","vi":"Loa và micro hội nghị","source":"Reference","support":"Chọn thiết bị âm thanh và lỗi thu phát."},{"id":"D-20","group":"Meeting Equipment","section":"Meeting Equipment","name":"IP Phone","vi":"Điện thoại IP","source":"Reference","support":"Cấu hình, lỗi cuộc gọi và kết nối."},{"id":"D-21","group":"Mobile Device","section":"Mobile Device","name":"Tablet / iPad","vi":"Máy tính bảng (iPad)","source":"Layout","support":"Preview nội dung, kết nối Wi-Fi, ứng dụng, hiển thị và đồng bộ."},{"id":"D-22","group":"Network Equipment","section":"Network Equipment","name":"Wi-Fi Access Point","vi":"Điểm truy cập Wi-Fi","source":"Reference","support":"Tín hiệu yếu, mất hoặc gián đoạn kết nối."},{"id":"D-23","group":"Network Equipment","section":"Network Equipment","name":"Router","vi":"Bộ định tuyến","source":"Reference","support":"Sự cố kết nối Internet và mạng nội bộ."},{"id":"D-24","group":"Network Equipment","section":"Network Equipment","name":"Network Switch","vi":"Bộ chuyển mạch","source":"Reference","support":"Mất kết nối mạng có dây."},{"id":"D-25","group":"Network Equipment","section":"Network Equipment","name":"Network Adapter","vi":"Bộ chuyển đổi mạng","source":"Reference","support":"Lỗi nhận diện Ethernet hoặc Wi-Fi."},{"id":"D-26","group":"Peripheral","section":"Power \u0026 Cabling","name":"Connection Cable","vi":"Cáp HDMI, USB-C, Ethernet","source":"Reference","support":"Kiểm tra kết nối, lỗi tín hiệu và tương thích."},{"id":"D-27","group":"Peripheral","section":"Power \u0026 Cabling","name":"UPS","vi":"Bộ lưu điện","source":"Reference","support":"Cảnh báo nguồn và gián đoạn cấp điện cho thiết bị."},{"id":"D-28","group":"Meeting Equipment","section":"Meeting Equipment","name":"Screen Sharing Device","vi":"Thiết bị chia sẻ màn hình","source":"Layout","support":"Hướng dẫn kết nối, chia sẻ hoặc dừng chia sẻ màn hình, lỗi trình chiếu."},{"id":"D-29","group":"Mobile Device","section":"Mobile Device","name":"Company Smartphone","vi":"Điện thoại công ty","source":"Reference","support":"Kết nối Wi-Fi và cấu hình ứng dụng công việc."},{"id":"D-30","group":"Computer","section":"Computer","name":"Desktop","vi":"Máy tính để bàn / trạm làm việc","source":"Illustrated","support":"Hỗ trợ khởi động, kết nối màn hình, thiết bị ngoại vi, mạng và ứng dụng."}];
 const initialEquipment = [["EQ-001","Mac mini - Table 2","BO-WS-02","Unknown","Unknown","D-02","","",""],["EQ-002","Desktop - Table 2 (Upper left)","BO-WS-02","Unknown","Unknown","D-30","","",""],["EQ-003","iPad - Table 1","BO-WS-01","Unknown","Unknown","D-21","","",""],["EQ-004","Laptop - Table 2 (Middle right)","BO-WS-02","Unknown","Unknown","D-01","","",""],["EQ-005","Laptop - Table 1 (Upper left)","BO-WS-01","Unknown","Unknown","D-01","","",""],["EQ-006","TV Display - Meeting Room","BO-MR-01","Unknown","Unknown","D-17","","",""],["EQ-007","Screen Sharing Device - Meeting Room","BO-MR-01","Unknown","Unknown","D-28","","",""],["EQ-008","Laptop - Table 1 (Lower right)","BO-WS-01","Unknown","Unknown","D-01","","",""],["EQ-009","Printer - Shared Workspace","BO-WS-00","Unknown","Unknown","D-11","","",""],["EQ-010","Scanner - Table 2","BO-WS-02","Unknown","Unknown","D-13","","",""],["EQ-011","Desktop - Table 1 (Upper right)","BO-WS-01","Unknown","Unknown","D-30","","",""],["EQ-012","Desktop - Table 1 (Middle left)","BO-WS-01","Unknown","Unknown","D-30","","",""],["EQ-013","Desktop - Table 1 (Lower left)","BO-WS-01","Unknown","Unknown","D-30","","",""],["EQ-014","Desktop - Table 2 (Upper right)","BO-WS-02","Unknown","Unknown","D-30","","",""],["EQ-015","Desktop - Table 2 (Middle left)","BO-WS-02","Unknown","Unknown","D-30","","",""],["EQ-016","Desktop - Table 2 (Lower left)","BO-WS-02","Unknown","Unknown","D-30","","",""],["EQ-017","Desktop - Table 2 (Lower right)","BO-WS-02","Unknown","Unknown","D-30","","",""]];
 const devices=initialEquipment.map(d=>[...d]);
-const tickets = [
-  {id:'IT-1042', title:'Screen sharing not working',category:'Meeting & Presentation',device:'EQ-007',status:'In Progress',priority:'High',name:'Minh Tran',type:'Guest',code:'DEMO-7K4P',description:'The meeting room display does not show the shared screen.'},
-  {id:'IT-1041', title:'Laptop cannot connect to Wi-Fi',category:'Network & Connectivity',device:'EQ-004',status:'Open',priority:'Medium',name:'Demo Employee',type:'Employee',description:'Wi-Fi disconnects during work.'},
-  {id:'IT-1040', title:'iPad preview setup',category:'Device Usage',device:'EQ-003',status:'Resolved',priority:'Low',name:'Demo Employee',type:'Employee',description:'Help configuring preview mode.',resolution:'Preview setup completed. Please confirm it works.'},
-  {id:'IT-1039', title:'Desktop display settings',category:'Hardware & Peripheral',device:'EQ-002',status:'Closed',priority:'Low',name:'Demo Employee',type:'Employee',description:'Adjust display resolution.'}
+const requestExamples = [
+  {
+    exampleKey:'layout-desktop-display',id:'IT-1039',title:'Desktop display settings',category:'Hardware & Peripheral',
+    device:'EQ-002',status:'Closed',priority:'Low',name:'Demo Employee',type:'Employee',owner:'demo.employee',
+    description:'The Desktop marker beside the Mac mini at Table 2 (BO-WS-02) needs display resolution settings checked.',
+    resolution:'Checked the display connection and adjusted the resolution to the supported setting.',
+    feedback:'The display is clear and working normally.',guideTitle:'Use a desktop at the workspace'
+  },
+  {
+    exampleKey:'layout-ipad-preview',id:'IT-1040',title:'iPad preview setup',category:'Device Usage',
+    device:'EQ-003',status:'Resolved',priority:'Low',name:'Demo Employee',type:'Employee',owner:'demo.employee',
+    description:'The iPad at Table 1 (BO-WS-01) needs help opening preview content and checking playback.',
+    resolution:'Connected the iPad to the office Wi-Fi and checked the preview application. Please confirm playback.',
+    guideTitle:'Use iPad for preview'
+  },
+  {
+    exampleKey:'layout-laptop-wifi',id:'IT-1041',title:'Laptop cannot connect to Wi-Fi',category:'Network & Connectivity',
+    device:'EQ-004',status:'Open',priority:'Unclassified',name:'Demo Employee',type:'Employee',owner:'demo.employee',
+    description:'The Laptop at Table 2, middle right (BO-WS-02), repeatedly disconnects from the office Wi-Fi during work.'
+  },
+  {
+    exampleKey:'layout-screen-share',id:'IT-1042',title:'Screen sharing not working',category:'Meeting & Presentation',
+    device:'EQ-007',status:'In Progress',priority:'High',name:'Minh Tran',type:'Guest',code:'DEMO-7K4P',
+    description:'The Screen Sharing Device in Meeting Room (BO-MR-01) connects to the laptop, but the TV Display shows no shared content.',
+    guideTitle:'Share your screen in the meeting room',comment:'IT requested a check of the selected TV input before the next meeting.'
+  },
+  {
+    exampleKey:'layout-printer-queue',id:'IT-1043',title:'Shared printer queue is stuck',category:'Printing & Scanning',
+    device:'EQ-009',status:'Open',priority:'Unclassified',name:'Demo Employee',type:'Employee',owner:'demo.employee',
+    description:'Print jobs sent to the shared Printer between Table 1 and Table 2 (BO-WS-00) remain in the queue and no pages print.'
+  },
+  {
+    exampleKey:'layout-scanner-pdf',id:'IT-1044',title:'Scanner cannot save PDF',category:'Printing & Scanning',
+    device:'EQ-010',status:'Resolved',priority:'Medium',name:'An Nguyen',type:'Guest',code:'DEMO-SC4N',
+    description:'The Scanner at Table 2 (BO-WS-02) previews the scanned document but fails when saving the PDF.',
+    resolution:'Checked the scanning application and selected an approved writable folder. A test scan saved successfully. Please confirm.',
+    guideTitle:'Scan documents at Table 2'
+  },
+  {
+    exampleKey:'layout-desktop-blank',id:'IT-1045',title:'Desktop screen is blank',category:'Hardware & Peripheral',
+    device:'EQ-011',status:'In Progress',priority:'High',name:'Demo Employee',type:'Employee',owner:'demo.employee',
+    description:'The Desktop at Table 1, upper right (BO-WS-01), shows a blank screen although the power indicator is on.',
+    guideTitle:'Use a desktop at the workspace',comment:'IT is checking the display connection and power state.'
+  },
+  {
+    exampleKey:'layout-mac-app',id:'IT-1046',title:'Mac mini cannot launch the work app',category:'Software & Application',
+    device:'EQ-001',status:'Resolved',priority:'Medium',name:'Second Employee',type:'Employee',owner:'demo.employee2',
+    description:'The approved work application on the Mac mini at Table 2 (BO-WS-02) closes immediately when opened.',
+    resolution:'Checked the application version and restarted the approved application. It opened successfully during the test.',
+    guideTitle:'Getting started with your Mac mini'
+  },
+  {
+    exampleKey:'layout-tv-input',id:'IT-1047',title:'Meeting room TV shows no input',category:'Meeting & Presentation',
+    device:'EQ-006',status:'Open',priority:'Unclassified',name:'Linh Pham',type:'Guest',code:'DEMO-TV01',
+    description:'The TV Display in Meeting Room (BO-MR-01) displays No Signal before a scheduled meeting.'
+  },
+  {
+    exampleKey:'layout-laptop-charging',id:'IT-1048',title:'Laptop charging is intermittent',category:'Hardware & Peripheral',
+    device:'EQ-008',status:'In Progress',priority:'Medium',name:'Demo Employee',type:'Employee',owner:'demo.employee',
+    description:'The Laptop at Table 1, lower right (BO-WS-01), stops charging intermittently while its adapter is connected.',
+    comment:'IT is checking the approved power adapter and connection before deciding whether maintenance is required.'
+  },
+  {
+    exampleKey:'layout-account-access',id:'IT-1049',title:'Cannot sign in to the internal work service',category:'Account & Access',
+    device:'',status:'Open',priority:'Unclassified',name:'Second Employee',type:'Employee',owner:'demo.employee2',
+    description:'An employee working at Table 2 cannot access an internal service. No specific equipment fault has been identified.'
+  },
+  {
+    exampleKey:'layout-desktop-update',id:'IT-1050',title:'Desktop application update assistance',category:'Software & Application',
+    device:'EQ-017',status:'Closed',priority:'Low',name:'Demo Employee',type:'Employee',owner:'demo.employee',
+    description:'Help updating the approved work application on the Desktop at Table 2, lower right (BO-WS-02).',
+    resolution:'Updated the approved application and checked that it launches successfully.',
+    feedback:'The application works after the update.'
+  }
 ];
+const tickets=[];
 const guides = [
  ['Device Usage','Getting started with your Mac mini','Connect your monitor, keyboard and mouse.','1. Connect the Mac mini to its power supply and monitor.\n2. Connect the keyboard and mouse using the approved cable or Bluetooth connection.\n3. Power on the Mac mini and wait for the login screen.\n4. Open display settings and select the display and resolution appropriate for your setup.\n5. If the monitor or input devices are not detected, check their power and connections, then contact IT.'],
  ['Meeting & Presentation','Share your screen in the meeting room','Connect a laptop to the meeting room display.','1. Turn on the meeting room display and screen sharing device.\n2. Select the input designated for screen sharing.\n3. On your laptop, follow the pairing instructions shown on the meeting room device.\n4. Check that the shared screen is visible before starting the meeting.\n5. When finished, stop sharing from your laptop and return the display to its previous input.'],
@@ -142,7 +212,6 @@ const submit=(label='Save changes',id='')=>`<p class="error" id="form-error" rol
 const stamp=()=>({actor:account?.name||'Requester',at:now()});
 const key='ikigai-prototype-v2';
 const seedDate='2026-12-18T09:00:00+07:00';
-tickets.forEach((t,i)=>Object.assign(t,{owner:t.type==='Employee'?'demo.employee':null,created: new Date(Date.parse(seedDate)-i*3600000).toISOString(),updated:seedDate,history:[{at:seedDate,actor:t.name,text:'Request created'},{at:seedDate,actor:'IT Support',text:t.status}],comments:[]}));
 guides.push(['Meeting & Presentation','Connect a laptop to the meeting room TV','Choose the correct display input.','1. Turn on the meeting room display.\n2. Connect the laptop using an approved cable or the supported wireless display method.\n3. Select the matching input on the TV.\n4. Open display settings on your laptop and choose duplicate or extend.\n5. Verify the image and audio before the meeting.'],['Meeting & Presentation','Troubleshoot a blank meeting room display','Check the input and connection.','1. Check that the meeting room display is powered on.\n2. Confirm the selected input matches the connected device.\n3. Check the cable or reconnect the screen sharing device.\n4. Open your laptop display settings and check whether the external display is detected.\n5. If the screen remains blank, submit a support request with the equipment code and the steps you already tried.']);
 guides.forEach((g,i)=>g.push('Published',['D-02','D-28','D-21','D-01','D-17','D-17'][i],seedDate,'IT Support'));
 const layoutVersion='LayoutBO-2026-12-21';
@@ -152,6 +221,56 @@ const newLayoutGuides=[
  ['Printing & Scanning','Scan documents at Table 2','Prepare, scan and save a document.','1. Check that the scanner at Table 2 is powered on and connected.\n2. Open the approved scanning application and select the scanner.\n3. Position the document as indicated on the device, preview the scan and verify its orientation.\n4. Save the file to the approved location. If the scanner is unavailable, provide its equipment code and the error message to IT.','Published','D-13',seedDate,'IT Support']
 ];
 guides.push(...newLayoutGuides);
+const requestExamplesVersion='LayoutBO-request-examples-2026-12-21';
+function createExampleRequest(example,availableGuides,id=example.id,device=example.device,code=example.code){
+  const {guideTitle,comment,...fields}=example;
+  const time=Date.parse('2026-12-21T09:00:00+07:00')+(Number(example.id.slice(3))-1039)*30*60000;
+  const at=minutes=>new Date(time+minutes*60000).toISOString();
+  const history=[{at:at(0),actor:example.name,text:'Request created'}];
+  if(example.status!=='Open')history.push({at:at(5),actor:'IT Support',text:'Started work · Priority: '+example.priority});
+  if(['Resolved','Closed'].includes(example.status))history.push({at:at(20),actor:'IT Support',text:example.resolution});
+  if(example.status==='Closed')history.push({at:at(30),actor:example.name,text:'Confirmed resolution. '+example.feedback});
+  const guideIndex=availableGuides.findIndex(g=>g[1]===guideTitle&&g[4]==='Published');
+  return {...fields,id,device,code:example.type==='Guest'?code:id,owner:example.owner||null,
+    created:at(0),updated:history[history.length-1].at,history,
+    comments:comment?[{at:at(10),actor:'IT Support',text:comment}]:[],
+    guideIds:guideIndex<0?[]:[guideIndex],attachments:[]};
+}
+tickets.push(...requestExamples.map(example=>createExampleRequest(example,guides)).sort((a,b)=>b.created.localeCompare(a.created)));
+function mergeRequestExamples(saved){
+  const oldDescriptions={
+    'IT-1039':'Adjust display resolution.',
+    'IT-1040':'Help configuring preview mode.',
+    'IT-1041':'Wi-Fi disconnects during work.',
+    'IT-1042':'The meeting room display does not show the shared screen.'
+  };
+  const usedIds=new Set(saved.tickets.map(t=>t.id));
+  const usedCodes=new Set(saved.tickets.filter(t=>t.type==='Guest').map(t=>t.code));
+  let nextId=Math.max(1050,...saved.tickets.map(t=>Number(/^IT-(\d+)$/.exec(t.id)?.[1])||0));
+  for(const example of requestExamples){
+    if(oldDescriptions[example.id]){
+      const original=saved.tickets.find(t=>t.id===example.id&&t.type===example.type&&t.device===example.device&&t.description===oldDescriptions[example.id]);
+      if(original){original.description=example.description;original.exampleKey=example.exampleKey;}
+      continue;
+    }
+    if(saved.tickets.some(t=>t.exampleKey===example.exampleKey))continue;
+    let id=example.id;
+    if(usedIds.has(id)){do{id='IT-'+(++nextId);}while(usedIds.has(id));}
+    usedIds.add(id);
+    let code=example.code;
+    if(example.type==='Guest'){
+      let suffix=2;
+      while(usedCodes.has(code))code=example.code+suffix++;
+      usedCodes.add(code);
+    }
+    const seed=initialEquipment.find(d=>d[0]===example.device);
+    const matching=seed&&(saved.devices.find(d=>d[1]===seed[1]&&d[2]===seed[2]&&d[5]===seed[5])||
+      saved.devices.find(d=>d[0]===seed[0]&&d[2]===seed[2]&&d[5]===seed[5]));
+    saved.tickets.push(createExampleRequest(example,saved.guides,id,matching?.[0]||'',code));
+  }
+  saved.tickets.sort((a,b)=>(b.created||'').localeCompare(a.created||''));
+  saved.requestExamplesVersion=requestExamplesVersion;
+}
 function migrateLayout(saved){
   // Map the original demo identifiers to the new layout while retaining user-entered data.
   const oldTypes=['D-02','D-03','D-21','D-01','D-01','D-17','D-28'];
@@ -201,10 +320,10 @@ function loadSavedData() {
     if(!raw) return true;
     const saved=JSON.parse(raw);
     if(!Array.isArray(saved.tickets)||!Array.isArray(saved.devices)||!Array.isArray(saved.guides))return false;
-    if(saved.layoutVersion!==layoutVersion){
-      migrateLayout(saved);
-      try{localStorage.setItem(key,JSON.stringify(saved));}catch{}
-    }
+    let updated=false;
+    if(saved.layoutVersion!==layoutVersion){migrateLayout(saved);updated=true;}
+    if(saved.requestExamplesVersion!==requestExamplesVersion){mergeRequestExamples(saved);updated=true;}
+    if(updated){try{localStorage.setItem(key,JSON.stringify(saved));}catch{}}
     tickets.splice(0,tickets.length,...saved.tickets);
     devices.splice(0,devices.length,...saved.devices);
     guides.splice(0,guides.length,...saved.guides);
@@ -212,7 +331,7 @@ function loadSavedData() {
   } catch { return false; }
 }
 loadSavedData();
-function save(){localStorage.setItem(key,JSON.stringify({layoutVersion,tickets,devices,guides}));}
+function save(){localStorage.setItem(key,JSON.stringify({layoutVersion,requestExamplesVersion,tickets,devices,guides}));}
 const trackLimitKey='ikigai-track-attempts-v2';
 function readTrackLimit(){
   try {
@@ -573,7 +692,7 @@ function clearRecordFilters(){
 function render(){const items=menus[role];if(!items.some(m=>m[0]===page))page='home';$('navigation').innerHTML=navigationMarkup(items);$('crumb').textContent=items.find(m=>m[0]===page)[2];$('account').innerHTML=role==='guest'?'<button class="secondary" data-go="login">Sign in</button>':`<span>${safe(account.name)}</span><button class="secondary" id="logout">${icon("logout")} Logout</button>`;let html='';
 if(page==='home')html=overview();
 if(page==='submit')html=requestForm();
-if(page==='track')html=heading('Track request','Enter the private code you received when submitting your request.')+`<form id="track-form" class="card form-card" novalidate><label class="field">Ticket code<input name="code" autocomplete="off" spellcheck="false" placeholder="Enter your ticket code" required></label><p class="sub">Sample code: DEMO-7K4P. Keep your own code private.</p>${submit('Track request')}<p class="sub">Lost your code? Contact IT directly or <button type="button" class="ticket-link" data-go="submit">submit a new request</button>.</p></form>`;
+if(page==='track')html=heading('Track request','Enter the private code you received when submitting your request.')+`<form id="track-form" class="card form-card" novalidate><label class="field">Ticket code<input name="code" autocomplete="off" spellcheck="false" placeholder="Enter your ticket code" required></label><p class="sub">Sample codes: DEMO-7K4P (Screen Share), DEMO-SC4N (Scanner), DEMO-TV01 (TV Display). Keep your own code private.</p>${submit('Track request')}<p class="sub">Lost your code? Contact IT directly or <button type="button" class="ticket-link" data-go="submit">submit a new request</button>.</p></form>`;
 if(page==='login')html=heading('Sign in','Access your employee or IT support account.')+`<form id="login-form" class="card form-card"><label class="field">Username<input name="username" autocomplete="username" required></label><label class="field">Password<input name="password" id="password" type="password" autocomplete="current-password" required></label><button type="button" class="secondary" id="show-password">Show password</button><p class="notice">Demo accounts: demo.employee / demo.employee2 / demo.it<br>Password: Demo123!</p>${submit('Sign in')}<div class="form-actions"><button type="button" class="secondary" data-go="submit">Quick support</button><button type="button" class="secondary" data-go="track">Track request</button></div></form>`;
 if(page==='tickets')html=heading(role==='it'?'Support requests':'My requests','Find and manage support requests.',role==='employee'?'<button class="primary" data-go="submit">New request</button>':'')+recordFilters('tickets');
 if(page==='equipment')html=heading('Equipment Management','Manage registered devices, locations and maintenance.','<button class="primary" id="add-device">Add equipment</button>')+equipmentTabs()+`<details class="card layout"><summary>Back Office layout · 4 areas</summary><img src="../../00.Planning/input/LayoutBO.png" alt="Back Office layout showing Table 1, Table 2, shared printer, meeting room, storage, corridor and stairs"><p class="sub">Workspace (Table 1, Table 2 and shared equipment), Meeting Room, Storage and Corridor including Stairs Down. Equipment records are based on the illustrated locations.</p></details>`+recordFilters('equipment');
