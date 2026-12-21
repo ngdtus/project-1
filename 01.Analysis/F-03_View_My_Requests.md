@@ -8,7 +8,7 @@
 | Feature Name | View My Requests |
 | Priority | Must |
 | Scope | Core |
-| Sources | [Project Objective](../00.Objective.md), [F-01 Login & Logout](F-01_Login_Logout.md), [F-02 Submit Support Request](F-02_Submit_Support_Request.md) |
+| Sources | [Project Objective](../00.Planning/Objective.md), [F-01 Login & Logout](F-01_Login_Logout.md), [F-02 Submit Support Request](F-02_Submit_Support_Request.md) |
 
 ### Business Objective
 

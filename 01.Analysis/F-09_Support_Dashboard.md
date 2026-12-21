@@ -8,7 +8,7 @@
 | Feature Name | Support Dashboard |
 | Priority | Could |
 | Scope | Optional |
-| Sources | [Project Objective](../00.Objective.md), [F-04 Manage Support Requests](F-04_Manage_Support_Requests.md), [F-07 Equipment Management](F-07_Equipment_Management.md) |
+| Sources | [Project Objective](../00.Planning/Objective.md), [F-04 Manage Support Requests](F-04_Manage_Support_Requests.md), [F-07 Equipment Management](F-07_Equipment_Management.md) |
 
 ### Business Objective
 

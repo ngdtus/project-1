@@ -8,7 +8,7 @@
 | Feature Name | Submit Support Request |
 | Priority | Must |
 | Scope | Core |
-| Sources | [Project Objective](../00.Objective.md), [Device Catalog](../input/Device.md), [F-01 Login & Logout](F-01_Login_Logout.md) |
+| Sources | [Project Objective](../00.Planning/Objective.md), [Device Catalog](../00.Planning/input/Device.md), [F-01 Login & Logout](F-01_Login_Logout.md) |
 
 ### Business Objective
 
@@ -55,16 +55,16 @@ Quyền được kiểm tra khi mở form và khi gửi dữ liệu. Hệ thốn
 
 ### 4.2 Support Request Categories
 
-Sử dụng thống nhất danh mục nhóm yêu cầu tại [Device.md](../input/Device.md).
+Sử dụng thống nhất danh mục nhóm yêu cầu tại [Device.md](../00.Planning/input/Device.md).
 
 | Category | Example | Suggested Equipment |
 | --- | --- | --- |
-| Device Usage | Hướng dẫn sử dụng iPad để preview nội dung. | EQ-003 iPad Preview |
-| Hardware & Peripheral | Laptop không khởi động hoặc màn hình không hiển thị. | EQ-004 Laptop hoặc EQ-002 Monitor |
-| Software & Application | Cài đặt, cấu hình hoặc sửa lỗi phần mềm văn phòng. | Laptop / Mac mini, nếu xác định được |
+| Device Usage | Hướng dẫn sử dụng iPad để preview nội dung. | EQ-003 iPad (Table 1) |
+| Hardware & Peripheral | Laptop không khởi động hoặc màn hình không hiển thị. | EQ-004 Laptop (Table 2) hoặc EQ-002 Desktop (Table 2) |
+| Software & Application | Cài đặt, cấu hình hoặc sửa lỗi phần mềm văn phòng. | Desktop / Laptop / Mac mini, nếu xác định được |
 | Network & Connectivity | Không vào được Wi-Fi trong văn phòng. | Có thể bỏ trống |
-| Printing & Scanning | Không kết nối được máy in hoặc máy quét. | Thiết bị in ấn đã có trong danh sách, nếu xác định được |
-| Meeting & Presentation | Laptop không chia sẻ được màn hình lên TV phòng họp. | EQ-006 TV/Display hoặc EQ-007 Screen Sharing Device |
+| Printing & Scanning | Không kết nối được máy in hoặc máy quét. | EQ-009 Printer (Shared Workspace) hoặc EQ-010 Scanner (Table 2) |
+| Meeting & Presentation | Laptop không chia sẻ được màn hình lên TV phòng họp. | EQ-006 TV Display hoặc EQ-007 Screen Sharing Device |
 | Account & Access | Không truy cập được tài khoản hoặc dịch vụ nội bộ. | Có thể bỏ trống |
 | Other | Nhu cầu hỗ trợ IT chưa thuộc nhóm trên. | Có thể bỏ trống |
 
@@ -124,7 +124,7 @@ flowchart TD
     I --> END((End))
 ```
 
-Ví dụ, khi báo lỗi trình chiếu, nhân viên tìm theo vị trí BO-MR-01 và chọn EQ-006 TV/Display hoặc EQ-007 Screen Sharing Device. Nếu chưa biết thiết bị nào gây ra vấn đề, nhân viên có thể mô tả hiện tượng và để IT xác định khi xử lý.
+Ví dụ, khi báo lỗi trình chiếu, nhân viên tìm theo vị trí BO-MR-01 và chọn EQ-006 TV Display hoặc EQ-007 Screen Sharing Device. Tương tự, tìm BO-WS-00 để chọn EQ-009 Printer hoặc BO-WS-02 để chọn EQ-010 Scanner. Nếu chưa biết thiết bị nào gây ra vấn đề, nhân viên có thể mô tả hiện tượng và để IT xác định khi xử lý.
 
 ### 5.3 Submission Validation and Safe Retry
 

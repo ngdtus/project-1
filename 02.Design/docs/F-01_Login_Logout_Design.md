@@ -5,12 +5,12 @@
 | Feature ID | F-01 |
 | Priority / Scope | Must / Supporting |
 | Design Status | Draft – Ready for review |
-| Analysis | [F-01_Login_Logout.md](../01.Analysis/F-01_Login_Logout.md) |
-| Objective | [00.Objective.md](../00.Objective.md) |
+| Analysis | [F-01_Login_Logout.md](../../01.Analysis/F-01_Login_Logout.md) |
+| Objective | [Objective.md](../../00.Planning/Objective.md) |
 
 ## 1. Design Overview
 
-Thiết kế cơ chế đăng nhập, đăng xuất và phân quyền cho Employee, IT Support, đồng thời duy trì trang hỗ trợ công khai cho Guest. Phương án MVP là ứng dụng web cùng origin, API REST/JSON và phiên đăng nhập được quản lý tại backend. Bộ công nghệ đề xuất được mô tả tại [01.Technical_Stack.md](01.Technical_Stack.md).
+Thiết kế cơ chế đăng nhập, đăng xuất và phân quyền cho Employee, IT Support, đồng thời duy trì trang hỗ trợ công khai cho Guest. Phương án MVP là ứng dụng web cùng origin, API REST/JSON và phiên đăng nhập được quản lý tại backend. Bộ công nghệ đề xuất được mô tả tại [01.Technical_Stack.md](../01.Technical_Stack.md).
 
 ### Design Decisions
 

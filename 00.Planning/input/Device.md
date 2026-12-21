@@ -4,19 +4,23 @@ Danh mục đầu vào phục vụ phân loại yêu cầu hỗ trợ (F-02, F-0
 
 ## 1. Office Layout
 
-Nguồn tham chiếu: [BOlayout.webp](BOlayout.webp).
+Nguồn tham chiếu: [LayoutBO.png](LayoutBO.png).
 
-![Back Office Layout](BOlayout.webp)
+![Back Office Layout](LayoutBO.png)
 
-| Location Code | Location | Thiết bị thể hiện trong sơ đồ |
-| --- | --- | --- |
-| BO-WS-01 | Workspace 01 - Bàn làm việc bên trái | Mac mini, màn hình máy tính (minh họa), iPad dùng để preview. |
-| BO-WS-02 | Workspace 02 - Phòng làm việc giữa | Laptop. |
-| BO-WS-03 | Workspace 03 - Phòng làm việc cạnh phòng họp | Laptop. |
-| BO-MR-01 | Meeting Room | TV/Display, thiết bị chia sẻ màn hình (Screen Share). |
-| BO-CA-01 | Common Area | Chưa có thiết bị IT được xác định trên sơ đồ. |
+Sơ đồ Back Office có 4 nhóm khu vực: Workspace, Meeting Room, Storage và Corridor. Workspace nằm phía dưới bên phải, gồm Table 1 ở bên phải, Table 2 ở bên trái và máy in dùng chung ở giữa hai bàn gần tường phía dưới. Meeting Room nằm phía trên bên trái; Storage nằm phía trên bên phải. Cửa sổ nằm phía bên phải Workspace; khu vực cầu thang thông xuống tầng dưới thuộc Corridor.
 
-Mã vị trí được đề xuất để thống nhất dữ liệu trong hệ thống. Sơ đồ dùng để xác định loại thiết bị và vị trí minh họa; số lượng, model, serial, người sử dụng và tình trạng thực tế cần xác nhận tại văn phòng.
+| Location Code | Area | Location | Thiết bị thể hiện trong sơ đồ |
+| --- | --- | --- | --- |
+| BO-WS-01 | Workspace | Table 1 (Right) | 3 Desktop, 2 Laptop, 1 iPad. |
+| BO-WS-02 | Workspace | Table 2 (Left) | 5 Desktop, 1 Laptop, 1 Mac mini, 1 Scanner. |
+| BO-WS-00 | Workspace | Shared Equipment | 1 Printer giữa hai bàn. |
+| BO-MR-01 | Meeting Room | Meeting Room | 1 TV Display, 1 Screen Sharing Device. |
+| BO-ST-01 | Storage | Storage | Chưa thể hiện thiết bị IT. |
+| BO-CR-01 | Corridor | Corridor | Chưa thể hiện thiết bị IT. |
+| BO-CR-02 | Corridor | Stairs Down | Chưa thể hiện thiết bị IT. |
+
+Bảy mã vị trí được đề xuất theo 4 nhóm khu vực của sơ đồ. Số lượng 17 thiết bị là số biểu tượng nhận diện trên ảnh để tạo dữ liệu mẫu. Desktop được thể hiện bằng biểu tượng màn hình; cần xác minh từng máy/trạm làm việc và mối liên hệ giữa Desktop phía trên bên trái của Table 2 với Mac mini trước khi xác lập hồ sơ tài sản thực tế. Model, serial, người sử dụng, tình trạng và nhu cầu bảo trì cũng cần xác nhận tại văn phòng.
 
 ## 2. Device Type Catalog
 
@@ -29,8 +33,8 @@ Nguồn xác định thiết bị là thông tin khảo sát đầu vào, không
 | ID | Category | Device Type | Tên tiếng Việt | Nguồn | Nhu cầu hỗ trợ thường gặp |
 | --- | --- | --- | --- | --- | --- |
 | D-01 | Computer | Laptop | Máy tính xách tay | Layout | Hướng dẫn sử dụng, khởi động, hiệu năng, pin, sạc, kết nối mạng. |
-| D-02 | Computer | Mac mini / Desktop PC | Máy tính để bàn (Mac mini/PC) | Layout (Mac mini) | Thiết lập máy, kết nối màn hình, bàn phím, chuột, ứng dụng và sự cố hệ điều hành. |
-| D-03 | Peripheral | Monitor | Màn hình máy tính | Illustrated | Chọn nguồn tín hiệu, cài đặt độ phân giải, lỗi hiển thị. |
+| D-02 | Computer | Mac mini | Máy tính Mac mini | Layout | Thiết lập máy, kết nối màn hình, bàn phím, chuột, ứng dụng và sự cố hệ điều hành. |
+| D-03 | Peripheral | Monitor | Màn hình máy tính rời | Reference | Chọn nguồn tín hiệu, cài đặt độ phân giải, lỗi hiển thị. |
 | D-04 | Peripheral | Keyboard | Bàn phím | Reference | Ghép nối, cấu hình ngôn ngữ, lỗi phím. |
 | D-05 | Peripheral | Mouse | Chuột | Reference | Ghép nối, lỗi con trỏ hoặc con lăn. |
 | D-06 | Peripheral | Docking Station / USB Hub | Đế kết nối / bộ chia USB | Reference | Kết nối màn hình và thiết bị ngoại vi. |
@@ -38,9 +42,9 @@ Nguồn xác định thiết bị là thông tin khảo sát đầu vào, không
 | D-08 | Peripheral | Headset / Microphone | Tai nghe / micro | Reference | Ghép nối, chọn thiết bị âm thanh, lỗi thu phát âm thanh. |
 | D-09 | Peripheral | Charger / Power Adapter | Bộ sạc / bộ nguồn | Reference | Sạc pin, cấp nguồn, lỗi kết nối. |
 | D-10 | Peripheral | External Storage | USB / ổ lưu trữ di động | Reference | Nhận diện thiết bị và truy cập tệp. |
-| D-11 | Printing & Scanning | Printer | Máy in | Reference | Cài đặt máy in, lệnh in, kẹt giấy, kết nối. |
+| D-11 | Printing & Scanning | Printer | Máy in | Layout | Cài đặt máy in, lệnh in, kẹt giấy, kết nối. |
 | D-12 | Printing & Scanning | Multifunction Printer (MFP) | Máy in đa chức năng | Reference | In, quét, sao chép và kết nối mạng. |
-| D-13 | Printing & Scanning | Scanner | Máy quét | Reference | Thiết lập quét và lưu tệp. |
+| D-13 | Printing & Scanning | Scanner | Máy quét | Layout | Thiết lập quét và lưu tệp. |
 | D-14 | Printing & Scanning | Photocopier | Máy photocopy | Reference | Hướng dẫn sao chép và in qua mạng. |
 | D-15 | Printing & Scanning | Label Printer | Máy in nhãn | Reference | Thiết lập mẫu nhãn và kết nối. |
 | D-16 | Meeting Equipment | Projector | Máy chiếu | Reference | Kết nối và trình chiếu. |
@@ -57,22 +61,33 @@ Nguồn xác định thiết bị là thông tin khảo sát đầu vào, không
 | D-27 | Peripheral | UPS | Bộ lưu điện | Reference | Cảnh báo nguồn và gián đoạn cấp điện cho thiết bị. |
 | D-28 | Meeting Equipment | Screen Sharing Device | Thiết bị chia sẻ màn hình | Layout | Hướng dẫn kết nối, chia sẻ hoặc dừng chia sẻ màn hình, lỗi trình chiếu. |
 | D-29 | Mobile Device | Company Smartphone | Điện thoại công ty | Reference | Kết nối Wi-Fi và cấu hình ứng dụng công việc. |
+| D-30 | Computer | Desktop | Máy tính để bàn / trạm làm việc | Illustrated | Hỗ trợ khởi động, kết nối màn hình, thiết bị ngoại vi, mạng và ứng dụng. |
 
 ## 3. Initial Equipment Records
 
-Dữ liệu mẫu được đề xuất trực tiếp theo sơ đồ để thử nghiệm tính năng F-07 và liên kết ticket. Mã thiết bị dưới đây là mã minh họa và chỉ nên dùng làm mã thực tế sau khi được xác nhận.
+Dữ liệu mẫu dưới đây gồm 17 thiết bị được nhận diện trên LayoutBO.png. Mã EQ chỉ dùng để minh họa luồng F-07 và liên kết ticket; thiết bị thực tế cần xác nhận khi khảo sát.
 
 | Equipment Code | Device Type ID | Equipment Name | Location Code |
 | --- | --- | --- | --- |
-| EQ-001 | D-02 | Mac mini - Workspace 01 | BO-WS-01 |
-| EQ-002 | D-03 | Monitor - Workspace 01 | BO-WS-01 |
-| EQ-003 | D-21 | iPad Preview - Workspace 01 | BO-WS-01 |
-| EQ-004 | D-01 | Laptop - Workspace 02 | BO-WS-02 |
-| EQ-005 | D-01 | Laptop - Workspace 03 | BO-WS-03 |
-| EQ-006 | D-17 | TV / Display - Meeting Room | BO-MR-01 |
+| EQ-001 | D-02 | Mac mini - Table 2 | BO-WS-02 |
+| EQ-002 | D-30 | Desktop - Table 2 (Upper left) | BO-WS-02 |
+| EQ-003 | D-21 | iPad - Table 1 | BO-WS-01 |
+| EQ-004 | D-01 | Laptop - Table 2 (Middle right) | BO-WS-02 |
+| EQ-005 | D-01 | Laptop - Table 1 (Upper left) | BO-WS-01 |
+| EQ-006 | D-17 | TV Display - Meeting Room | BO-MR-01 |
 | EQ-007 | D-28 | Screen Sharing Device - Meeting Room | BO-MR-01 |
+| EQ-008 | D-01 | Laptop - Table 1 (Lower right) | BO-WS-01 |
+| EQ-009 | D-11 | Printer - Shared Workspace | BO-WS-00 |
+| EQ-010 | D-13 | Scanner - Table 2 | BO-WS-02 |
+| EQ-011 | D-30 | Desktop - Table 1 (Upper right) | BO-WS-01 |
+| EQ-012 | D-30 | Desktop - Table 1 (Middle left) | BO-WS-01 |
+| EQ-013 | D-30 | Desktop - Table 1 (Lower left) | BO-WS-01 |
+| EQ-014 | D-30 | Desktop - Table 2 (Upper right) | BO-WS-02 |
+| EQ-015 | D-30 | Desktop - Table 2 (Middle left) | BO-WS-02 |
+| EQ-016 | D-30 | Desktop - Table 2 (Lower left) | BO-WS-02 |
+| EQ-017 | D-30 | Desktop - Table 2 (Lower right) | BO-WS-02 |
 
-Thiết bị chia sẻ màn hình được ghi nhận theo chức năng trong hình; cần xác minh model và các phương thức kết nối được hỗ trợ trước khi viết hướng dẫn chi tiết. Không gán sẵn người dùng hoặc tình trạng hoạt động khi chưa có dữ liệu xác nhận.
+Tổng theo loại: 8 Desktop, 3 Laptop, 1 Mac mini, 1 iPad, 1 Printer, 1 Scanner, 1 TV Display và 1 Screen Sharing Device. Cần xác minh EQ-002 có phải màn hình nối với Mac mini hay một Desktop độc lập; mô hình mẫu hiện sử dụng biểu tượng Desktop theo chú giải của ảnh. Thiết bị chia sẻ màn hình cần xác minh model và phương thức kết nối. Khởi tạo Condition và Maintenance Need là Unknown; Assigned User để trống.
 
 ## 4. Support Request Classification
 
@@ -80,8 +95,8 @@ Nhóm yêu cầu được chọn theo vấn đề người dùng cần hỗ tr�
 
 | Request Category | Ví dụ |
 | --- | --- |
-| Device Usage | Hướng dẫn sử dụng Mac mini, iPad, TV hoặc thiết bị Screen Share. |
-| Hardware & Peripheral | Laptop không bật, màn hình không hiển thị, chuột không kết nối. |
+| Device Usage | Hướng dẫn sử dụng Desktop, Mac mini, iPad, Printer, Scanner, TV hoặc thiết bị Screen Share. |
+| Hardware & Peripheral | Desktop hoặc Laptop không bật, màn hình không hiển thị, chuột không kết nối. |
 | Software & Application | Hỗ trợ cài đặt và cấu hình phần mềm, lỗi ứng dụng công việc. |
 | Network & Connectivity | Không vào được mạng, lỗi Wi-Fi hoặc kết nối có dây. |
 | Printing & Scanning | Cài đặt, kết nối máy in, lỗi in hoặc quét tài liệu. |
@@ -103,7 +118,9 @@ Với các yêu cầu liên quan đến phần mềm, tài khoản hoặc kết 
 | Must | Hướng dẫn chia sẻ và dừng chia sẻ màn hình trong phòng họp. | D-28 |
 | Must | Khắc phục lỗi màn hình phòng họp không hiển thị. | D-17, D-28 |
 | Should | Hướng dẫn khắc phục lỗi laptop không kết nối Wi-Fi. | D-01, D-22 |
-| Should | Hướng dẫn cài đặt và sử dụng máy in văn phòng khi có thiết bị thực tế. | D-11, D-12 |
+| Must | Hướng dẫn sử dụng Desktop và khắc phục lỗi hiển thị tại Workspace. | D-30 |
+| Must | Hướng dẫn sử dụng máy in dùng chung và kiểm tra lỗi in. | D-11 |
+| Must | Hướng dẫn quét và lưu tài liệu từ Scanner tại Table 2. | D-13 |
 
 ## 6. Equipment Record Information
 
@@ -123,7 +140,7 @@ Lịch sử hỗ trợ được tra cứu từ các ticket liên kết qua Equip
 
 ## 7. MVP Usage
 
-- Sử dụng trước các loại và hồ sơ thiết bị tại mục 3 để kiểm thử quy trình hỗ trợ từ lúc tạo ticket đến khi xác nhận kết quả.
+- Sử dụng trước 17 hồ sơ thiết bị mẫu thuộc 8 loại xuất hiện trong sơ đồ tại mục 3 để kiểm thử quy trình hỗ trợ từ lúc tạo ticket đến khi xác nhận kết quả.
 - Bổ sung thiết bị tham khảo vào dữ liệu thực tế sau khi xác nhận nhu cầu sử dụng.
 - Áp dụng danh mục thiết bị và nhóm yêu cầu thống nhất cho ticket, Knowledge Base và Equipment Records.
 - Quản lý danh sách, vị trí, tình trạng, nhu cầu bảo trì và kết quả xử lý thiết bị để phục vụ hỗ trợ IT.

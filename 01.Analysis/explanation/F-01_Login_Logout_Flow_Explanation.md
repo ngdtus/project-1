@@ -1,6 +1,6 @@
 # F-01 – Giải thích luồng đăng nhập và đăng xuất
 
-Tài liệu giải thích bằng tiếng Việt ba Activity Diagram trong [F-01_Login_Logout.md](../docs/01.Analysis/F-01_Login_Logout.md).
+Tài liệu giải thích bằng tiếng Việt ba Activity Diagram trong [F-01_Login_Logout.md](../F-01_Login_Logout.md).
 
 ## 1. Sơ đồ 5.1 – Đăng nhập và phân quyền theo vai trò
 

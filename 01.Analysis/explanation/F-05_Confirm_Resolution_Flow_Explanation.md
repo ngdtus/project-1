@@ -1,6 +1,6 @@
 # F-05 – Giải thích luồng xác nhận kết quả xử lý
 
-Nguồn: [F-05_Confirm_Resolution.md](../docs/01.Analysis/F-05_Confirm_Resolution.md).
+Nguồn: [F-05_Confirm_Resolution.md](../F-05_Confirm_Resolution.md).
 
 ## 1. Sơ đồ 5.1 – Kiểm tra người gửi và trạng thái ticket
 

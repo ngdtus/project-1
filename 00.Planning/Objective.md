@@ -2,7 +2,7 @@
 
 ## 1. Problem Statement
 
-Nhân viên Back Office sử dụng nhiều thiết bị phục vụ công việc hằng ngày như Laptop, Mac mini, iPad, màn hình máy tính và thiết bị trình chiếu phòng họp. Khi gặp khó khăn trong quá trình sử dụng, cài đặt hoặc kết nối thiết bị, họ có thể phải liên hệ IT qua tin nhắn, email hoặc trao đổi trực tiếp, khiến việc theo dõi tiến độ và kết quả hỗ trợ trở nên khó khăn.
+Nhân viên Back Office sử dụng nhiều thiết bị phục vụ công việc hằng ngày như Desktop, Laptop, Mac mini, iPad, Printer, Scanner và thiết bị trình chiếu phòng họp. Khi gặp khó khăn trong quá trình sử dụng, cài đặt hoặc kết nối thiết bị, họ có thể phải liên hệ IT qua tin nhắn, email hoặc trao đổi trực tiếp, khiến việc theo dõi tiến độ và kết quả hỗ trợ trở nên khó khăn.
 
 Đội ngũ IT cần một nơi tập trung để quản lý các yêu cầu hỗ trợ, xác định thiết bị đang ở đâu, tình trạng hoạt động hiện tại và thiết bị nào cần bảo trì. Nhân viên cũng cần một cách gửi yêu cầu nhanh chóng ngay cả khi chưa có tài khoản hoặc đang gặp sự cố đăng nhập.
 
@@ -56,17 +56,19 @@ Guest Employee và Registered Employee là hai hình thức truy cập dành cho
 
 ### 4.3 Equipment and Location
 
-Nguồn danh mục thiết bị, mã loại thiết bị và vị trí: [Device.md](input/Device.md), [Back Office Layout](input/BOlayout.webp).
+Nguồn danh mục thiết bị, mã loại thiết bị và vị trí: [Device.md](input/Device.md), [Back Office Layout](input/LayoutBO.png).
 
-| Location Code | Location | Initial Equipment |
-| --- | --- | --- |
-| BO-WS-01 | Workspace 01 | EQ-001 Mac mini, EQ-002 Monitor, EQ-003 iPad Preview. |
-| BO-WS-02 | Workspace 02 | EQ-004 Laptop. |
-| BO-WS-03 | Workspace 03 | EQ-005 Laptop. |
-| BO-MR-01 | Meeting Room | EQ-006 TV/Display, EQ-007 Screen Sharing Device. |
-| BO-CA-01 | Common Area | Chưa xác định thiết bị trên sơ đồ. |
+| Location Code | Area | Location | Initial Equipment |
+| --- | --- | --- | --- |
+| BO-WS-01 | Workspace | Table 1 (Right) | 3 Desktop, 2 Laptop, 1 iPad (6 thiết bị). |
+| BO-WS-02 | Workspace | Table 2 (Left) | 5 Desktop, 1 Laptop, 1 Mac mini, 1 Scanner (8 thiết bị). |
+| BO-WS-00 | Workspace | Shared Equipment | EQ-009 Printer (1 thiết bị). |
+| BO-MR-01 | Meeting Room | Meeting Room | EQ-006 TV Display, EQ-007 Screen Sharing Device (2 thiết bị). |
+| BO-ST-01 | Storage | Storage | Chưa xác định thiết bị IT trên sơ đồ. |
+| BO-CR-01 | Corridor | Corridor | Chưa xác định thiết bị IT trên sơ đồ. |
+| BO-CR-02 | Corridor | Stairs Down | Chưa xác định thiết bị IT trên sơ đồ. |
 
-Danh mục đầu vào gồm 29 loại thiết bị và 7 hồ sơ mẫu. Ưu tiên sử dụng 7 hồ sơ mẫu trong MVP; bổ sung các thiết bị tham khảo khi có dữ liệu thực tế. Thông tin người sử dụng, tình trạng hoạt động và nhu cầu bảo trì cần được xác nhận khi khảo sát.
+Danh mục đầu vào gồm 30 loại thiết bị tham chiếu, 17 hồ sơ thiết bị mẫu và 7 mã vị trí thuộc 4 nhóm khu vực. Ưu tiên sử dụng 17 hồ sơ mẫu thuộc 8 loại thiết bị trên LayoutBO.png trong MVP; bổ sung các thiết bị tham khảo khi có dữ liệu thực tế. Số biểu tượng Desktop, người sử dụng, tình trạng hoạt động và nhu cầu bảo trì cần xác nhận khi khảo sát, đặc biệt vị trí Desktop cạnh Mac mini tại Table 2.
 
 ## 5. Main Workflows
 
@@ -172,4 +174,4 @@ Mô hình dữ liệu chính gồm User, Ticket, Knowledge Article và Equipment
 - IT có thể xử lý ticket tập trung với trạng thái và phương án xử lý rõ ràng.
 - IT có thể xem danh sách thiết bị, xác định vị trí và lọc thiết bị cần bảo trì.
 - IT có thể tra cứu lịch sử yêu cầu liên quan và ghi nhận kết quả bảo trì.
-- Nhân viên có thể tự tra cứu hướng dẫn sử dụng Mac mini, Laptop, iPad, TV/Display và Screen Sharing Device.
+- Nhân viên có thể tự tra cứu hướng dẫn sử dụng Desktop, Mac mini, Laptop, iPad, Printer, Scanner, TV Display và Screen Sharing Device.

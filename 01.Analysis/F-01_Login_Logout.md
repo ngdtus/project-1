@@ -8,7 +8,7 @@
 | Feature Name | Login & Logout |
 | Priority | Must |
 | Scope | Supporting |
-| Source | [Project Objective](../00.Objective.md) |
+| Source | [Project Objective](../00.Planning/Objective.md) |
 
 ### Business Objective
 

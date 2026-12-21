@@ -1,6 +1,6 @@
 # F-06 – Giải thích luồng Knowledge Base
 
-Nguồn: [F-06_Knowledge_Base.md](../docs/01.Analysis/F-06_Knowledge_Base.md).
+Nguồn: [F-06_Knowledge_Base.md](../F-06_Knowledge_Base.md).
 
 ## 1. Sơ đồ 5.1 – Tìm kiếm và đọc hướng dẫn
 

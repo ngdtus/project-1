@@ -1,6 +1,6 @@
 # F-11 – Giải thích luồng tra cứu yêu cầu bằng mã ticket
 
-Nguồn: [F-11_Track_Request_by_Ticket_Code.md](../docs/01.Analysis/F-11_Track_Request_by_Ticket_Code.md).
+Nguồn: [F-11_Track_Request_by_Ticket_Code.md](../F-11_Track_Request_by_Ticket_Code.md).
 
 ## 1. Sơ đồ 5.1 – Tra cứu ticket Guest
 

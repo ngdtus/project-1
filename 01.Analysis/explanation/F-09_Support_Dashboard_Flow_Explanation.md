@@ -1,6 +1,6 @@
 # F-09 – Giải thích luồng Dashboard hỗ trợ IT
 
-Nguồn: [F-09_Support_Dashboard.md](../docs/01.Analysis/F-09_Support_Dashboard.md).
+Nguồn: [F-09_Support_Dashboard.md](../F-09_Support_Dashboard.md).
 
 ## 1. Sơ đồ 5.1 – Tải và cập nhật dashboard
 

@@ -8,7 +8,7 @@
 | Feature Name | Equipment Management |
 | Priority | Must |
 | Scope | Core |
-| Sources | [Project Objective](../00.Objective.md), [Device Catalog](../input/Device.md), [Office Layout](../input/BOlayout.webp), [F-04](F-04_Manage_Support_Requests.md) |
+| Sources | [Project Objective](../00.Planning/Objective.md), [Device Catalog](../00.Planning/input/Device.md), [Office Layout](../00.Planning/input/LayoutBO.png), [F-04](F-04_Manage_Support_Requests.md) |
 
 ### Business Objective
 
@@ -51,17 +51,29 @@ Cung cấp danh sách tập trung thiết bị Back Office, cho biết từng th
 
 ### 4.2 Initial Equipment Records
 
+Danh mục mẫu dựa trên [LayoutBO.png](../00.Planning/input/LayoutBO.png), chi tiết tại [Device.md](../00.Planning/input/Device.md).
+
 | Equipment | Type ID | Location |
 | --- | --- | --- |
-| EQ-001 Mac mini | D-02 | BO-WS-01 |
-| EQ-002 Monitor | D-03 | BO-WS-01 |
-| EQ-003 iPad Preview | D-21 | BO-WS-01 |
-| EQ-004 Laptop | D-01 | BO-WS-02 |
-| EQ-005 Laptop | D-01 | BO-WS-03 |
-| EQ-006 TV / Display | D-17 | BO-MR-01 |
-| EQ-007 Screen Sharing Device | D-28 | BO-MR-01 |
+| EQ-001 Mac mini - Table 2 | D-02 | BO-WS-02 |
+| EQ-002 Desktop - Table 2 (Upper left) | D-30 | BO-WS-02 |
+| EQ-003 iPad - Table 1 | D-21 | BO-WS-01 |
+| EQ-004 Laptop - Table 2 (Middle right) | D-01 | BO-WS-02 |
+| EQ-005 Laptop - Table 1 (Upper left) | D-01 | BO-WS-01 |
+| EQ-006 TV Display - Meeting Room | D-17 | BO-MR-01 |
+| EQ-007 Screen Sharing Device - Meeting Room | D-28 | BO-MR-01 |
+| EQ-008 Laptop - Table 1 (Lower right) | D-01 | BO-WS-01 |
+| EQ-009 Printer - Shared Workspace | D-11 | BO-WS-00 |
+| EQ-010 Scanner - Table 2 | D-13 | BO-WS-02 |
+| EQ-011 Desktop - Table 1 (Upper right) | D-30 | BO-WS-01 |
+| EQ-012 Desktop - Table 1 (Middle left) | D-30 | BO-WS-01 |
+| EQ-013 Desktop - Table 1 (Lower left) | D-30 | BO-WS-01 |
+| EQ-014 Desktop - Table 2 (Upper right) | D-30 | BO-WS-02 |
+| EQ-015 Desktop - Table 2 (Middle left) | D-30 | BO-WS-02 |
+| EQ-016 Desktop - Table 2 (Lower left) | D-30 | BO-WS-02 |
+| EQ-017 Desktop - Table 2 (Lower right) | D-30 | BO-WS-02 |
 
-BO-CA-01 (Common Area) chưa xác định thiết bị. Đây là dữ liệu mẫu từ sơ đồ, không phải số lượng đã kiểm kê; khởi tạo Condition và Maintenance Need = Unknown, người sử dụng để trống cho đến khi xác nhận. Danh mục tham chiếu có 29 loại thiết bị và 5 khu vực.
+Table 1 (BO-WS-01) có 6 thiết bị; Table 2 (BO-WS-02) có 8 thiết bị; BO-WS-00 có Printer dùng chung và BO-MR-01 có 2 thiết bị trình chiếu. Storage (BO-ST-01), Corridor (BO-CR-01) và Stairs Down (BO-CR-02) chưa thể hiện thiết bị IT. Danh mục có 30 loại tham chiếu, 17 hồ sơ mẫu và 7 mã vị trí thuộc 4 khu vực. Các Desktop được đếm theo biểu tượng trên sơ đồ; cần xác minh Desktop cạnh Mac mini ở Table 2 và model thực tế. Khởi tạo Condition và Maintenance Need = Unknown, người sử dụng để trống cho đến khi xác nhận.
 
 ### 4.3 Device Condition and Maintenance Need
 
@@ -273,7 +285,7 @@ flowchart TD
 | ID | Given | When | Then |
 | --- | --- | --- | --- |
 | AC-01 | IT đăng nhập và có dữ liệu mẫu | Mở Equipment List | Hiển thị hồ sơ với mã, tên, loại, vị trí, Condition, Maintenance Need. |
-| AC-02 | Có nhiều khu vực và thiết bị | IT lọc BO-MR-01 | Hiển thị đúng TV/Display và Screen Sharing Device trong dữ liệu mẫu. |
+| AC-02 | Có nhiều khu vực và thiết bị | IT lọc BO-WS-01, BO-WS-02, BO-WS-00 hoặc BO-MR-01 | Lần lượt hiển thị 6 thiết bị Table 1, 8 thiết bị Table 2, Printer dùng chung hoặc 2 thiết bị Meeting Room trong dữ liệu mẫu. |
 | AC-03 | IT nhập hồ sơ hợp lệ | Chọn Create | Hồ sơ được tạo với mã duy nhất và hai trạng thái Unknown. |
 | AC-04 | Mã thiết bị đã tồn tại | IT tạo mã trùng | Từ chối; không tạo bản ghi trùng. |
 | AC-05 | Thiếu vị trí hoặc loại không hợp lệ | IT lưu | Báo lỗi; không lưu hồ sơ sai. |

@@ -1,6 +1,6 @@
 # F-10 – Giải thích luồng gửi yêu cầu Guest
 
-Nguồn: [F-10_Guest_Support_Request.md](../docs/01.Analysis/F-10_Guest_Support_Request.md).
+Nguồn: [F-10_Guest_Support_Request.md](../F-10_Guest_Support_Request.md).
 
 ## 1. Sơ đồ 5.1 – Gửi yêu cầu không đăng nhập
 
@@ -33,7 +33,7 @@ Nếu mất mã sau khi rời trang, Guest liên hệ IT trực tiếp hoặc g�
 4. Hệ thống sinh mã tra cứu khó đoán, lưu ticket và thông tin retry nhất quán.
 5. Khi lưu thành công, hiển thị mã. Nếu kết quả chưa xác định, kiểm tra lần gửi trước hoặc cung cấp khả năng thử lại, tránh tạo trùng.
 
-**Ví dụ:** Guest gửi yêu cầu về iPad Preview nhưng mất mạng sau khi hệ thống đã lưu. Nếu lần gửi lại mang đúng định danh riêng, hệ thống trả mã ticket ban đầu. Người khác nhập cùng tên và mô tả không được nhận mã của ticket này.
+**Ví dụ:** Guest gửi yêu cầu về iPad tại Table 1 (EQ-003) nhưng mất mạng sau khi hệ thống đã lưu. Nếu lần gửi lại mang đúng định danh riêng, hệ thống trả mã ticket ban đầu. Người khác nhập cùng tên và mô tả không được nhận mã của ticket này.
 
 ## 4. Mối liên hệ giữa ba sơ đồ
 

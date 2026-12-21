@@ -1,6 +1,6 @@
 # F-04 – Giải thích luồng quản lý và xử lý yêu cầu hỗ trợ
 
-Nguồn: [F-04_Manage_Support_Requests.md](../docs/01.Analysis/F-04_Manage_Support_Requests.md).
+Nguồn: [F-04_Manage_Support_Requests.md](../F-04_Manage_Support_Requests.md).
 
 ## 1. Sơ đồ 5.1 – Mở hàng đợi và chọn ticket
 

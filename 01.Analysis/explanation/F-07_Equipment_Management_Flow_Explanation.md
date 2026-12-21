@@ -1,6 +1,6 @@
 # F-07 – Giải thích luồng quản lý thiết bị
 
-Nguồn: [F-07_Equipment_Management.md](../docs/01.Analysis/F-07_Equipment_Management.md), [Device.md](../docs/input/Device.md).
+Nguồn: [F-07_Equipment_Management.md](../F-07_Equipment_Management.md), [Device.md](../../00.Planning/input/Device.md).
 
 ## 1. Sơ đồ 5.1 – Xem và lọc danh sách thiết bị
 
@@ -12,7 +12,7 @@ Nguồn: [F-07_Equipment_Management.md](../docs/01.Analysis/F-07_Equipment_Manag
 4. Nếu có kết quả, hiển thị danh sách phù hợp; nếu không có, cho phép thay đổi bộ lọc.
 5. IT có thể tạo hồ sơ mới, mở chi tiết hồ sơ để xem thông tin và lịch sử ticket hoặc rời trang.
 
-**Ví dụ:** Chọn BO-MR-01 để xem TV/Display và Screen Sharing Device. Chọn Needs Maintenance để tập trung vào thiết bị đã được đánh giá cần bảo trì.
+**Ví dụ:** Chọn BO-MR-01 để xem TV Display và Screen Sharing Device, BO-WS-01 để xem thiết bị Table 1 hoặc BO-WS-00 để xem Printer dùng chung. Chọn Needs Maintenance để tập trung vào thiết bị đã được đánh giá cần bảo trì.
 
 ## 2. Sơ đồ 5.2 – Tạo hoặc cập nhật hồ sơ thiết bị
 

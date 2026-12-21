@@ -8,7 +8,7 @@
 | Feature Name | Confirm Resolution |
 | Priority | Must |
 | Scope | Core |
-| Sources | [Project Objective](../00.Objective.md), [F-01](F-01_Login_Logout.md), [F-03](F-03_View_My_Requests.md), [F-04](F-04_Manage_Support_Requests.md) |
+| Sources | [Project Objective](../00.Planning/Objective.md), [F-01](F-01_Login_Logout.md), [F-03](F-03_View_My_Requests.md), [F-04](F-04_Manage_Support_Requests.md) |
 
 ### Business Objective
 

@@ -1,6 +1,6 @@
 # F-08 – Giải thích luồng trao đổi trong ticket
 
-Nguồn: [F-08_Ticket_Comments.md](../docs/01.Analysis/F-08_Ticket_Comments.md).
+Nguồn: [F-08_Ticket_Comments.md](../F-08_Ticket_Comments.md).
 
 ## 1. Sơ đồ 5.1 – Xem hội thoại của ticket
 

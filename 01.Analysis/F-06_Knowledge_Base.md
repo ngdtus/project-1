@@ -8,7 +8,7 @@
 | Feature Name | Knowledge Base |
 | Priority | Must |
 | Scope | Core |
-| Sources | [Project Objective](../00.Objective.md), [Device Catalog](../input/Device.md), [F-01 Login & Logout](F-01_Login_Logout.md) |
+| Sources | [Project Objective](../00.Planning/Objective.md), [Device Catalog](../00.Planning/input/Device.md), [F-01 Login & Logout](F-01_Login_Logout.md) |
 
 ### Business Objective
 
@@ -56,12 +56,16 @@ Tập trung hướng dẫn sử dụng thiết bị và khắc phục sự cố 
 | Topic | Related Device Type |
 | --- | --- |
 | Sử dụng Mac mini và kết nối màn hình, bàn phím, chuột | D-02, D-03, D-04, D-05 |
-| Sử dụng iPad để preview nội dung | D-21 |
+| Sử dụng iPad để preview nội dung tại Table 1 | D-21 |
+| Sử dụng Desktop và khắc phục lỗi hiển thị tại Workspace | D-30 |
+| Sử dụng máy in dùng chung giữa hai bàn | D-11 |
+| Quét và lưu tài liệu tại Scanner ở Table 2 | D-13 |
 | Kết nối Laptop với TV phòng họp | D-01, D-17 |
 | Chia sẻ và dừng chia sẻ màn hình | D-28 |
 | Khắc phục sự cố màn hình phòng họp không hiển thị | D-17, D-28 |
+| Khắc phục lỗi Laptop không kết nối Wi-Fi | D-01, D-22 |
 
-Nội dung cụ thể cần IT kiểm tra model và thao tác thực tế trước khi công bố; các chủ đề lấy từ [Device.md](../input/Device.md).
+Nội dung cụ thể cần IT kiểm tra model và thao tác thực tế trước khi công bố; các chủ đề lấy từ [Device.md](../00.Planning/input/Device.md).
 
 ## 5. Activity Diagram
 

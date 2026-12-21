@@ -8,7 +8,7 @@
 | Feature Name | Guest Support Request |
 | Priority | Must |
 | Scope | Core |
-| Sources | [Project Objective](../00.Objective.md), [Device Catalog](../input/Device.md), [F-01](F-01_Login_Logout.md), [F-02](F-02_Submit_Support_Request.md) |
+| Sources | [Project Objective](../00.Planning/Objective.md), [Device Catalog](../00.Planning/input/Device.md), [F-01](F-01_Login_Logout.md), [F-02](F-02_Submit_Support_Request.md) |
 
 ### Business Objective
 
@@ -52,7 +52,7 @@ Giúp nhân viên gửi yêu cầu IT nhanh khi chưa có tài khoản hoặc kh
 | --- | --- | --- |
 | Requester Name | Yes | Nhập tên để IT nhận biết khi hỗ trợ trực tiếp; không dùng như thông tin xác thực. |
 | Title | Yes | Tiêu đề ngắn của vấn đề. |
-| Category | Yes | Chọn một trong tám nhóm theo [Device.md](../input/Device.md). |
+| Category | Yes | Chọn một trong tám nhóm theo [Device.md](../00.Planning/input/Device.md). |
 | Description | Yes | Mô tả hiện tượng, khu vực nếu biết và nhu cầu hỗ trợ. |
 | Equipment | No | Tìm theo mã, tên, vị trí; chọn một thiết bị hoặc bỏ qua. |
 | Submit / Cancel | — | Gửi hoặc quay về portal khi chưa gửi. |

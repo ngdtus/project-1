@@ -8,7 +8,7 @@
 | Feature Name | Track Request by Ticket Code |
 | Priority | Must |
 | Scope | Core |
-| Sources | [Project Objective](../00.Objective.md), [F-01](F-01_Login_Logout.md), [F-05](F-05_Confirm_Resolution.md), [F-10](F-10_Guest_Support_Request.md) |
+| Sources | [Project Objective](../00.Planning/Objective.md), [F-01](F-01_Login_Logout.md), [F-05](F-05_Confirm_Resolution.md), [F-10](F-10_Guest_Support_Request.md) |
 
 ### Business Objective
 

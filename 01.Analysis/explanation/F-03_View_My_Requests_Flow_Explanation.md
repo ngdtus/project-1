@@ -1,6 +1,6 @@
 # F-03 – Giải thích luồng xem yêu cầu cá nhân
 
-Nguồn: [F-03_View_My_Requests.md](../docs/01.Analysis/F-03_View_My_Requests.md).
+Nguồn: [F-03_View_My_Requests.md](../F-03_View_My_Requests.md).
 
 ## 1. Sơ đồ 5.1 – Xem và lọc danh sách My Requests
 

@@ -1,6 +1,6 @@
 # F-02 – Giải thích luồng gửi yêu cầu hỗ trợ
 
-Nguồn: [F-02_Submit_Support_Request.md](../docs/01.Analysis/F-02_Submit_Support_Request.md).
+Nguồn: [F-02_Submit_Support_Request.md](../F-02_Submit_Support_Request.md).
 
 ## 1. Sơ đồ 5.1 – Luồng gửi yêu cầu chính
 
@@ -25,7 +25,7 @@ Nguồn: [F-02_Submit_Support_Request.md](../docs/01.Analysis/F-02_Submit_Suppor
 4. Nếu không tìm thấy, nhân viên có thể thay đổi từ khóa để tìm lại hoặc bỏ trống liên kết.
 5. Hệ thống quay lại form, giữ thông tin thiết bị đã chọn nếu có.
 
-**Ví dụ:** Tìm vị trí BO-MR-01 để chọn EQ-006 TV/Display hoặc EQ-007 Screen Sharing Device. Nếu chỉ biết phòng họp không trình chiếu được, nhân viên vẫn gửi được yêu cầu bằng cách mô tả sự cố.
+**Ví dụ:** Tìm vị trí BO-MR-01 để chọn EQ-006 TV Display hoặc EQ-007 Screen Sharing Device. Nếu chỉ biết phòng họp không trình chiếu được, nhân viên vẫn gửi được yêu cầu bằng cách mô tả sự cố.
 
 ## 3. Sơ đồ 5.3 – Kiểm tra dữ liệu và thử gửi lại an toàn
 

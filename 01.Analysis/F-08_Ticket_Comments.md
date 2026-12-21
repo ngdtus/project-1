@@ -8,7 +8,7 @@
 | Feature Name | Ticket Comments |
 | Priority | Should |
 | Scope | Core |
-| Sources | [Project Objective](../00.Objective.md), [F-01](F-01_Login_Logout.md), [F-03](F-03_View_My_Requests.md), [F-04](F-04_Manage_Support_Requests.md), [F-05](F-05_Confirm_Resolution.md) |
+| Sources | [Project Objective](../00.Planning/Objective.md), [F-01](F-01_Login_Logout.md), [F-03](F-03_View_My_Requests.md), [F-04](F-04_Manage_Support_Requests.md), [F-05](F-05_Confirm_Resolution.md) |
 
 ### Business Objective
 
