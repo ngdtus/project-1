@@ -42,7 +42,7 @@ Khi chuyển từ Open sang In Progress, hệ thống kiểm tra lại quyền, 
 
 Nếu lưu thất bại hoặc dữ liệu đã thay đổi, IT nhận thông báo và tải lại ticket. Sau khi lưu Resolved thành công, người gửi có thể xem kết quả qua F-03 hoặc F-11 và xác nhận tại F-05.
 
-**Ví dụ:** Guest gửi IT-1047 vì TV Display EQ-006 tại Meeting Room (BO-MR-01) báo No Signal. IT đánh giá Priority, chuyển In Progress, kiểm tra đúng nguồn tín hiệu và ghi kết quả sau khi thử hiển thị thành công. IT chuyển Resolved khi có phương án xử lý. Nếu phát hiện thiết bị cần sửa chữa, IT ghi nhu cầu bảo trì tại F-07 theo tình trạng thực tế.
+**Ví dụ:** Guest gửi IT-1047 vì TV Display 01 (EQ-006) tại Meeting Room (BO-MR-01) báo No Signal. IT đánh giá Priority, chuyển In Progress, kiểm tra đúng nguồn tín hiệu và ghi kết quả sau khi thử hiển thị thành công. IT chuyển Resolved khi có phương án xử lý. Nếu phát hiện thiết bị cần sửa chữa, IT ghi nhu cầu bảo trì tại F-07 theo tình trạng thực tế.
 
 ## 3. Sơ đồ 5.3 – Lưu cập nhật và xử lý thay đổi đồng thời
 
@@ -55,7 +55,7 @@ Nếu lưu thất bại hoặc dữ liệu đã thay đổi, IT nhận thông b�
 5. Nếu lưu không thành công hoặc đã có thay đổi đồng thời, thông báo lỗi và làm mới dữ liệu. Không ghi đè nội dung mới hoặc lưu lịch sử một phần.
 6. Khi thành công, IT nhận ticket mới nhất. Employee hoặc Guest có thể xem thông tin dành cho người gửi khi tải lại trang chi tiết.
 
-**Ví dụ:** Hai nhân viên IT cùng mở IT-1045 về Desktop EQ-011 tại Table 1 đang In Progress. Một người lưu kết quả trước và chuyển Resolved. Người còn lại cố lưu nội dung từ phiên bản cũ sẽ nhận thông báo xung đột, tránh làm mất kết quả đã ghi nhận.
+**Ví dụ:** Hai nhân viên IT cùng mở IT-1045 về Desktop 02 (EQ-011) tại Table 1 đang In Progress. Một người lưu kết quả trước và chuyển Resolved. Người còn lại cố lưu nội dung từ phiên bản cũ sẽ nhận thông báo xung đột, tránh làm mất kết quả đã ghi nhận.
 
 ## 4. Mối liên hệ giữa ba sơ đồ
 

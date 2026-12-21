@@ -62,8 +62,8 @@ Nguồn danh mục thiết bị, mã loại thiết bị và vị trí: [Device.
 | --- | --- | --- | --- |
 | BO-WS-01 | Workspace | Table 1 (Right) | 3 Desktop, 2 Laptop, 1 iPad (6 thiết bị). |
 | BO-WS-02 | Workspace | Table 2 (Left) | 5 Desktop, 1 Laptop, 1 Mac mini, 1 Scanner (8 thiết bị). |
-| BO-WS-00 | Workspace | Shared Equipment | EQ-009 Printer (1 thiết bị). |
-| BO-MR-01 | Meeting Room | Meeting Room | EQ-006 TV Display, EQ-007 Screen Sharing Device (2 thiết bị). |
+| BO-WS-00 | Workspace | Shared Equipment | EQ-009 Printer 01 (1 thiết bị). |
+| BO-MR-01 | Meeting Room | Meeting Room | EQ-006 TV Display 01, EQ-007 Screen Sharing Device 01 (2 thiết bị). |
 | BO-ST-01 | Storage | Storage | Chưa xác định thiết bị IT trên sơ đồ. |
 | BO-CR-01 | Corridor | Corridor | Chưa xác định thiết bị IT trên sơ đồ. |
 | BO-CR-02 | Corridor | Stairs Down | Chưa xác định thiết bị IT trên sơ đồ. |
@@ -150,10 +150,12 @@ MVP gồm F-01 đến F-07, F-10 và F-11 (9 tính năng bắt buộc trong tổ
 
 | Field | Required | Description |
 | --- | --- | --- |
-| Equipment Code | Yes | Mã định danh duy nhất, ví dụ EQ-001. |
-| Equipment Name | Yes | Tên thiết bị hiển thị. |
+| Equipment Code | Yes | Mã định danh duy nhất, ổn định khi thiết bị thay đổi vị trí, ví dụ EQ-001. |
+| Equipment Name | Yes | Tên hiển thị; tên mẫu theo loại và số thứ tự, ví dụ Desktop 01. |
 | Device Type | Yes | Loại thiết bị theo danh mục Device.md; nhóm được suy ra từ loại. |
 | Location | Yes | Khu vực sử dụng thiết bị, ví dụ BO-MR-01. |
+| Location Note | No | Mô tả vị trí cụ thể, tách riêng khỏi tên và mã thiết bị. |
+| Map Position ID | No | Vị trí thiết bị tại Office Map, tùy chọn và thuộc Location Code tương ứng. |
 | Assigned User | No | Nhân viên đang sử dụng, nếu có; để trống với thiết bị dùng chung. |
 | Condition | Yes | Unknown, Operational, Issue Reported, Under Repair hoặc Unavailable. |
 | Maintenance Need | Yes | Unknown, Not Required hoặc Needs Maintenance. |

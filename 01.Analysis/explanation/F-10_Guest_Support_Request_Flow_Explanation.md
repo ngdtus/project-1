@@ -14,7 +14,7 @@ Nguồn: [F-10_Guest_Support_Request.md](../F-10_Guest_Support_Request.md).
 6. Khi ticket đã được lưu hoặc tìm thấy kết quả của lần gửi trước, hệ thống hiển thị thông báo thành công và mã ticket.
 7. Nếu kết quả chưa xác định, Guest có thể thử lại với định danh lần gửi ban đầu để tránh tạo ticket trùng.
 
-**Ví dụ:** Nhân viên tên Linh báo TV Display EQ-006 tại Meeting Room (BO-MR-01) hiển thị No Signal, chọn Meeting & Presentation và nhập mô tả lỗi. Sau khi gửi, Linh nhận mã tra cứu để theo dõi yêu cầu mà không cần đăng nhập; IT-1047 minh họa tình huống này.
+**Ví dụ:** Nhân viên tên Linh báo TV Display 01 (EQ-006) tại Meeting Room (BO-MR-01) hiển thị No Signal, chọn Meeting & Presentation và nhập mô tả lỗi. Sau khi gửi, Linh nhận mã tra cứu để theo dõi yêu cầu mà không cần đăng nhập; IT-1047 minh họa tình huống này.
 
 ## 2. Sơ đồ 5.2 – Nhận và lưu mã ticket
 
@@ -33,7 +33,7 @@ Nếu mất mã sau khi rời trang, Guest liên hệ IT trực tiếp hoặc g�
 4. Hệ thống sinh mã tra cứu khó đoán, lưu ticket và thông tin retry nhất quán.
 5. Khi lưu thành công, hiển thị mã. Nếu kết quả chưa xác định, kiểm tra lần gửi trước hoặc cung cấp khả năng thử lại, tránh tạo trùng.
 
-**Ví dụ:** Guest gửi yêu cầu về Scanner EQ-010 tại Table 2 không lưu được PDF nhưng mất mạng sau khi hệ thống đã lưu. Nếu lần gửi lại mang đúng định danh riêng, hệ thống trả mã ticket ban đầu. Người khác nhập cùng tên và mô tả không được nhận mã của ticket này.
+**Ví dụ:** Guest gửi yêu cầu về Scanner 01 (EQ-010) tại Table 2 không lưu được PDF nhưng mất mạng sau khi hệ thống đã lưu. Nếu lần gửi lại mang đúng định danh riêng, hệ thống trả mã ticket ban đầu. Người khác nhập cùng tên và mô tả không được nhận mã của ticket này.
 
 ## 4. Mối liên hệ giữa ba sơ đồ
 

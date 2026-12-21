@@ -28,7 +28,7 @@ Trong bộ 12 request mẫu, 4 Open + 3 In Progress + 3 Resolved + 2 Closed = 12
 3. Hệ thống chuẩn bị bộ lọc tương ứng và mở chức năng đích.
 4. Chức năng đích kiểm tra quyền và tải hồ sơ hiện tại. Nếu thành công, hiển thị các bản ghi phù hợp; nếu lỗi, thông báo tại trang đích.
 
-**Ví dụ:** Giả sử sau khi khảo sát IT đánh dấu EQ-008 Laptop tại Table 1 và EQ-009 Printer dùng chung là Needs Maintenance, Dashboard hiển thị 2 hồ sơ cần bảo trì. Chọn chỉ số để mở danh sách hai thiết bị; nếu một hồ sơ được cập nhật Not Required, chỉ số còn 1. Dữ liệu mẫu ban đầu có Maintenance Need = Unknown.
+**Ví dụ:** Giả sử sau khi khảo sát IT đánh dấu EQ-008 Laptop 03 tại Table 1 và EQ-009 Printer 01 dùng chung là Needs Maintenance, Dashboard hiển thị 2 hồ sơ cần bảo trì. Chọn chỉ số để mở danh sách hai thiết bị; nếu một hồ sơ được cập nhật Not Required, chỉ số còn 1. Dữ liệu mẫu ban đầu có Maintenance Need = Unknown.
 
 ## 3. Mối liên hệ giữa hai sơ đồ
 

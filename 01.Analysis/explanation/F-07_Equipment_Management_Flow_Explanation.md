@@ -36,10 +36,10 @@ Mã hồ sơ được giữ ổn định sau khi tạo để các ticket liên q
 | --- | --- | --- |
 | Chưa kiểm tra | Unknown | Unknown |
 | Hoạt động bình thường, chưa cần bảo trì | Operational | Not Required |
-| Laptop EQ-008 tại Table 1 vẫn hoạt động nhưng IT xác nhận cần kiểm tra nguồn sạc | Operational | Needs Maintenance |
+| Laptop 03 (EQ-008) tại Table 1 vẫn hoạt động nhưng IT xác nhận cần kiểm tra nguồn sạc | Operational | Needs Maintenance |
 | Thiết bị đang sửa chữa | Under Repair | Needs Maintenance (nếu vẫn cần) |
 
-Hai cột được đánh giá độc lập. Ví dụ, sau khi đóng IT-1048 về lỗi sạc Laptop EQ-008, nhu cầu bảo trì bộ nguồn vẫn có thể tồn tại nếu IT đánh giá còn cần.
+Hai cột được đánh giá độc lập. Ví dụ, sau khi đóng IT-1048 về lỗi sạc Laptop 03 (EQ-008), nhu cầu bảo trì bộ nguồn vẫn có thể tồn tại nếu IT đánh giá còn cần.
 
 ## 4. Sơ đồ 5.4 – Chọn thiết bị và xem lịch sử ticket
 
@@ -48,7 +48,7 @@ Hai cột được đánh giá độc lập. Ví dụ, sau khi đóng IT-1048 v�
 3. Với IT hợp lệ, hệ thống lấy ticket đã liên kết theo định danh thiết bị. Nếu chưa có ticket, hiển thị trạng thái rỗng.
 4. IT chọn một ticket để mở trong F-04; chức năng đích tiếp tục kiểm tra quyền.
 
-**Ví dụ:** Nhân viên báo lỗi hàng đợi in và tạo IT-1043 liên kết EQ-009 Printer tại Shared Workspace. Sau đó IT mở EQ-009 để xem các ticket liên quan đến máy in này. Nhân viên không được cấp quyền xem toàn bộ lịch sử của thiết bị chỉ vì đã chọn nó.
+**Ví dụ:** Nhân viên báo lỗi hàng đợi in và tạo IT-1043 liên kết EQ-009 Printer 01 tại Shared Workspace. Sau đó IT mở EQ-009 để xem các ticket liên quan đến máy in này. Nhân viên không được cấp quyền xem toàn bộ lịch sử của thiết bị chỉ vì đã chọn nó.
 
 ## 5. Mối liên hệ giữa bốn sơ đồ
 
