@@ -2,68 +2,98 @@
 const safe = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const badge = value => `<span class="badge ${safe(value.toLowerCase().replaceAll(' ', '-'))}">${safe(value)}</span>`;
 const catalog = [{"id":"D-01","group":"Computer","section":"Computer","name":"Laptop","vi":"Máy tính xách tay","source":"Layout","support":"Hướng dẫn sử dụng, khởi động, hiệu năng, pin, sạc, kết nối mạng."},{"id":"D-02","group":"Computer","section":"Computer","name":"Mac mini","vi":"Máy tính Mac mini","source":"Layout","support":"Thiết lập máy, kết nối màn hình, bàn phím, chuột, ứng dụng và sự cố hệ điều hành."},{"id":"D-03","group":"Peripheral","section":"Peripheral","name":"Monitor","vi":"Màn hình máy tính rời","source":"Reference","support":"Chọn nguồn tín hiệu, cài đặt độ phân giải, lỗi hiển thị."},{"id":"D-04","group":"Peripheral","section":"Input \u0026 Audio","name":"Keyboard","vi":"Bàn phím","source":"Reference","support":"Ghép nối, cấu hình ngôn ngữ, lỗi phím."},{"id":"D-05","group":"Peripheral","section":"Input \u0026 Audio","name":"Mouse","vi":"Chuột","source":"Reference","support":"Ghép nối, lỗi con trỏ hoặc con lăn."},{"id":"D-06","group":"Peripheral","section":"Peripheral","name":"Docking Station / USB Hub","vi":"Đế kết nối / bộ chia USB","source":"Reference","support":"Kết nối màn hình và thiết bị ngoại vi."},{"id":"D-07","group":"Peripheral","section":"Input \u0026 Audio","name":"Webcam","vi":"Camera máy tính","source":"Reference","support":"Chọn camera, cấp quyền và lỗi hình ảnh."},{"id":"D-08","group":"Peripheral","section":"Input \u0026 Audio","name":"Headset / Microphone","vi":"Tai nghe / micro","source":"Reference","support":"Ghép nối, chọn thiết bị âm thanh, lỗi thu phát âm thanh."},{"id":"D-09","group":"Peripheral","section":"Power \u0026 Cabling","name":"Charger / Power Adapter","vi":"Bộ sạc / bộ nguồn","source":"Reference","support":"Sạc pin, cấp nguồn, lỗi kết nối."},{"id":"D-10","group":"Peripheral","section":"Peripheral","name":"External Storage","vi":"USB / ổ lưu trữ di động","source":"Reference","support":"Nhận diện thiết bị và truy cập tệp."},{"id":"D-11","group":"Printing \u0026 Scanning","section":"Printing \u0026 Scanning","name":"Printer","vi":"Máy in","source":"Layout","support":"Cài đặt máy in, lệnh in, kẹt giấy, kết nối."},{"id":"D-12","group":"Printing \u0026 Scanning","section":"Printing \u0026 Scanning","name":"Multifunction Printer (MFP)","vi":"Máy in đa chức năng","source":"Reference","support":"In, quét, sao chép và kết nối mạng."},{"id":"D-13","group":"Printing \u0026 Scanning","section":"Printing \u0026 Scanning","name":"Scanner","vi":"Máy quét","source":"Layout","support":"Thiết lập quét và lưu tệp."},{"id":"D-14","group":"Printing \u0026 Scanning","section":"Printing \u0026 Scanning","name":"Photocopier","vi":"Máy photocopy","source":"Reference","support":"Hướng dẫn sao chép và in qua mạng."},{"id":"D-15","group":"Printing \u0026 Scanning","section":"Printing \u0026 Scanning","name":"Label Printer","vi":"Máy in nhãn","source":"Reference","support":"Thiết lập mẫu nhãn và kết nối."},{"id":"D-16","group":"Meeting Equipment","section":"Meeting Equipment","name":"Projector","vi":"Máy chiếu","source":"Reference","support":"Kết nối và trình chiếu."},{"id":"D-17","group":"Meeting Equipment","section":"Meeting Equipment","name":"TV / Meeting Room Display","vi":"TV / màn hình phòng họp","source":"Layout","support":"Bật màn hình, chọn đầu vào, lỗi hiển thị và âm thanh."},{"id":"D-18","group":"Meeting Equipment","section":"Meeting Equipment","name":"Video Conferencing Camera","vi":"Camera hội nghị","source":"Reference","support":"Thiết lập cuộc họp, chọn camera và lỗi hình ảnh."},{"id":"D-19","group":"Meeting Equipment","section":"Meeting Equipment","name":"Conference Speakerphone","vi":"Loa và micro hội nghị","source":"Reference","support":"Chọn thiết bị âm thanh và lỗi thu phát."},{"id":"D-20","group":"Meeting Equipment","section":"Meeting Equipment","name":"IP Phone","vi":"Điện thoại IP","source":"Reference","support":"Cấu hình, lỗi cuộc gọi và kết nối."},{"id":"D-21","group":"Mobile Device","section":"Mobile Device","name":"Tablet / iPad","vi":"Máy tính bảng (iPad)","source":"Layout","support":"Preview nội dung, kết nối Wi-Fi, ứng dụng, hiển thị và đồng bộ."},{"id":"D-22","group":"Network Equipment","section":"Network Equipment","name":"Wi-Fi Access Point","vi":"Điểm truy cập Wi-Fi","source":"Reference","support":"Tín hiệu yếu, mất hoặc gián đoạn kết nối."},{"id":"D-23","group":"Network Equipment","section":"Network Equipment","name":"Router","vi":"Bộ định tuyến","source":"Reference","support":"Sự cố kết nối Internet và mạng nội bộ."},{"id":"D-24","group":"Network Equipment","section":"Network Equipment","name":"Network Switch","vi":"Bộ chuyển mạch","source":"Reference","support":"Mất kết nối mạng có dây."},{"id":"D-25","group":"Network Equipment","section":"Network Equipment","name":"Network Adapter","vi":"Bộ chuyển đổi mạng","source":"Reference","support":"Lỗi nhận diện Ethernet hoặc Wi-Fi."},{"id":"D-26","group":"Peripheral","section":"Power \u0026 Cabling","name":"Connection Cable","vi":"Cáp HDMI, USB-C, Ethernet","source":"Reference","support":"Kiểm tra kết nối, lỗi tín hiệu và tương thích."},{"id":"D-27","group":"Peripheral","section":"Power \u0026 Cabling","name":"UPS","vi":"Bộ lưu điện","source":"Reference","support":"Cảnh báo nguồn và gián đoạn cấp điện cho thiết bị."},{"id":"D-28","group":"Meeting Equipment","section":"Meeting Equipment","name":"Screen Sharing Device","vi":"Thiết bị chia sẻ màn hình","source":"Layout","support":"Hướng dẫn kết nối, chia sẻ hoặc dừng chia sẻ màn hình, lỗi trình chiếu."},{"id":"D-29","group":"Mobile Device","section":"Mobile Device","name":"Company Smartphone","vi":"Điện thoại công ty","source":"Reference","support":"Kết nối Wi-Fi và cấu hình ứng dụng công việc."},{"id":"D-30","group":"Computer","section":"Computer","name":"Desktop","vi":"Máy tính để bàn / trạm làm việc","source":"Illustrated","support":"Hỗ trợ khởi động, kết nối màn hình, thiết bị ngoại vi, mạng và ứng dụng."}];
-const initialEquipment = [["EQ-001","Mac mini - Table 2","BO-WS-02","Unknown","Unknown","D-02","","",""],["EQ-002","Desktop - Table 2 (Upper left)","BO-WS-02","Unknown","Unknown","D-30","","",""],["EQ-003","iPad - Table 1","BO-WS-01","Unknown","Unknown","D-21","","",""],["EQ-004","Laptop - Table 2 (Middle right)","BO-WS-02","Unknown","Unknown","D-01","","",""],["EQ-005","Laptop - Table 1 (Upper left)","BO-WS-01","Unknown","Unknown","D-01","","",""],["EQ-006","TV Display - Meeting Room","BO-MR-01","Unknown","Unknown","D-17","","",""],["EQ-007","Screen Sharing Device - Meeting Room","BO-MR-01","Unknown","Unknown","D-28","","",""],["EQ-008","Laptop - Table 1 (Lower right)","BO-WS-01","Unknown","Unknown","D-01","","",""],["EQ-009","Printer - Shared Workspace","BO-WS-00","Unknown","Unknown","D-11","","",""],["EQ-010","Scanner - Table 2","BO-WS-02","Unknown","Unknown","D-13","","",""],["EQ-011","Desktop - Table 1 (Upper right)","BO-WS-01","Unknown","Unknown","D-30","","",""],["EQ-012","Desktop - Table 1 (Middle left)","BO-WS-01","Unknown","Unknown","D-30","","",""],["EQ-013","Desktop - Table 1 (Lower left)","BO-WS-01","Unknown","Unknown","D-30","","",""],["EQ-014","Desktop - Table 2 (Upper right)","BO-WS-02","Unknown","Unknown","D-30","","",""],["EQ-015","Desktop - Table 2 (Middle left)","BO-WS-02","Unknown","Unknown","D-30","","",""],["EQ-016","Desktop - Table 2 (Lower left)","BO-WS-02","Unknown","Unknown","D-30","","",""],["EQ-017","Desktop - Table 2 (Lower right)","BO-WS-02","Unknown","Unknown","D-30","","",""]];
+const previousLayoutNames = {"EQ-001":"Mac mini - Table 2","EQ-002":"Desktop - Table 2 (Upper left)","EQ-003":"iPad - Table 1","EQ-004":"Laptop - Table 2 (Middle right)","EQ-005":"Laptop - Table 1 (Upper left)","EQ-006":"TV Display - Meeting Room","EQ-007":"Screen Sharing Device - Meeting Room","EQ-008":"Laptop - Table 1 (Lower right)","EQ-009":"Printer - Shared Workspace","EQ-010":"Scanner - Table 2","EQ-011":"Desktop - Table 1 (Upper right)","EQ-012":"Desktop - Table 1 (Middle left)","EQ-013":"Desktop - Table 1 (Lower left)","EQ-014":"Desktop - Table 2 (Upper right)","EQ-015":"Desktop - Table 2 (Middle left)","EQ-016":"Desktop - Table 2 (Lower left)","EQ-017":"Desktop - Table 2 (Lower right)"};
+const initialEquipment = [["EQ-001","Mac mini 01","BO-WS-02","Unknown","Unknown","D-02","","","","Upper section of Table 2, beside Desktop 01."],["EQ-002","Desktop 01","BO-WS-02","Unknown","Unknown","D-30","","","","Upper-left position of Table 2, beside Mac mini 01."],["EQ-003","iPad 01","BO-WS-01","Unknown","Unknown","D-21","","","","Upper section of Table 1."],["EQ-004","Laptop 01","BO-WS-02","Unknown","Unknown","D-01","","","","Middle-right position of Table 2."],["EQ-005","Laptop 02","BO-WS-01","Unknown","Unknown","D-01","","","","Upper-left position of Table 1."],["EQ-006","TV Display 01","BO-MR-01","Unknown","Unknown","D-17","","","","Wall-mounted display in the meeting room."],["EQ-007","Screen Sharing Device 01","BO-MR-01","Unknown","Unknown","D-28","","","","On the meeting table."],["EQ-008","Laptop 03","BO-WS-01","Unknown","Unknown","D-01","","","","Lower-right position of Table 1."],["EQ-009","Printer 01","BO-WS-00","Unknown","Unknown","D-11","","","","Between Table 1 and Table 2 near the lower wall."],["EQ-010","Scanner 01","BO-WS-02","Unknown","Unknown","D-13","","","","Upper section of Table 2."],["EQ-011","Desktop 02","BO-WS-01","Unknown","Unknown","D-30","","","","Upper-right position of Table 1."],["EQ-012","Desktop 03","BO-WS-01","Unknown","Unknown","D-30","","","","Middle-left position of Table 1."],["EQ-013","Desktop 04","BO-WS-01","Unknown","Unknown","D-30","","","","Lower-left position of Table 1."],["EQ-014","Desktop 05","BO-WS-02","Unknown","Unknown","D-30","","","","Upper-right position of Table 2."],["EQ-015","Desktop 06","BO-WS-02","Unknown","Unknown","D-30","","","","Middle-left position of Table 2."],["EQ-016","Desktop 07","BO-WS-02","Unknown","Unknown","D-30","","","","Lower-left position of Table 2."],["EQ-017","Desktop 08","BO-WS-02","Unknown","Unknown","D-30","","","","Lower-right position of Table 2."]];
+const officePositions=[
+  {id:'MR-TV',location:'BO-MR-01',label:'TV wall',seed:'EQ-006'},
+  {id:'MR-TABLE',location:'BO-MR-01',label:'Meeting table',seed:'EQ-007'},
+  {id:'MR-AUX',location:'BO-MR-01',label:'Auxiliary position'},
+  {id:'T2-MAC',location:'BO-WS-02',label:'Upper accessories 1',seed:'EQ-001'},
+  {id:'T2-SCAN',location:'BO-WS-02',label:'Upper accessories 2',seed:'EQ-010'},
+  {id:'T2-L1',location:'BO-WS-02',label:'Upper left',seed:'EQ-002'},
+  {id:'T2-R1',location:'BO-WS-02',label:'Upper right',seed:'EQ-014'},
+  {id:'T2-L2',location:'BO-WS-02',label:'Middle left',seed:'EQ-015'},
+  {id:'T2-R2',location:'BO-WS-02',label:'Middle right',seed:'EQ-004'},
+  {id:'T2-L3',location:'BO-WS-02',label:'Lower left',seed:'EQ-016'},
+  {id:'T2-R3',location:'BO-WS-02',label:'Lower right',seed:'EQ-017'},
+  {id:'T2-AUX',location:'BO-WS-02',label:'Additional position'},
+  {id:'T1-IPAD',location:'BO-WS-01',label:'Upper accessories 1',seed:'EQ-003'},
+  {id:'T1-AUX',location:'BO-WS-01',label:'Upper accessories 2'},
+  {id:'T1-L1',location:'BO-WS-01',label:'Upper left',seed:'EQ-005'},
+  {id:'T1-R1',location:'BO-WS-01',label:'Upper right',seed:'EQ-011'},
+  {id:'T1-L2',location:'BO-WS-01',label:'Middle left',seed:'EQ-012'},
+  {id:'T1-R2',location:'BO-WS-01',label:'Middle right'},
+  {id:'T1-L3',location:'BO-WS-01',label:'Lower left',seed:'EQ-013'},
+  {id:'T1-R3',location:'BO-WS-01',label:'Lower right',seed:'EQ-008'},
+  {id:'SH-01',location:'BO-WS-00',label:'Shared position 01',seed:'EQ-009'},
+  {id:'SH-02',location:'BO-WS-00',label:'Shared position 02'},
+  {id:'ST-01',location:'BO-ST-01',label:'Storage position 01'},
+  {id:'ST-02',location:'BO-ST-01',label:'Storage position 02'},
+  {id:'CR-01',location:'BO-CR-01',label:'Corridor equipment position'},
+  {id:'CR-02',location:'BO-CR-02',label:'Stairs area equipment position'}
+];
+initialEquipment.forEach(d=>{d[10]=officePositions.find(position=>position.seed===d[0])?.id||'';});
 const devices=initialEquipment.map(d=>[...d]);
 const requestExamples = [
   {
     exampleKey:'layout-desktop-display',id:'IT-1039',title:'Desktop display settings',category:'Hardware & Peripheral',
     device:'EQ-002',status:'Closed',priority:'Low',name:'Demo Employee',type:'Employee',owner:'demo.employee',
-    description:'The Desktop marker beside the Mac mini at Table 2 (BO-WS-02) needs display resolution settings checked.',
+    description:'Desktop 01 (EQ-002) needs its display resolution checked. Illustrated location: Table 2 (BO-WS-02), beside Mac mini 01.',
     resolution:'Checked the display connection and adjusted the resolution to the supported setting.',
     feedback:'The display is clear and working normally.',guideTitle:'Use a desktop at the workspace'
   },
   {
     exampleKey:'layout-ipad-preview',id:'IT-1040',title:'iPad preview setup',category:'Device Usage',
     device:'EQ-003',status:'Resolved',priority:'Low',name:'Demo Employee',type:'Employee',owner:'demo.employee',
-    description:'The iPad at Table 1 (BO-WS-01) needs help opening preview content and checking playback.',
+    description:'iPad 01 (EQ-003) needs help opening preview content and checking playback. Location: Table 1 (BO-WS-01).',
     resolution:'Connected the iPad to the office Wi-Fi and checked the preview application. Please confirm playback.',
     guideTitle:'Use iPad for preview'
   },
   {
     exampleKey:'layout-laptop-wifi',id:'IT-1041',title:'Laptop cannot connect to Wi-Fi',category:'Network & Connectivity',
     device:'EQ-004',status:'Open',priority:'Unclassified',name:'Demo Employee',type:'Employee',owner:'demo.employee',
-    description:'The Laptop at Table 2, middle right (BO-WS-02), repeatedly disconnects from the office Wi-Fi during work.'
+    description:'Laptop 01 (EQ-004) repeatedly disconnects from the office Wi-Fi during work. Location: Table 2 (BO-WS-02).'
   },
   {
     exampleKey:'layout-screen-share',id:'IT-1042',title:'Screen sharing not working',category:'Meeting & Presentation',
     device:'EQ-007',status:'In Progress',priority:'High',name:'Minh Tran',type:'Guest',code:'DEMO-7K4P',
-    description:'The Screen Sharing Device in Meeting Room (BO-MR-01) connects to the laptop, but the TV Display shows no shared content.',
+    description:'Screen Sharing Device 01 (EQ-007) connects to the laptop, but TV Display 01 shows no shared content. Location: Meeting Room (BO-MR-01).',
     guideTitle:'Share your screen in the meeting room',comment:'IT requested a check of the selected TV input before the next meeting.'
   },
   {
     exampleKey:'layout-printer-queue',id:'IT-1043',title:'Shared printer queue is stuck',category:'Printing & Scanning',
     device:'EQ-009',status:'Open',priority:'Unclassified',name:'Demo Employee',type:'Employee',owner:'demo.employee',
-    description:'Print jobs sent to the shared Printer between Table 1 and Table 2 (BO-WS-00) remain in the queue and no pages print.'
+    description:'Print jobs sent to Printer 01 (EQ-009) remain in the queue and no pages print. Location: Shared Workspace (BO-WS-00).'
   },
   {
     exampleKey:'layout-scanner-pdf',id:'IT-1044',title:'Scanner cannot save PDF',category:'Printing & Scanning',
     device:'EQ-010',status:'Resolved',priority:'Medium',name:'An Nguyen',type:'Guest',code:'DEMO-SC4N',
-    description:'The Scanner at Table 2 (BO-WS-02) previews the scanned document but fails when saving the PDF.',
+    description:'Scanner 01 (EQ-010) previews the scanned document but fails when saving the PDF. Location: Table 2 (BO-WS-02).',
     resolution:'Checked the scanning application and selected an approved writable folder. A test scan saved successfully. Please confirm.',
     guideTitle:'Scan documents at Table 2'
   },
   {
     exampleKey:'layout-desktop-blank',id:'IT-1045',title:'Desktop screen is blank',category:'Hardware & Peripheral',
     device:'EQ-011',status:'In Progress',priority:'High',name:'Demo Employee',type:'Employee',owner:'demo.employee',
-    description:'The Desktop at Table 1, upper right (BO-WS-01), shows a blank screen although the power indicator is on.',
+    description:'Desktop 02 (EQ-011) shows a blank screen although the power indicator is on. Location: Table 1 (BO-WS-01).',
     guideTitle:'Use a desktop at the workspace',comment:'IT is checking the display connection and power state.'
   },
   {
     exampleKey:'layout-mac-app',id:'IT-1046',title:'Mac mini cannot launch the work app',category:'Software & Application',
     device:'EQ-001',status:'Resolved',priority:'Medium',name:'Second Employee',type:'Employee',owner:'demo.employee2',
-    description:'The approved work application on the Mac mini at Table 2 (BO-WS-02) closes immediately when opened.',
+    description:'The approved work application on Mac mini 01 (EQ-001) closes immediately when opened. Location: Table 2 (BO-WS-02).',
     resolution:'Checked the application version and restarted the approved application. It opened successfully during the test.',
     guideTitle:'Getting started with your Mac mini'
   },
   {
     exampleKey:'layout-tv-input',id:'IT-1047',title:'Meeting room TV shows no input',category:'Meeting & Presentation',
     device:'EQ-006',status:'Open',priority:'Unclassified',name:'Linh Pham',type:'Guest',code:'DEMO-TV01',
-    description:'The TV Display in Meeting Room (BO-MR-01) displays No Signal before a scheduled meeting.'
+    description:'TV Display 01 (EQ-006) displays No Signal before a scheduled meeting. Location: Meeting Room (BO-MR-01).'
   },
   {
     exampleKey:'layout-laptop-charging',id:'IT-1048',title:'Laptop charging is intermittent',category:'Hardware & Peripheral',
     device:'EQ-008',status:'In Progress',priority:'Medium',name:'Demo Employee',type:'Employee',owner:'demo.employee',
-    description:'The Laptop at Table 1, lower right (BO-WS-01), stops charging intermittently while its adapter is connected.',
+    description:'Laptop 03 (EQ-008) stops charging intermittently while its adapter is connected. Location: Table 1 (BO-WS-01).',
     comment:'IT is checking the approved power adapter and connection before deciding whether maintenance is required.'
   },
   {
@@ -74,7 +104,7 @@ const requestExamples = [
   {
     exampleKey:'layout-desktop-update',id:'IT-1050',title:'Desktop application update assistance',category:'Software & Application',
     device:'EQ-017',status:'Closed',priority:'Low',name:'Demo Employee',type:'Employee',owner:'demo.employee',
-    description:'Help updating the approved work application on the Desktop at Table 2, lower right (BO-WS-02).',
+    description:'Help updating the approved work application on Desktop 08 (EQ-017). Location: Table 2 (BO-WS-02).',
     resolution:'Updated the approved application and checked that it launches successfully.',
     feedback:'The application works after the update.'
   }
@@ -88,6 +118,7 @@ const guides = [
 ];
 const categories=['Device Usage','Hardware & Peripheral','Software & Application','Network & Connectivity','Printing & Scanning','Meeting & Presentation','Account & Access','Other'];
 const iconPaths = {
+  map: '<path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/>',
   image: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5-5 5-2-2-6 6"/>',
   collapse: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16m8-11-3 3 3 3"/>',
   expand: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16m4-11 3 3-3 3"/>',
@@ -121,17 +152,17 @@ function icon(name, className='') {
 const menus={
   guest:[['home','home','Overview'],['submit','submit','Quick Support'],['track','search','Track Request'],['knowledge','book','IT Guides'],['login','login','Login']],
   employee:[['home','home','Overview'],['submit','submit','Submit Request'],['tickets','tickets','My Requests'],['knowledge','book','IT Guides']],
-  it:[['home','dashboard','Dashboard'],['tickets','support','Support Requests'],['equipment','equipment','Equipment Management'],['catalog','book','Device Catalog'],['maintenance','wrench','Maintenance'],['knowledge','book','IT Guides']]
+  it:[['home','dashboard','Dashboard'],['tickets','support','Support Requests'],['equipment','equipment','Equipment Management'],['map','map','Office Map'],['catalog','book','Device Catalog'],['maintenance','wrench','Maintenance'],['knowledge','book','IT Guides']]
 };
 function equipmentTabs(){
-  return `<nav class="equipment-tabs" aria-label="Equipment management">${[['equipment','equipment','Equipment List'],['catalog','book','Device Catalog'],['maintenance','wrench','Maintenance']].map(([id,mark,title])=>`<button type="button" data-go="${id}" ${page===id?'aria-current="page" class="active"':''}>${icon(mark)}${title}</button>`).join('')}</nav>`;
+  return `<nav class="equipment-tabs" aria-label="Equipment management">${[['equipment','equipment','Equipment List'],['map','map','Office Map'],['catalog','book','Device Catalog'],['maintenance','wrench','Maintenance']].map(([id,mark,title])=>`<button type="button" data-go="${id}" ${page===id?'aria-current="page" class="active"':''}>${icon(mark)}${title}</button>`).join('')}</nav>`;
 }
 function navigationMarkup(items){
-  const activePage=['catalog','maintenance'].includes(page)?'equipment':page;
+  const activePage=['map','catalog','maintenance'].includes(page)?'equipment':page;
   const item=m=>`<button class="${activePage===m[0]?'active':''}" data-go="${m[0]}" aria-label="${safe(m[2])}" title="${safe(m[2])}" ${activePage===m[0]?'aria-current="page"':''}><span class="nav-icon">${icon(m[1])}</span><span class="nav-label">${safe(m[2])}</span></button>`;
   const overviewItem=items.find(m=>m[0]==='home');
   const guideItem=items.find(m=>m[0]==='knowledge');
-  const otherItems=items.filter(m=>!['home','catalog','maintenance','knowledge','login'].includes(m[0]));
+  const otherItems=items.filter(m=>!['home','map','catalog','maintenance','knowledge','login'].includes(m[0]));
   return item(overviewItem)+otherItems.map(item).join('')+`<div class="guide-nav">${item(guideItem)}</div>`;
 }
 let role='guest', page='home', account=null, expires=0, guestAccess=null, failures=0, blockedUntil=0, trackFailures=0, trackBlockedUntil=0;
@@ -183,6 +214,86 @@ function typeOptions(current='',empty=false){
 function locationOptions(current=''){
   return '<option value="">Choose location</option>'+locations.map(code=>`<option value="${code}" ${code===current?'selected':''}>${safe(locationNames[code]+' · '+code)}</option>`).join('');
 }
+function mapPositionOptions(location,selected='',editingId=''){
+  return '<option value="">No map position</option>'+officePositions.filter(p=>p.location===location).map(p=>{
+    const occupied=devices.some(d=>d[0]!==editingId&&d[10]===p.id&&d[2]===p.location);
+    return `<option value="${safe(p.id)}" ${selected===p.id?'selected':''} ${occupied?'disabled':''}>${safe(p.label)}${occupied?' (Occupied)':''}</option>`;
+  }).join('');
+}
+let selectedMapLocation='BO-WS-01';
+function mapPlacedDevice(position){
+  return devices.find(d=>d[10]===position.id&&d[2]===position.location);
+}
+function mapSlot(position){
+  const device=mapPlacedDevice(position);
+  if(!device)return `<button type="button" class="map-slot map-slot-empty" data-map-position="${safe(position.id)}" aria-label="Add equipment at ${safe(locationNames[position.location]+' · '+position.label)}">${icon('plus')}<span>${safe(position.label)}</span></button>`;
+  const type=catalog.find(c=>c.id===device[5]);
+  const owner=accounts.find(a=>a.username===device[6]);
+  const tipId='map-tip-'+position.id;
+  return `<div class="map-slot-wrap"><button type="button" class="map-slot map-slot-occupied ${device[4]==='Needs Maintenance'?'map-slot-attention':''}" data-device="${safe(device[0])}" aria-describedby="${safe(tipId)}">
+    <span class="map-slot-top">${icon(deviceSymbol(type))}<span class="map-device-dot"></span></span>
+    <strong>${safe(device[1])}</strong><small>${safe(device[0])}</small>
+  </button><div class="map-tooltip" id="${safe(tipId)}" role="tooltip">
+    <strong>${safe(device[1])}</strong><span class="map-tip-code">${safe(device[0])} · ${safe(type?.name||'Equipment')}</span>
+    <dl><div><dt>Location</dt><dd>${safe(locationNames[device[2]]||device[2])}</dd></div><div><dt>Position</dt><dd>${safe(position.label)}</dd></div>
+      <div><dt>Assigned to</dt><dd>${safe(owner?.name||'Unassigned')}</dd></div><div><dt>Condition</dt><dd>${badge(device[3])}</dd></div><div><dt>Maintenance</dt><dd>${badge(device[4])}</dd></div></dl>
+    ${device[9]?'<p class="map-tip-note">'+safe(device[9])+'</p>':''}
+  </div></div>`;
+}
+function mapZoneHeader(code,title){
+  const count=devices.filter(d=>d[2]===code).length;
+  return `<button type="button" class="map-zone-header ${selectedMapLocation===code?'selected':''}" data-map-location="${safe(code)}" aria-pressed="${selectedMapLocation===code}"><span>${safe(title)}</span><small>${count} ${count===1?'device':'devices'}</small></button>`;
+}
+function mapZoneSlots(code){
+  return officePositions.filter(p=>p.location===code).map(mapSlot).join('');
+}
+function mapInspector(){
+  const code=selectedMapLocation;
+  const records=devices.filter(d=>d[2]===code);
+  const positions=officePositions.filter(p=>p.location===code);
+  const placed=records.filter(d=>positions.some(p=>p.id===d[10])).length;
+  return `<aside class="card map-inspector" aria-label="Selected location">
+    <div class="section-head"><h2>Location details</h2></div>
+    <label class="filter-field"><span>Location</span><select id="map-location-select">${[...locations,...(devices.some(d=>d[2]==='BO-REVIEW')?['BO-REVIEW']:[])].map(l=>`<option value="${l}" ${l===code?'selected':''}>${safe(locationNames[l])}</option>`).join('')}</select></label>
+    <div class="map-location-summary"><p class="record-code">${safe(code)}</p><h3>${safe(locationNames[code]||code)}</h3><p class="sub">${records.length} equipment · ${placed} on map · ${positions.length-placed} available positions</p></div>
+    ${locations.includes(code)?`<button class="primary map-add-zone" data-add-location="${safe(code)}">${icon('plus')} Add equipment</button>`:''}
+    <div class="map-inspector-records">${records.map(d=>{
+      const pos=positions.find(p=>p.id===d[10]);const owner=accounts.find(a=>a.username===d[6]);
+      return `<div class="map-record"><button class="ticket-link" data-device="${safe(d[0])}">${safe(d[1])}</button><span class="record-code">${safe(d[0])} · ${safe(owner?.name||'Unassigned')}</span><span class="map-record-position">${safe(pos?.label||'Not placed on map')}</span><button class="secondary" data-edit-device="${safe(d[0])}" aria-label="Edit ${safe(d[1])}">${icon('edit')} ${pos?'Edit':'Place'}</button></div>`;
+    }).join('')||'<p class="sub">No equipment registered here.</p>'}</div>
+  </aside>`;
+}
+function officeMapPage(){
+  const placed=devices.filter(d=>officePositions.some(p=>p.id===d[10]&&p.location===d[2])).length;
+  return heading('Office Map','Explore equipment by physical location and choose a designated position.', '<a class="secondary map-reference" href="../../00.Planning/input/LayoutBO.png" target="_blank" rel="noopener">Reference layout</a>')+equipmentTabs()+`
+  <section class="office-map-shell">
+    <div class="card map-panel">
+      <div class="map-panel-header"><div><h2>Back Office</h2><p class="sub">${placed} of ${devices.length} equipment placed on map</p></div><div class="map-legend"><span><i class="map-legend-dot occupied"></i> Placed equipment</span><span><i class="map-legend-dot available"></i> Available position</span><span><i class="map-legend-dot attention"></i> Needs maintenance</span></div></div>
+      <div class="office-map-scroll"><div class="office-floorplan" aria-label="Back Office floor plan">
+        <section class="map-area map-meeting">${mapZoneHeader('BO-MR-01','Meeting Room')}<div class="map-meeting-table">${mapZoneSlots('BO-MR-01')}</div></section>
+        <div class="map-passage"><span>Corridor</span></div>
+        <section class="map-area map-storage">${mapZoneHeader('BO-ST-01','Storage')}<div class="map-storage-shelf">${mapZoneSlots('BO-ST-01')}</div></section>
+        <section class="map-area map-corridor">${mapZoneHeader('BO-CR-01','Corridor')}<div class="map-small-zone">${mapZoneSlots('BO-CR-01')}</div></section>
+        <section class="map-area map-workspace"><div class="map-workspace-heading"><h3>Workspace</h3><span>Window side →</span></div>
+          <div class="map-worktables"><section class="map-table">${mapZoneHeader('BO-WS-02','Table 2 · Left')}<div class="map-table-surface">${mapZoneSlots('BO-WS-02')}</div></section>
+          <section class="map-table">${mapZoneHeader('BO-WS-01','Table 1 · Right')}<div class="map-table-surface">${mapZoneSlots('BO-WS-01')}</div></section></div>
+          <section class="map-shared">${mapZoneHeader('BO-WS-00','Shared Equipment')}<div class="map-shared-slots">${mapZoneSlots('BO-WS-00')}</div></section>
+        </section>
+        <section class="map-area map-stairs">${mapZoneHeader('BO-CR-02','Stairs Down')}<div class="map-small-zone">${mapZoneSlots('BO-CR-02')}</div></section>
+      </div></div><p class="map-footnote">Select an empty position to add equipment. Hover or focus an equipment marker for details, or select it to open the record. Illustrative positions follow the Back Office diagram.</p>
+    </div>
+    <div id="map-inspector">${mapInspector()}</div>
+  </section>`;
+}
+function selectMapLocation(code){
+  if(!locations.includes(code)&&code!=='BO-REVIEW')return;
+  selectedMapLocation=code;
+  $('map-inspector').innerHTML=mapInspector();
+  document.querySelectorAll('[data-map-location]').forEach(button=>{
+    const selected=button.dataset.mapLocation===code;
+    button.classList.toggle('selected',selected);button.setAttribute('aria-pressed',String(selected));
+  });
+}
 function nextEquipmentCode(){
   const numbers=devices.map(d=>/^EQ-(\d+)$/.exec(d[0])).filter(Boolean).map(m=>Number(m[1]));
   return 'EQ-'+String(Math.max(0,...numbers)+1).padStart(3,'0');
@@ -215,6 +326,24 @@ const seedDate='2026-12-18T09:00:00+07:00';
 guides.push(['Meeting & Presentation','Connect a laptop to the meeting room TV','Choose the correct display input.','1. Turn on the meeting room display.\n2. Connect the laptop using an approved cable or the supported wireless display method.\n3. Select the matching input on the TV.\n4. Open display settings on your laptop and choose duplicate or extend.\n5. Verify the image and audio before the meeting.'],['Meeting & Presentation','Troubleshoot a blank meeting room display','Check the input and connection.','1. Check that the meeting room display is powered on.\n2. Confirm the selected input matches the connected device.\n3. Check the cable or reconnect the screen sharing device.\n4. Open your laptop display settings and check whether the external display is detected.\n5. If the screen remains blank, submit a support request with the equipment code and the steps you already tried.']);
 guides.forEach((g,i)=>g.push('Published',['D-02','D-28','D-21','D-01','D-17','D-17'][i],seedDate,'IT Support'));
 const layoutVersion='LayoutBO-2026-12-21';
+const equipmentNamingVersion='equipment-type-number-v1';
+const officeMapVersion='office-map-v1';
+function migrateMapPositions(saved){
+  const used=new Set();
+  for(const d of saved.devices){
+    const p=officePositions.find(item=>item.id===d[10]&&item.location===d[2]);
+    if(!p||used.has(p.id)){d[10]='';continue;}
+    used.add(p.id);
+  }
+  for(const seed of initialEquipment){
+    const position=officePositions.find(p=>p.id===seed[10]);
+    if(!position||used.has(position.id))continue;
+    const d=saved.devices.find(record=>!record[10]&&record[5]===seed[5]&&record[2]===seed[2]&&
+      (record[1]===seed[1]||(record[0]===seed[0]&&record[9]===seed[9])));
+    if(d){d[10]=position.id;used.add(position.id);}
+  }
+  saved.officeMapVersion=officeMapVersion;
+}
 const newLayoutGuides=[
  ['Hardware & Peripheral','Use a desktop at the workspace','Check display, power and peripherals.','1. Check that the desktop and display are powered on.\n2. Verify the display input and approved connections.\n3. Confirm that the keyboard and mouse respond.\n4. If the workstation remains unavailable, note its table, equipment code and symptoms before submitting a support request.','Published','D-30',seedDate,'IT Support'],
  ['Printing & Scanning','Use the shared workspace printer','Connect to the printer between Table 1 and Table 2.','1. Confirm that the shared printer is powered on and has paper.\n2. Check the approved printer connection and select the correct printer in your application.\n3. Print a test page and verify the output.\n4. If the job fails, record the displayed error and contact IT; avoid opening internal printer components.','Published','D-11',seedDate,'IT Support'],
@@ -222,6 +351,11 @@ const newLayoutGuides=[
 ];
 guides.push(...newLayoutGuides);
 const requestExamplesVersion='LayoutBO-request-examples-2026-12-21';
+function exampleDescription(example,deviceCode){
+  return example.device&&deviceCode&&example.device!==deviceCode
+    ?example.description.replaceAll('('+example.device+')','('+deviceCode+')')
+    :example.description;
+}
 function createExampleRequest(example,availableGuides,id=example.id,device=example.device,code=example.code){
   const {guideTitle,comment,...fields}=example;
   const time=Date.parse('2026-12-21T09:00:00+07:00')+(Number(example.id.slice(3))-1039)*30*60000;
@@ -231,7 +365,7 @@ function createExampleRequest(example,availableGuides,id=example.id,device=examp
   if(['Resolved','Closed'].includes(example.status))history.push({at:at(20),actor:'IT Support',text:example.resolution});
   if(example.status==='Closed')history.push({at:at(30),actor:example.name,text:'Confirmed resolution. '+example.feedback});
   const guideIndex=availableGuides.findIndex(g=>g[1]===guideTitle&&g[4]==='Published');
-  return {...fields,id,device,code:example.type==='Guest'?code:id,owner:example.owner||null,
+  return {...fields,id,device,description:exampleDescription(example,device),code:example.type==='Guest'?code:id,owner:example.owner||null,
     created:at(0),updated:history[history.length-1].at,history,
     comments:comment?[{at:at(10),actor:'IT Support',text:comment}]:[],
     guideIds:guideIndex<0?[]:[guideIndex],attachments:[]};
@@ -264,8 +398,8 @@ function mergeRequestExamples(saved){
       usedCodes.add(code);
     }
     const seed=initialEquipment.find(d=>d[0]===example.device);
-    const matching=seed&&(saved.devices.find(d=>d[1]===seed[1]&&d[2]===seed[2]&&d[5]===seed[5])||
-      saved.devices.find(d=>d[0]===seed[0]&&d[2]===seed[2]&&d[5]===seed[5]));
+    const matching=seed&&(saved.devices.find(d=>d[1]===seed[1]&&d[5]===seed[5])||
+      saved.devices.find(d=>d[0]===seed[0]&&d[5]===seed[5]));
     saved.tickets.push(createExampleRequest(example,saved.guides,id,matching?.[0]||'',code));
   }
   saved.tickets.sort((a,b)=>(b.created||'').localeCompare(a.created||''));
@@ -291,10 +425,12 @@ function migrateLayout(saved){
     const record=existing.find(d=>d[0]===seed[0]);
     if(index<7&&record&&record[5]===oldTypes[index]){
       if(oldNames[index].includes(record[1]))record[1]=seed[1];
-      record[2]=seed[2];record[5]=seed[5];
+      record[2]=seed[2];record[5]=seed[5];if(!record[9])record[9]=seed[9];
       matched.add(record);continue;
     }
-    if(record&&record[1]===seed[1]&&record[2]===seed[2]&&record[5]===seed[5]){
+    if(record&&record[5]===seed[5]&&(record[1]===seed[1]||record[1]===previousLayoutNames[seed[0]])){
+      record[1]=seed[1];
+      if(record[2]===seed[2]&&!record[9])record[9]=seed[9];
       matched.add(record);continue;
     }
     const added=[...seed];
@@ -314,6 +450,25 @@ function migrateLayout(saved){
   saved.layoutVersion=layoutVersion;
   return saved;
 }
+function normalizeEquipmentNaming(saved){
+  for(const record of saved.devices){
+    const seed=initialEquipment.find(d=>record[5]===d[5]&&record[1]===previousLayoutNames[d[0]]);
+    if(seed){
+      record[1]=seed[1];
+      if(record[2]===seed[2]&&!record[9])record[9]=seed[9];
+    }
+  }
+  for(const ticket of saved.tickets){
+    const example=requestExamples.find(item=>item.exampleKey===ticket.exampleKey);
+    if(example){
+      const seed=initialEquipment.find(d=>d[0]===example.device);
+      const linked=saved.devices.find(d=>d[0]===ticket.device);
+      const matching=seed&&linked&&linked[1]===seed[1]&&linked[5]===seed[5];
+      ticket.description=exampleDescription(example,matching?linked[0]:example.device);
+    }
+  }
+  saved.equipmentNamingVersion=equipmentNamingVersion;
+}
 function loadSavedData() {
   try {
     const raw=localStorage.getItem(key);
@@ -322,6 +477,8 @@ function loadSavedData() {
     if(!Array.isArray(saved.tickets)||!Array.isArray(saved.devices)||!Array.isArray(saved.guides))return false;
     let updated=false;
     if(saved.layoutVersion!==layoutVersion){migrateLayout(saved);updated=true;}
+    if(saved.equipmentNamingVersion!==equipmentNamingVersion){normalizeEquipmentNaming(saved);updated=true;}
+    if(saved.officeMapVersion!==officeMapVersion){migrateMapPositions(saved);updated=true;}
     if(saved.requestExamplesVersion!==requestExamplesVersion){mergeRequestExamples(saved);updated=true;}
     if(updated){try{localStorage.setItem(key,JSON.stringify(saved));}catch{}}
     tickets.splice(0,tickets.length,...saved.tickets);
@@ -331,7 +488,7 @@ function loadSavedData() {
   } catch { return false; }
 }
 loadSavedData();
-function save(){localStorage.setItem(key,JSON.stringify({layoutVersion,requestExamplesVersion,tickets,devices,guides}));}
+function save(){localStorage.setItem(key,JSON.stringify({layoutVersion,equipmentNamingVersion,officeMapVersion,requestExamplesVersion,tickets,devices,guides}));}
 const trackLimitKey='ikigai-track-attempts-v2';
 function readTrackLimit(){
   try {
@@ -367,6 +524,14 @@ function refreshGuestTicket(){
 }
 function visibleTickets(){return role==='it'?tickets:tickets.filter(t=>t.owner===account?.username);}
 function equipmentLabel(d){return [d[0],d[1],locationNames[d[2]]||d[2],d[2]].join(' · ');}
+function nextEquipmentName(typeId){
+  const type=catalog.find(c=>c.id===typeId);
+  if(!type)return '';
+  const base=({'D-21':'iPad','D-17':'TV Display'})[typeId]||type.name;
+  const prefix=base+' ';
+  const numbers=devices.filter(d=>d[5]===typeId&&d[1].startsWith(prefix)).map(d=>d[1].slice(prefix.length)).filter(n=>/^\d+$/.test(n)).map(Number);
+  return prefix+String(Math.max(0,...numbers)+1).padStart(2,'0');
+}
 function equipmentOptions(current=''){return '<option value="">Not specified</option>'+devices.map(d=>`<option value="${safe(d[0])}" ${d[0]===current?'selected':''}>${safe(equipmentLabel(d))}</option>`).join('');}
 function ticketCards(list) {
   if (!list.length) return '<div class="card empty">No matching requests. Try clearing filters.</div>';
@@ -446,7 +611,7 @@ function showDevice(d) {
       <div><dt>Maintenance need</dt><dd>${badge(d[4])}</dd></div>
       <div><dt>Last maintenance date</dt><dd>${safe(d[8]||'Not recorded')}</dd></div>
     </dl>
-    <h3>Maintenance notes</h3><p class="notice pre">${safe(d[7]||'No maintenance notes recorded.')}</p>
+    <p class="sub">Map position: ${safe(officePositions.find(p=>p.id===d[10]&&p.location===d[2])?.label||'Not placed on map')}</p><h3>Location note</h3><p class="notice pre">${safe(d[9]||'Not specified')}</p><h3>Maintenance notes</h3><p class="notice pre">${safe(d[7]||'No maintenance notes recorded.')}</p>
     <div class="form-actions"><button class="primary" data-edit-device="${safe(d[0])}">${icon('edit')} Edit equipment</button></div>
     <section class="detail-section"><h3>Related support tickets</h3>${ticketCards(tickets.filter(t=>t.device===d[0]))}</section>`);
 }
@@ -620,7 +785,7 @@ function showAttachment(ticketId,index){
 }
 function requestForm(){return heading(role==='guest'?'Quick support request':'Submit support request','Tell us what you need help with.')+`<form id="request-form" class="card form-card">${role==='guest'?field('Your name','name','', 'text',true):'<p class="notice">Submitting as '+safe(account.name)+'</p>'}${field('Title','title','','text',true)}${choose('Category','category',categories,'','Select a category')}<label class="field">Find related equipment<input id="equipment-query" placeholder="Search by name, code or location"></label><label class="field">Related equipment (optional)<select name="device" id="equipment-picker">${equipmentOptions()}</select></label>${area('Description','description','',true)}${attachmentPicker()}<p class="sub">Do not include passwords or sensitive information in your description or images.</p><div class="form-actions"><button type="button" class="secondary" data-go="home">Cancel</button></div>${submit('Submit request','request-submit')}</form>`;}
 function showTicket(t){if(!allowed(t))return toast('Request unavailable.');const device=devices.find(d=>d[0]===t.device);const editable=role==='it'&&['Open','In Progress'].includes(t.status);modal(`${role==='guest'?'<div class="track-tools"><button class="secondary" id="track-refresh">Refresh status</button><button class="secondary" id="track-another">Track another request</button></div>':''}<h2>${safe(t.title)}</h2><p class="sub">${safe(t.id)} · ${badge(t.status)}</p><dl class="detail-grid"><div><dt>Category</dt><dd>${safe(t.category)}</dd></div><div><dt>Equipment</dt><dd>${safe(device?equipmentLabel(device):'Not specified')}</dd></div><div><dt>Requester</dt><dd>${safe(t.name)}</dd></div><div><dt>Priority</dt><dd>${badge(t.priority)}</dd></div><div><dt>Created</dt><dd>${date(t.created)}</dd></div><div><dt>Updated</dt><dd>${date(t.updated)}</dd></div></dl><h3>Description</h3><p class="pre">${safe(t.description)}</p>${attachmentSection(t)}${t.resolution?'<h3>Resolution</h3><p class="notice pre">'+safe(t.resolution)+'</p>':''}${t.feedback?'<h3>Requester feedback</h3><p class="notice pre">'+safe(t.feedback)+'</p>':''}${linkedGuideSection(t)}${editable?`<form id="update-ticket" data-id="${t.id}" data-version="${safe(t.updated)}">${choose('Category','category',categories,t.category)}${choose('Priority','priority',priorities,t.priority)}<label class="field">Equipment<select name="device">${equipmentOptions(t.device)}</select></label>${choose('Status','status',t.status==='Open'?['Open','In Progress']:['In Progress','Resolved'],t.status)}${area('Public resolution','resolution',t.resolution)}${guideAttachments(t)}${submit('Save update')}</form>`:''}${role!=='it'&&t.status==='Resolved'?`<form id="decision-form" data-id="${t.id}" data-version="${safe(t.updated)}">${choose('Resolution decision','decision',['Confirm resolved','Still need support'])}${area('Feedback (required if support is still needed)','feedback')}${submit('Submit decision')}</form>`:''}<section class="detail-section"><h3>Activity history</h3>${t.history.map(h=>`<div class="timeline"><small>${date(h.at)} · ${safe(h.actor)}</small><p class="pre">${safe(h.text)}</p></div>`).join('')}</section><section class="detail-section"><h3>Conversation</h3>${t.comments.map(c=>`<div class="timeline"><small>${safe(c.actor)} · ${date(c.at)}</small><p class="pre">${safe(c.text)}</p></div>`).join('')||'<p class="sub">No comments yet.</p>'}${t.status!=='Closed'?`<form id="comment-form" data-id="${t.id}">${area('Add a comment','comment','',true)}${submit('Post comment')}</form>`:''}</section>`);}
-function deviceForm(d,selectedType=''){const type=catalog.find(c=>c.id===selectedType);modal(`<h2>${d?'Edit equipment':'Add equipment'}</h2><form id="device-form" data-id="${safe(d?.[0]||'')}">${d?'<p class="notice">'+safe(d[0])+'</p>':field('Equipment code','code',nextEquipmentCode(),'text',true)}${field('Equipment name','name',d?.[1]||type?.name,'text',true)}<label class="field">Device type<select name="type" required>${typeOptions(d?.[5]||selectedType,true)}</select></label><label class="field">Location<select name="location" required>${locationOptions(d?.[2])}</select></label>${choose('Assigned employee','user',accounts.filter(a=>a.role==='employee').map(a=>a.username),d?.[6],'Unassigned')}${choose('Condition','condition',conditions,d?.[3]||'Unknown')}${choose('Maintenance need','maintenance',maintenance,d?.[4]||'Unknown')}${area('Maintenance reason / note','note',d?.[7])}${field('Record completed maintenance date','date','','date')}${area('Maintenance result','result')}${d?.[8]?'<p class="sub">Last maintenance: '+safe(d[8])+'</p>':''}${submit()}</form>${d?`<div class="detail-section"><h3>Related support tickets</h3>${ticketCards(tickets.filter(t=>t.device===d[0]))}</div>`:''}`);}
+function deviceForm(d,selectedType='',selectedLocation='',selectedPosition=''){const suggested=d?'':nextEquipmentName(selectedType);const location=d?.[2]||selectedLocation;const position=d?.[10]||selectedPosition;modal(`<h2>${d?'Edit equipment':'Add equipment'}</h2><form id="device-form" data-id="${safe(d?.[0]||'')}">${d?'<p class="notice">'+safe(d[0])+'</p>':field('Equipment code','code',nextEquipmentCode(),'text',true)}<label class="field">Equipment name<input name="name" id="equipment-name" value="${safe(d?.[1]||suggested)}" data-suggested-name="${safe(suggested)}" required></label><label class="field">Device type<select name="type" required>${typeOptions(d?.[5]||selectedType,true)}</select></label><label class="field">Location<select name="location" required>${locationOptions(location)}</select></label><label class="field">Map position (optional)<select name="mapPosition" id="equipment-map-position">${mapPositionOptions(location,position,d?.[0])}</select></label>${area('Location note (optional)','locationNote',d?.[9]||(selectedPosition?officePositions.find(p=>p.id===selectedPosition)?.label:''))}${choose('Assigned employee','user',accounts.filter(a=>a.role==='employee').map(a=>a.username),d?.[6],'Unassigned')}${choose('Condition','condition',conditions,d?.[3]||'Unknown')}${choose('Maintenance need','maintenance',maintenance,d?.[4]||'Unknown')}${area('Maintenance reason / note','note',d?.[7])}${field('Record completed maintenance date','date','','date')}${area('Maintenance result','result')}${d?.[8]?'<p class="sub">Last maintenance: '+safe(d[8])+'</p>':''}${submit()}</form>${d?`<div class="detail-section"><h3>Related support tickets</h3>${ticketCards(tickets.filter(t=>t.device===d[0]))}</div>`:''}`);}
 function guideForm(g){modal(`<h2>${g?'Edit guide':'New guide'}</h2><form id="guide-form" data-id="${g?guides.indexOf(g):''}">${field('Title','title',g?.[1],'text',true)}${choose('Category','category',categories,g?.[0])}<label class="field">Device type<select name="type"><option value="">General</option>${catalog.map(c=>`<option value="${c.id}" ${c.id===g?.[5]?'selected':''}>${safe(c.name)}</option>`).join('')}</select></label>${field('Summary','summary',g?.[2])}${area('Content','content',g?.[3],true)}${choose('Publication status','status',['Draft','Published','Hidden'],g?.[4]||'Draft')}${submit(g?'Save guide':'Create guide')}</form>`);}
 function filterSelect(id,list,current='All'){return `<select id="${id}" aria-label="${id}">${options(list,current)}</select>`;}
 const viewModes={tickets:'cards',equipment:'cards'};
@@ -695,7 +860,8 @@ if(page==='submit')html=requestForm();
 if(page==='track')html=heading('Track request','Enter the private code you received when submitting your request.')+`<form id="track-form" class="card form-card" novalidate><label class="field">Ticket code<input name="code" autocomplete="off" spellcheck="false" placeholder="Enter your ticket code" required></label><p class="sub">Sample codes: DEMO-7K4P (Screen Share), DEMO-SC4N (Scanner), DEMO-TV01 (TV Display). Keep your own code private.</p>${submit('Track request')}<p class="sub">Lost your code? Contact IT directly or <button type="button" class="ticket-link" data-go="submit">submit a new request</button>.</p></form>`;
 if(page==='login')html=heading('Sign in','Access your employee or IT support account.')+`<form id="login-form" class="card form-card"><label class="field">Username<input name="username" autocomplete="username" required></label><label class="field">Password<input name="password" id="password" type="password" autocomplete="current-password" required></label><button type="button" class="secondary" id="show-password">Show password</button><p class="notice">Demo accounts: demo.employee / demo.employee2 / demo.it<br>Password: Demo123!</p>${submit('Sign in')}<div class="form-actions"><button type="button" class="secondary" data-go="submit">Quick support</button><button type="button" class="secondary" data-go="track">Track request</button></div></form>`;
 if(page==='tickets')html=heading(role==='it'?'Support requests':'My requests','Find and manage support requests.',role==='employee'?'<button class="primary" data-go="submit">New request</button>':'')+recordFilters('tickets');
-if(page==='equipment')html=heading('Equipment Management','Manage registered devices, locations and maintenance.','<button class="primary" id="add-device">Add equipment</button>')+equipmentTabs()+`<details class="card layout"><summary>Back Office layout · 4 areas</summary><img src="../../00.Planning/input/LayoutBO.png" alt="Back Office layout showing Table 1, Table 2, shared printer, meeting room, storage, corridor and stairs"><p class="sub">Workspace (Table 1, Table 2 and shared equipment), Meeting Room, Storage and Corridor including Stairs Down. Equipment records are based on the illustrated locations.</p></details>`+recordFilters('equipment');
+if(page==='equipment')html=heading('Equipment Management','Manage registered devices, locations and maintenance.','<button class="primary" id="add-device">Add equipment</button>')+equipmentTabs()+recordFilters('equipment');
+if(page==='map')html=officeMapPage();
 if(page==='maintenance')html=heading('Maintenance','Review equipment requiring maintenance and record inspection results.')+equipmentTabs()+recordFilters('equipment',true);
 if(page==='catalog')html=catalogPage();
 if(page==='knowledge')html=guidePage();
@@ -716,7 +882,7 @@ function applyFilters(){
     const list=devices.filter(d=>{
       const type=catalog.find(c=>c.id===d[5]);
       const assigned=accounts.find(a=>a.username===d[6]);
-      const query=[...d.slice(0,3),type?.id,type?.name,type?.group,type?.section,locationNames[d[2]],assigned?.name].join(' ').toLowerCase();
+      const query=[...d.slice(0,3),type?.id,type?.name,type?.group,type?.section,locationNames[d[2]],d[9],assigned?.name].join(' ').toLowerCase();
       return query.includes(q)&&match('group-filter',type?.section)&&match('device-type-filter',d[5])&&match('location-filter',d[2])&&match('condition-filter',d[3])&&match('maintenance-filter',d[4]);
     });
     list.sort((a,b)=>$('sort-filter').value==='Name A–Z'?a[1].localeCompare(b[1]):a[0].localeCompare(b[0],undefined,{numeric:true}));
@@ -777,6 +943,13 @@ if(b.dataset.ticket){const t=tickets.find(t=>t.id===b.dataset.ticket);if(t&&allo
 if(b.dataset.device&&role==='it')showDevice(devices.find(d=>d[0]===b.dataset.device));
 if(b.dataset.editDevice&&role==='it')deviceForm(devices.find(d=>d[0]===b.dataset.editDevice));
 if(b.id==='add-device'&&role==='it')deviceForm();
+if(b.dataset.mapLocation&&role==='it'&&page==='map'){selectMapLocation(b.dataset.mapLocation);return;}
+if(b.dataset.mapPosition&&role==='it'&&page==='map'){
+  const position=officePositions.find(p=>p.id===b.dataset.mapPosition);
+  if(position&&!mapPlacedDevice(position)){selectMapLocation(position.location);deviceForm(undefined,'',position.location,position.id);}
+  return;
+}
+if(b.dataset.addLocation&&role==='it'&&page==='map'&&locations.includes(b.dataset.addLocation)){deviceForm(undefined,'',b.dataset.addLocation);return;}
 if(b.dataset.addType&&role==='it'&&catalog.some(c=>c.id===b.dataset.addType))deviceForm(undefined,b.dataset.addType);
 if(b.dataset.viewType&&role==='it'){
   const type=catalog.find(c=>c.id===b.dataset.viewType);
@@ -796,6 +969,29 @@ document.addEventListener('paste',e=>{
   if(files.length){e.preventDefault();void addRequestAttachments(files);}
 });
 document.addEventListener('change',e=>{
+  if(e.target.id==='map-location-select'&&role==='it'&&page==='map'){selectMapLocation(e.target.value);return;}
+  if(e.target.id==='equipment-map-position'&&e.target.form?.id==='device-form'){
+    const original=devices.find(d=>d[0]===e.target.form.dataset.id);
+    const note=e.target.form.elements.locationNote;
+    const position=officePositions.find(p=>p.id===e.target.value);
+    if(note&&(!note.value.trim()||note.value===(original?.[9]||'')))note.value=position?.label||'';
+  }
+  if(e.target.name==='location'&&e.target.form?.id==='device-form'){
+    const select=$('equipment-map-position');
+    if(select)select.innerHTML=mapPositionOptions(e.target.value,'',e.target.form.dataset.id);
+  }
+  if(e.target.name==='location'&&e.target.form?.id==='device-form'&&e.target.form.dataset.id){
+    const original=devices.find(d=>d[0]===e.target.form.dataset.id);
+    const note=e.target.form.elements.locationNote;
+    if(original&&note&&e.target.value!==original[2]&&note.value===(original[9]||''))note.value='';
+  }
+  if(e.target.name==='type'&&e.target.form?.id==='device-form'&&!e.target.form.dataset.id){
+    const input=$('equipment-name');
+    if(input&&(!input.value.trim()||input.value===input.dataset.suggestedName)){
+      input.value=nextEquipmentName(e.target.value);
+      input.dataset.suggestedName=input.value;
+    }
+  }
   if(e.target.id==='attachment-input'){
     const files=Array.from(e.target.files||[]);
     e.target.value='';
@@ -843,7 +1039,7 @@ if(f.id==='track-form'){
 if(f.id==='update-ticket'&&role==='it'&&t&&['Open','In Progress'].includes(t.status)){const status=v('status');if(status!=='Open'&&v('priority')==='Unclassified'||status==='Resolved'&&(!v('resolution')||t.status!=='In Progress'))return fail(f,'Choose a priority and provide a resolution before resolving.');const guideIds=[...new Set(d.getAll('guideIds').map(Number))].filter(id=>Number.isInteger(id)&&guides[id]&&(guides[id][4]==='Published'||(t.guideIds||[]).includes(id)));const previous=t.status;Object.assign(t,{category:v('category'),priority:v('priority'),device:v('device'),status,resolution:v('resolution'),guideIds});if(!changed(t,`Updated: ${previous} → ${status}. ${t.resolution||''}`))return fail(f,'Unable to save the ticket. Please reopen and try again.');done('Ticket updated');return;}
 if(f.id==='decision-form'&&t&&allowed(t)&&role!=='it'&&t.status==='Resolved'){if(!['Confirm resolved','Still need support'].includes(v('decision')))return fail(f,'Choose a resolution decision.');if(v('decision')==='Still need support'&&!v('feedback'))return fail(f,'Please describe what still needs support.');t.status=v('decision')==='Confirm resolved'?'Closed':'In Progress';t.feedback=v('feedback');if(!changed(t,`Requester decision: ${t.status}. ${t.feedback}`))return fail(f,'Unable to save the decision. Please refresh and try again.');if(role==='guest'){showTicket(t);toast('Request updated');}else done('Request updated');return;}
 if(f.id==='comment-form'&&t&&allowed(t)&&t.status!=='Closed'){if(!v('comment'))return fail(f,'Enter a comment.');t.comments.push({actor:account?.name||t.name,at:now(),text:v('comment')});try{save();}catch{t.comments.pop();return fail(f,'Unable to save the comment. Please try again.');}showTicket(t);return;}
-if(f.id==='device-form'&&role==='it'){const old=devices.find(d=>d[0]===f.dataset.id),code=old?.[0]||v('code').toUpperCase();if(!catalog.some(c=>c.id===v('type'))||!locations.includes(v('location')))return fail(f,'Choose a valid device type and location.');if(!code||!v('name')||!old&&devices.some(d=>d[0]===code))return fail(f,'Enter a unique equipment code and name.');if(v('maintenance')==='Needs Maintenance'&&!v('note'))return fail(f,'Enter the maintenance reason.');if(v('date')&&(!v('result')||v('date')>new Date().toISOString().slice(0,10))||v('result')&&!v('date'))return fail(f,'Enter a valid completed maintenance date and result.');const item=[code,v('name'),v('location'),v('condition'),v('maintenance'),v('type'),v('user'),[v('note'),v('result')].filter(Boolean).join('\n'),v('date')||old?.[8]||''];if(old)devices.splice(devices.indexOf(old),1,item);else devices.push(item);save();done('Equipment saved');return;}
+if(f.id==='device-form'&&role==='it'){if(!loadSavedData())return fail(f,'Unable to load equipment records. Please try again.');const old=devices.find(d=>d[0]===f.dataset.id),code=old?.[0]||v('code').toUpperCase();if(!catalog.some(c=>c.id===v('type'))||!locations.includes(v('location')))return fail(f,'Choose a valid device type and location.');if(!code||!v('name')||!old&&devices.some(d=>d[0]===code))return fail(f,'Enter a unique equipment code and name.');if(v('maintenance')==='Needs Maintenance'&&!v('note'))return fail(f,'Enter the maintenance reason.');if(v('date')&&(!v('result')||v('date')>new Date().toISOString().slice(0,10))||v('result')&&!v('date'))return fail(f,'Enter a valid completed maintenance date and result.');const positionId=v('mapPosition');const position=officePositions.find(p=>p.id===positionId);if(positionId&&(!position||position.location!==v('location')||devices.some(d=>d[0]!==code&&d[10]===positionId&&d[2]===position.location)))return fail(f,'Choose an available map position in the selected location.');const moved=old&&(old[2]!==v('location')||(old[10]||'')!==positionId);const locationNote=moved&&v('locationNote')===(old[9]||'')?(position?.label||''):v('locationNote');const item=[code,v('name'),v('location'),v('condition'),v('maintenance'),v('type'),v('user'),[v('note'),v('result')].filter(Boolean).join('\n'),v('date')||old?.[8]||'',locationNote,positionId];if(old)devices.splice(devices.indexOf(old),1,item);else devices.push(item);try{save();}catch{if(old)devices.splice(devices.indexOf(item),1,old);else devices.pop();return fail(f,'Unable to save equipment. Please try again.');}if(page==='map')selectedMapLocation=item[2];done('Equipment saved');return;}
 if(f.id==='guide-form'&&role==='it'){if(!v('title')||!v('content'))return fail(f,'Enter title and content.');const g=[v('category'),v('title'),v('summary'),v('content'),v('status'),v('type'),now(),account.name];if(f.dataset.id==='')guides.push(g);else guides[Number(f.dataset.id)]=g;save();done('Guide saved');}
 });
 updateSidebar();
