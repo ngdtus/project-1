@@ -1,0 +1,34 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IKIGAI · IT Support</title>
+  <link rel="icon" href="../../02.Design/logo/favicon.webp">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="shell" id="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <a class="brand" href="#home" aria-label="IKIGAI IT Support home"><img src="../../02.Design/logo/favicon.webp" alt=""><span>IKIGAI<small>IT Support</small></span></a>
+        <button class="sidebar-toggle" id="sidebar-toggle" type="button" aria-label="Collapse navigation" aria-expanded="true" aria-controls="navigation" title="Collapse navigation"></button>
+      </div>
+      <div class="workspace">BACK OFFICE</div>
+      <nav id="navigation" aria-label="Main navigation"></nav>
+      <div class="aside-bottom"><span class="live-dot" aria-hidden="true"></span><span class="aside-copy"> Internal workspace <small>Interactive prototype</small></span></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div class="breadcrumb">Back Office <span>/</span> <strong id="crumb">Overview</strong></div><div id="account" class="role-label"></div></header>
+      <div id="content" class="content"></div>
+      <footer>IKIGAI · Back Office IT Support <span>Where Miracles Happen</span></footer>
+    </main>
+  </div>
+  <dialog id="modal"><button class="close secondary" id="close" aria-label="Close">×</button><div id="modal-content"></div></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
+
+
+
