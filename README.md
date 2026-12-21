@@ -93,11 +93,11 @@ IT Support quản lý cả hai loại ticket. Người gửi có thể xác nh�
 
 ### Equipment Catalog
 
-Danh mục tham chiếu gồm 29 loại thiết bị và 7 hồ sơ thiết bị mẫu xác định theo sơ đồ Back Office. Prototype tổ chức các thiết bị thành 8 nhóm hiển thị, bổ sung Input & Audio và Power & Cabling từ nhóm Peripheral trong tài liệu đầu vào.
+Danh mục tham chiếu gồm 30 loại thiết bị và 17 hồ sơ thiết bị mẫu xác định theo LayoutBO.png, gồm 8 Desktop, 3 Laptop, 1 Mac mini, 1 iPad, 1 Printer, 1 Scanner, 1 TV Display và 1 Screen Sharing Device. Prototype tổ chức thiết bị thành 8 nhóm hiển thị, bổ sung Input & Audio và Power & Cabling từ nhóm Peripheral trong tài liệu đầu vào. Bảy mã vị trí thuộc 4 khu vực: Workspace (Table 1, Table 2, Shared Equipment), Meeting Room, Storage và Corridor (gồm Stairs Down). Số lượng Desktop theo biểu tượng cần xác minh khi kiểm kê.
 
-IT có thể tạo hồ sơ thiết bị từ Device Catalog, cập nhật tình trạng, nhu cầu bảo trì và xem các ticket liên quan. Danh mục thiết bị tham khảo được sử dụng để thêm hồ sơ khi xác nhận có thiết bị và vị trí tương ứng.
+IT có thể tạo hồ sơ thiết bị từ Device Catalog, cập nhật tình trạng, nhu cầu bảo trì và xem các ticket liên quan. Danh mục thiết bị tham khảo được sử dụng để thêm hồ sơ khi xác nhận có thiết bị và vị trí tương ứng. Khi mở prototype với dữ liệu đã lưu từ phiên bản trước, dữ liệu mẫu được cập nhật theo layout mới; ticket, bình luận, ảnh đính kèm và hồ sơ tự tạo được giữ lại. Các vị trí cũ chưa thể đối chiếu chắc chắn được đánh dấu Location needs review để IT xác nhận.
 
-Nguồn dữ liệu: [Device.md](00.Planning/input/Device.md), [Back Office Layout](00.Planning/input/BOlayout.webp).
+Nguồn dữ liệu: [Device.md](00.Planning/input/Device.md), [Back Office Layout](00.Planning/input/LayoutBO.png).
 
 ## How to Run
 
@@ -158,7 +158,7 @@ project-1/
 │   └── input/
 │       ├── Assignment.Requirements.md
 │       ├── Device.md
-│       └── BOlayout.webp
+│       └── LayoutBO.png
 ├── 01.Analysis/
 │   ├── F-01_...md to F-11_...md
 │   └── explanation/
@@ -221,7 +221,7 @@ Kiểm thử end-to-end trên trình duyệt, kiểm tra responsive và regressi
 - [Assignment Requirements](00.Planning/input/Assignment.Requirements.md)
 - [Project Objective and Feature List](00.Planning/Objective.md)
 - [Office Device Catalog](00.Planning/input/Device.md)
-- [Back Office Layout](00.Planning/input/BOlayout.webp)
+- [Back Office Layout](00.Planning/input/LayoutBO.png)
 - [Feature Analysis](01.Analysis/)
 - [Vietnamese Flow Explanations](01.Analysis/explanation/)
 - [Technical Stack](02.Design/01.Technical_Stack.md)
