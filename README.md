@@ -70,8 +70,9 @@ Trạng thái Available thể hiện chức năng có luồng tương tác trong
 | IT Support | Dashboard · Support Requests · Equipment Management · IT Guides |
 
 - Sidebar có thể thu gọn thành dạng icon và ghi nhớ tùy chọn hiển thị.
-- Support Requests và Equipment List hỗ trợ Card/List, tìm kiếm, lọc và sắp xếp.
-- Equipment Management gồm ba tab Equipment List, Device Catalog và Maintenance.
+- Support Requests và Equipment List hỗ trợ Card/List, tìm kiếm, lọc, sắp xếp và phân trang.
+- Equipment Management gồm bốn tab Equipment List, Office Map, Device Catalog và Maintenance.
+- Office Map hiển thị sơ đồ Back Office tương tác với 26 vị trí chỉ định, 17 thiết bị mẫu; IT có thể xem chi tiết khi rê chuột, thêm thiết bị vào vị trí trống và chỉnh sửa vị trí.
 - IT Guides có khu vực truy cập riêng, bộ lọc theo nhóm thiết bị và loại vấn đề. IT có thể đề xuất nhiều hướng dẫn trực tiếp trong ticket.
 
 ### Ticket Workflow
@@ -95,7 +96,7 @@ IT Support quản lý cả hai loại ticket. Người gửi có thể xác nh�
 
 Danh mục tham chiếu gồm 30 loại thiết bị và 17 hồ sơ thiết bị mẫu xác định theo LayoutBO.png, gồm 8 Desktop, 3 Laptop, 1 Mac mini, 1 iPad, 1 Printer, 1 Scanner, 1 TV Display và 1 Screen Sharing Device. Prototype tổ chức thiết bị thành 8 nhóm hiển thị, bổ sung Input & Audio và Power & Cabling từ nhóm Peripheral trong tài liệu đầu vào. Bảy mã vị trí thuộc 4 khu vực: Workspace (Table 1, Table 2, Shared Equipment), Meeting Room, Storage và Corridor (gồm Stairs Down). Số lượng Desktop theo biểu tượng cần xác minh khi kiểm kê.
 
-IT có thể tạo hồ sơ thiết bị từ Device Catalog, cập nhật tình trạng, nhu cầu bảo trì và xem các ticket liên quan. Danh mục thiết bị tham khảo được sử dụng để thêm hồ sơ khi xác nhận có thiết bị và vị trí tương ứng. Khi mở prototype với dữ liệu đã lưu từ phiên bản trước, dữ liệu mẫu được cập nhật theo layout mới; ticket, bình luận, ảnh đính kèm và hồ sơ tự tạo được giữ lại. Các vị trí cũ chưa thể đối chiếu chắc chắn được đánh dấu Location needs review để IT xác nhận.
+Tên mẫu được chuẩn hóa theo loại và số thứ tự như Desktop 01 hoặc Laptop 01, mã EQ-xxx định danh ổn định từng thiết bị. Location Code và Location Note mô tả vị trí độc lập với tên và mã. IT có thể tạo hồ sơ thiết bị từ Device Catalog, cập nhật tình trạng, nhu cầu bảo trì và xem các ticket liên quan. Danh mục thiết bị tham khảo được sử dụng để thêm hồ sơ khi xác nhận có thiết bị và vị trí tương ứng. Khi mở prototype với dữ liệu đã lưu từ phiên bản trước, dữ liệu mẫu được cập nhật theo layout mới; ticket, bình luận, ảnh đính kèm và hồ sơ tự tạo được giữ lại. Các vị trí cũ chưa thể đối chiếu chắc chắn được đánh dấu Location needs review để IT xác nhận.
 
 Nguồn dữ liệu: [Device.md](00.Planning/input/Device.md), [Back Office Layout](00.Planning/input/LayoutBO.png).
 
@@ -125,7 +126,15 @@ Chạy server từ thư mục gốc để trình duyệt có thể tải logo v�
 | Employee (second account) | demo.employee2 | Demo123! |
 | IT Support | demo.it | Demo123! |
 
-Guest có thể sử dụng Quick Support, Track Request và IT Guides ngay từ trang Overview. Mã Guest mẫu để trải nghiệm là `DEMO-7K4P`.
+Guest có thể sử dụng Quick Support, Track Request và IT Guides ngay từ trang Overview. Prototype có 12 request minh họa theo LayoutBO.png, với đủ trạng thái Open, In Progress, Resolved và Closed. Xem danh sách tại [Sample Request Scenarios](01.Analysis/F-02_Submit_Support_Request.md#75-sample-request-scenarios).
+
+| Guest demo code | Request | Initial status |
+| --- | --- | --- |
+| DEMO-7K4P | Screen sharing not working (EQ-007) | In Progress |
+| DEMO-SC4N | Scanner cannot save PDF (EQ-010) | Resolved |
+| DEMO-TV01 | Meeting room TV shows no input (EQ-006) | Open |
+
+Các request demo được bổ sung khi cập nhật dữ liệu hiện có. Ticket do người dùng tạo và lịch sử đã lưu được giữ lại.
 
 ### Suggested Demo Flow
 
@@ -134,7 +143,7 @@ Guest có thể sử dụng Quick Support, Track Request và IT Guides ngay từ
 3. Ghi phương án xử lý và chuyển ticket sang Resolved.
 4. Đăng xuất và sử dụng Track Request để xem kết quả, đọc Guide được đề xuất và xác nhận Closed hoặc yêu cầu tiếp tục hỗ trợ.
 5. Đăng nhập Employee để tạo ticket và tra cứu trong My Requests.
-6. Đăng nhập IT Support để xem Equipment Management, thêm thiết bị từ Device Catalog và cập nhật bảo trì.
+6. Đăng nhập IT Support để xem Office Map, thêm thiết bị vào vị trí trống, tra cứu người sử dụng và cập nhật bảo trì trong Equipment Management.
 
 Dữ liệu mẫu, tài khoản và thao tác được mô phỏng trong trình duyệt. LocalStorage lưu ticket, thiết bị, bài hướng dẫn và một số tùy chọn giao diện theo origin của trình duyệt. Sử dụng dữ liệu demo khi trải nghiệm prototype.
 
