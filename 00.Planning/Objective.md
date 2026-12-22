@@ -28,13 +28,14 @@ Guest Employee và Registered Employee là hai hình thức truy cập dành cho
 
 - Cung cấp hai cách gửi yêu cầu: đăng nhập bằng tài khoản hoặc gửi nhanh dưới dạng Guest.
 - Cấp mã ticket duy nhất, khó đoán để khách có thể theo dõi và xác nhận kết quả mà không cần đăng nhập.
-- Quản lý yêu cầu hỗ trợ về hướng dẫn sử dụng, thiết lập, cấu hình, kết nối và khắc phục sự cố.
+- Quản lý yêu cầu hỗ trợ về hướng dẫn sử dụng, thiết lập, cấu hình, kết nối và khắc phục sự cố. Cho phép đính kèm ảnh chụp màn hình hoặc ảnh minh họa tùy chọn.
 - Hỗ trợ IT tiếp nhận, phân loại, cập nhật mức độ ưu tiên, trạng thái và phương án xử lý.
 
 **Equipment Management**
 
 - Quản lý danh sách thiết bị Back Office theo mã, tên, loại, vị trí, người sử dụng (nếu có), tình trạng và nhu cầu bảo trì.
 - Cho phép IT tìm kiếm, lọc thiết bị theo nhóm, khu vực, tình trạng hoạt động và nhu cầu bảo trì.
+- Cung cấp Office Map với chế độ phân bổ thiết bị và chế độ xem bố trí văn phòng. IT có thể đặt tên seat, gán Employee, kéo thả hoặc chuyển thiết bị về vùng Unused equipment.
 - Ghi nhận thiết bị cần bảo trì, lý do cần bảo trì và kết quả kiểm tra hoặc bảo trì.
 - Liên kết ticket với thiết bị liên quan để tra cứu lịch sử sự cố và xử lý.
 - Ưu tiên các thiết bị được thể hiện trong sơ đồ Back Office; sử dụng danh mục tham khảo khi có nhu cầu thực tế.
@@ -66,9 +67,10 @@ Nguồn danh mục thiết bị, mã loại thiết bị và vị trí: [Device.
 | BO-MR-01 | Meeting Room | Meeting Room | EQ-006 TV Display 01, EQ-007 Screen Sharing Device 01 (2 thiết bị). |
 | BO-ST-01 | Storage | Storage | Chưa xác định thiết bị IT trên sơ đồ. |
 | BO-CR-01 | Corridor | Corridor | Chưa xác định thiết bị IT trên sơ đồ. |
-| BO-CR-02 | Corridor | Stairs Down | Chưa xác định thiết bị IT trên sơ đồ. |
+| BO-CR-02 | Corridor | Stairs Down | Chỉ hiển thị khu vực, không bố trí thiết bị. |
+| BO-POOL | Logical location | Unused equipment | Vùng thiết bị chưa sử dụng ngoài sơ đồ; không gán seat hoặc Employee. |
 
-Danh mục đầu vào gồm 30 loại thiết bị tham chiếu, 17 hồ sơ thiết bị mẫu và 7 mã vị trí thuộc 4 nhóm khu vực. Ưu tiên sử dụng 17 hồ sơ mẫu thuộc 8 loại thiết bị trên LayoutBO.png trong MVP; bổ sung các thiết bị tham khảo khi có dữ liệu thực tế. Số biểu tượng Desktop, người sử dụng, tình trạng hoạt động và nhu cầu bảo trì cần xác nhận khi khảo sát, đặc biệt vị trí Desktop cạnh Mac mini tại Table 2.
+Danh mục đầu vào gồm 30 loại thiết bị tham chiếu, 17 hồ sơ thiết bị mẫu và 7 mã khu vực vật lý thuộc 4 nhóm; 6 khu vực cho phép bố trí 18 position, BO-CR-02 chỉ mô tả cầu thang. BO-POOL là mã nghiệp vụ ngoài sơ đồ. Ưu tiên sử dụng 17 hồ sơ mẫu thuộc 8 loại thiết bị trên LayoutBO.png trong MVP; bổ sung các thiết bị tham khảo khi có dữ liệu thực tế. Số biểu tượng Desktop, người sử dụng, tình trạng hoạt động và nhu cầu bảo trì cần xác nhận khi khảo sát, đặc biệt vị trí Desktop cạnh Mac mini tại Table 2.
 
 ## 5. Main Workflows
 
@@ -133,6 +135,7 @@ MVP gồm F-01 đến F-07, F-10 và F-11 (9 tính năng bắt buộc trong tổ
 | Requester Type | Employee hoặc Guest. |
 | Requester | Account ID đối với Employee; tên do người gửi nhập đối với Guest. |
 | Title / Description | Tiêu đề và mô tả vấn đề. |
+| Attachments | Ảnh minh họa tùy chọn, cùng quyền truy cập của ticket. |
 | Category | Nhóm yêu cầu theo danh mục trong Device.md. |
 | Equipment | Hồ sơ thiết bị liên quan, có thể để trống. |
 | Priority | Mức độ ưu tiên do IT cập nhật. |
@@ -162,6 +165,7 @@ MVP gồm F-01 đến F-07, F-10 và F-11 (9 tính năng bắt buộc trong tổ
 | Maintenance Note | Conditional | Lý do cần bảo trì; IT cập nhật kết quả sau khi xử lý. |
 | Last Maintenance Date | No | Ngày bảo trì gần nhất (khi đã thực hiện). |
 
+- Khi seat có Employee, thiết bị tại seat nhận Assigned User tương ứng. Khi chuyển về BO-POOL, bỏ Map Position và Assigned User, giữ mã thiết bị và lịch sử ticket.
 - Condition phản ánh khả năng hoạt động; Maintenance Need phản ánh nhu cầu bảo trì. Hai thông tin được IT xác định dựa trên kết quả kiểm tra.
 - Thiết bị mới chưa được kiểm tra có Condition và Maintenance Need là Unknown.
 - IT có thể lọc toàn bộ thiết bị có Needs Maintenance. Khi đã xử lý, IT ghi kết quả và cập nhật hai trạng thái phù hợp; không đánh dấu đã bảo trì chỉ vì ticket đã đóng.

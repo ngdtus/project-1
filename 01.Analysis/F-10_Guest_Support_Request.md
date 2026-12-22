@@ -179,6 +179,7 @@ flowchart TD
 | Requester Name | Yes | Tên người gửi tự khai báo, không xác minh danh tính. |
 | Requester Account ID | No | Trống với Guest. |
 | Title / Category / Description | Yes | Nội dung yêu cầu như F-02. |
+| Attachments | No | Ảnh minh họa tùy chọn, áp dụng quy tắc F-02 và quyền riêng của Guest ticket. |
 | Equipment | No | Tham chiếu một thiết bị hợp lệ hoặc để trống. |
 | Ticket Code | Yes | Mã duy nhất, khó đoán, dùng như thông tin truy cập riêng của ticket Guest. |
 | Status | Yes | Open khi tạo. |
@@ -219,6 +220,7 @@ flowchart TD
 | AC-12 | Ticket Guest đã tạo | IT mở F-04 | Ticket xuất hiện, phân biệt Requester Type = Guest. |
 | AC-13 | Guest đăng nhập sau khi gửi | Mở My Requests | Không tự liên kết ticket Guest vào tài khoản. |
 | AC-14 | Guest chưa Submit | Chọn Cancel | Không tạo ticket mới. |
+| AC-15 | Guest chọn ảnh hợp lệ khi gửi yêu cầu | Tra cứu bằng mã riêng | Ảnh hiển thị trong ticket tương ứng; mã khác không cấp quyền xem ảnh. |
 
 ## 9. Dependencies and MVP Decisions
 

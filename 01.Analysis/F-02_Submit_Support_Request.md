@@ -203,6 +203,7 @@ Mỗi lần gửi logic cần có một định danh chống gửi trùng trong 
 | Title | Yes | Text | Tiêu đề ngắn mô tả vấn đề. |
 | Category | Yes | Single selection | Một nhóm vấn đề trong danh mục tại mục 4.2. |
 | Description | Yes | Multiline text | Mô tả hiện tượng, hoàn cảnh phát sinh và nhu cầu hỗ trợ. |
+| Attachments | No | Image files | Ảnh chụp màn hình hoặc ảnh minh họa được lưu cùng ticket. Demo 1 cho phép tối đa 3 ảnh PNG, JPEG, WebP, 8 MB mỗi ảnh trước khi tối ưu. |
 | Equipment | No | Equipment reference | Một hồ sơ thiết bị hợp lệ nếu người dùng chọn. |
 | Ticket Code | Yes | System-generated unique value | Mã duy nhất của ticket, được cấp khi tạo thành công. |
 | Status | Yes | System enum | Open khi tạo mới. |
@@ -299,6 +300,8 @@ Mã tra cứu Guest trong prototype là DEMO-7K4P (Screen Share), DEMO-SC4N (Sca
 | AC-14 | Ticket đã được tạo thành công | Employee mở My Requests và IT mở danh sách quản lý | Cả hai thấy ticket theo quyền truy cập. |
 | AC-15 | Ticket Employee có mã hợp lệ | Guest cố tra cứu qua F-11 | Không hiển thị nội dung ticket Employee. |
 | AC-16 | Employee tạo ticket có liên kết thiết bị | Hệ thống lưu thành công | Condition và Maintenance Need của thiết bị không tự thay đổi. |
+| AC-17 | Employee có ảnh minh họa hợp lệ | Chọn hoặc dán ảnh, gửi yêu cầu | Hiển thị bản xem trước, lưu ảnh cùng ticket và chỉ người có quyền đọc được. |
+| AC-18 | Ảnh sai định dạng, quá số lượng hoặc lỗi lưu | Gửi yêu cầu | Báo lỗi, giữ dữ liệu để thử lại. |
 
 ## 9. Dependencies
 

@@ -18,7 +18,8 @@ Sơ đồ Back Office có 4 nhóm khu vực: Workspace, Meeting Room, Storage v�
 | BO-MR-01 | Meeting Room | Meeting Room | 1 TV Display, 1 Screen Sharing Device. |
 | BO-ST-01 | Storage | Storage | Chưa thể hiện thiết bị IT. |
 | BO-CR-01 | Corridor | Corridor | Chưa thể hiện thiết bị IT. |
-| BO-CR-02 | Corridor | Stairs Down | Chưa thể hiện thiết bị IT. |
+| BO-CR-02 | Corridor | Stairs Down | Khu vực hiển thị, không bố trí thiết bị. |
+| BO-POOL | Logical location | Unused equipment | Thiết bị chưa sử dụng, không có position hoặc người được gán. |
 
 Bảy mã vị trí được đề xuất theo 4 nhóm khu vực của sơ đồ. Scanner được thể hiện tại Table 2 trên ảnh nguồn, nhưng được bố trí cùng Printer trong Shared Equipment của prototype theo phương án quản lý mới. Số lượng 17 thiết bị là số biểu tượng nhận diện trên ảnh để tạo dữ liệu mẫu. Desktop được thể hiện bằng biểu tượng màn hình; cần xác minh từng máy/trạm làm việc và mối liên hệ giữa Desktop phía trên bên trái của Table 2 với Mac mini trước khi xác lập hồ sơ tài sản thực tế. Model, serial, người sử dụng, tình trạng và nhu cầu bảo trì cũng cần xác nhận tại văn phòng.
 
@@ -96,7 +97,7 @@ Tổng theo loại: 8 Desktop, 3 Laptop, 1 Mac mini, 1 iPad, 1 Printer, 1 Scanne
 
 ### 3.1 Office Map Positions
 
-Office Map mô phỏng 20 vị trí chỉ định. Mỗi Table có 6 chỗ ngồi, 3 chỗ bên trái và 3 chỗ bên phải. Shared Equipment có một vị trí chung chứa nhiều thiết bị, gồm Printer 01 và Scanner 01. Bộ mẫu 17 thiết bị được đặt tại 14 vị trí; Mac mini 01 và Desktop 01 dùng chung Seat L1 của Table 2, iPad 01 và Laptop 02 dùng chung Seat L1 của Table 1. Các vị trí trống trên prototype cần xác nhận số lượng, điều kiện và vị trí thực tế trước khi sử dụng để bố trí thiết bị tại văn phòng.
+Office Map mô phỏng 18 vị trí chỉ định. Mỗi Table có 6 chỗ ngồi, 3 chỗ bên trái và 3 chỗ bên phải. Shared Equipment có một vị trí chung chứa nhiều thiết bị, gồm Printer 01 và Scanner 01. Bộ mẫu 17 thiết bị được đặt tại 14 vị trí; Mac mini 01 và Desktop 01 dùng chung Seat L1 của Table 2, iPad 01 và Laptop 02 dùng chung Seat L1 của Table 1. Các vị trí trống trên prototype cần xác nhận số lượng, điều kiện và vị trí thực tế trước khi sử dụng để bố trí thiết bị tại văn phòng.
 
 | Location Code | Position IDs |
 | --- | --- |
@@ -104,11 +105,16 @@ Office Map mô phỏng 20 vị trí chỉ định. Mỗi Table có 6 chỗ ngồ
 | BO-WS-02 | T2-L1, T2-R1, T2-L2, T2-R2, T2-L3, T2-R3 |
 | BO-WS-00 | SH-01 |
 | BO-MR-01 | MR-TV, MR-TABLE, MR-AUX |
-| BO-ST-01 | ST-01, ST-02 |
+| BO-ST-01 | ST-01 |
 | BO-CR-01 | CR-01 |
-| BO-CR-02 | CR-02 |
+| BO-CR-02 | Chỉ hiển thị khu vực cầu thang, không bố trí thiết bị. |
+| BO-POOL | Vùng ngoài sơ đồ, không có Map Position. |
 
 Map Position ID là trường tùy chọn và độc lập với Equipment Code. Một vị trí hoặc chỗ ngồi có thể liên kết nhiều thiết bị, phù hợp khi một nhân viên sử dụng đồng thời Desktop, Laptop, Mac mini hoặc iPad. IT có thể kéo thả thiết bị đến vị trí khác hoặc khu vực khác, hoặc chỉnh sửa/bỏ liên kết vị trí mà vẫn giữ nguyên tên, mã, người sử dụng và lịch sử thiết bị. Thiết bị đã có Location Code nhưng chưa được đặt trên sơ đồ vẫn hiển thị trong danh sách khu vực tương ứng.
+
+Mỗi seat có tên hiển thị và tài khoản Employee được gán tùy chọn, độc lập với Map Position ID. Khi một seat đã gán Employee, thiết bị được thêm hoặc di chuyển vào seat tự động nhận Assigned User của seat. Khi thay đổi Employee của seat, hệ thống đồng bộ các thiết bị hiện có tại seat; khi bỏ gán hoặc chuyển thiết bị sang vị trí chưa gán Employee, thiết bị giữ thông tin người sử dụng hiện tại cho đến khi IT cập nhật. Tên seat có thể là tên nhân viên hoặc nhãn do IT tùy chỉnh.
+
+Office Map hiển thị tối đa hai thẻ tại mỗi seat. Từ ba thiết bị, hiển thị icon trong lưới 2 × 2 với tối đa ba icon và ô `+N` khi có thiết bị còn lại. Meeting Room hiển thị một thẻ mỗi position; từ hai thiết bị hiển thị một icon và ô +N. Shared Equipment hiển thị tối đa ba thẻ và ô `+N` trên một hàng. Stairs Down chỉ hiển thị khu vực. Storage có một position, hiển thị tối đa ba icon; từ bốn thiết bị, hiển thị hai icon và ô `+N`. Rê chuột hoặc focus vào icon để xem chi tiết, chọn `+N` để mở danh sách thiết bị còn lại cạnh map và kéo thả trực tiếp. Vùng Unused equipment (BO-POOL) nằm dưới sơ đồ, chứa thiết bị không có vị trí và người được gán khi chuyển vào vùng này. Layout view đọc cùng dữ liệu phân bổ hiện tại, mô phỏng bàn làm việc và các khu vực, hỗ trợ xem chi tiết thiết bị. Edit map dùng để thêm và di chuyển thiết bị.
 
 ## 4. Support Request Classification
 
