@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -11,7 +11,7 @@
   <div class="shell" id="app-shell">
     <aside class="sidebar">
       <div class="sidebar-header">
-        <a class="brand" href="#home" aria-label="IKIGAI IT Support home"><img src="../../02.Design/logo/favicon.webp" alt=""><span>IKIGAI<small>IT Support</small></span></a>
+        <a class="brand" href="#home" data-go="home" aria-label="IKIGAI IT Support home"><img src="../../02.Design/logo/favicon.webp" alt=""><span>IKIGAI<small>IT Support</small></span></a>
         <button class="sidebar-toggle" id="sidebar-toggle" type="button" aria-label="Collapse navigation" aria-expanded="true" aria-controls="navigation" title="Collapse navigation"></button>
       </div>
       <div class="workspace">BACK OFFICE</div>
@@ -24,11 +24,8 @@
       <footer>IKIGAI · Back Office IT Support <span>Where Miracles Happen</span></footer>
     </main>
   </div>
-  <dialog id="modal"><button class="close secondary" id="close" aria-label="Close">×</button><div id="modal-content"></div></dialog>
+  <dialog id="modal"><button class="close secondary" id="close" aria-label="Close">×</button><div id="modal-content"></div><p id="modal-feedback" role="status" aria-live="polite"></p></dialog>
   <div id="toast" role="status" aria-live="polite"></div>
   <script src="app.js"></script>
 </body>
 </html>
-
-
-
