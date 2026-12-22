@@ -64,7 +64,7 @@ Danh mục mẫu dựa trên [LayoutBO.png](../00.Planning/input/LayoutBO.png), 
 | EQ-007 | D-28 | Screen Sharing Device 01 | BO-MR-01 |
 | EQ-008 | D-01 | Laptop 03 | BO-WS-01 |
 | EQ-009 | D-11 | Printer 01 | BO-WS-00 |
-| EQ-010 | D-13 | Scanner 01 | BO-WS-02 |
+| EQ-010 | D-13 | Scanner 01 | BO-WS-00 |
 | EQ-011 | D-30 | Desktop 02 | BO-WS-01 |
 | EQ-012 | D-30 | Desktop 03 | BO-WS-01 |
 | EQ-013 | D-30 | Desktop 04 | BO-WS-01 |
@@ -73,7 +73,7 @@ Danh mục mẫu dựa trên [LayoutBO.png](../00.Planning/input/LayoutBO.png), 
 | EQ-016 | D-30 | Desktop 07 | BO-WS-02 |
 | EQ-017 | D-30 | Desktop 08 | BO-WS-02 |
 
-Table 1 (BO-WS-01) có 6 thiết bị; Table 2 (BO-WS-02) có 8 thiết bị; BO-WS-00 có Printer dùng chung và BO-MR-01 có 2 thiết bị trình chiếu. Storage (BO-ST-01), Corridor (BO-CR-01) và Stairs Down (BO-CR-02) chưa thể hiện thiết bị IT. Danh mục có 30 loại tham chiếu, 17 hồ sơ mẫu và 7 mã vị trí thuộc 4 khu vực. Tên thiết bị mẫu theo loại và số thứ tự, mã EQ duy nhất giữ ổn định khi đổi vị trí. Mã vị trí và mô tả sơ đồ được lưu riêng. Các Desktop được đếm theo biểu tượng trên sơ đồ; cần xác minh Desktop 01 cạnh Mac mini 01 ở Table 2 và model thực tế. Khởi tạo Condition và Maintenance Need = Unknown, người sử dụng để trống cho đến khi xác nhận.
+Table 1 (BO-WS-01) có 6 thiết bị; Table 2 (BO-WS-02) có 7 thiết bị; BO-WS-00 có 2 thiết bị dùng chung (Printer và Scanner) và BO-MR-01 có 2 thiết bị trình chiếu. Storage (BO-ST-01), Corridor (BO-CR-01) và Stairs Down (BO-CR-02) chưa thể hiện thiết bị IT. Danh mục có 30 loại tham chiếu, 17 hồ sơ mẫu và 7 mã vị trí thuộc 4 khu vực. Tên thiết bị mẫu theo loại và số thứ tự, mã EQ duy nhất giữ ổn định khi đổi vị trí. Mã vị trí và mô tả sơ đồ được lưu riêng. Các Desktop được đếm theo biểu tượng trên sơ đồ; cần xác minh Desktop 01 cạnh Mac mini 01 ở Table 2 và model thực tế. Khởi tạo Condition và Maintenance Need = Unknown, người sử dụng để trống cho đến khi xác nhận.
 
 ### 4.3 Device Condition and Maintenance Need
 
@@ -97,11 +97,11 @@ Condition và Maintenance Need là hai trường độc lập do IT xác định
 
 IT Support có thể mở tab Office Map trong Equipment Management để xem sơ đồ Back Office tối giản theo LayoutBO.png. Sơ đồ phân chia khu vực Workspace (Table 1, Table 2 và Shared Equipment), Meeting Room, Storage, Corridor và Stairs Down. [Device.md](../00.Planning/input/Device.md#31-office-map-positions) xác định các vị trí chỉ định mẫu.
 
-- Chọn vị trí trống để tạo thiết bị mới, với Location và Map Position được điền trước.
+- Chọn nút thêm tại bất kỳ vị trí hoặc chỗ ngồi để tạo thiết bị mới, với Location và Map Position được điền trước. Mỗi bàn có ba chỗ ngồi mỗi bên; một chỗ ngồi có thể sử dụng nhiều thiết bị. Shared Equipment sử dụng một vị trí chung cho Printer, Scanner và thiết bị dùng chung bổ sung.
 - Rê chuột hoặc dùng bàn phím focus vào thiết bị để xem mã, tên, loại, vị trí, người sử dụng (nếu có), tình trạng và nhu cầu bảo trì. Chọn thiết bị để mở hồ sơ chi tiết.
 - Chọn khu vực để xem danh sách thiết bị, số vị trí trống và các thiết bị chưa được đặt trên sơ đồ.
-- IT có thể chỉnh sửa Map Position của thiết bị khi di chuyển hoặc bỏ vị trí; Equipment Code và lịch sử ticket vẫn giữ nguyên.
-- Map Position là tùy chọn, phải thuộc Location tương ứng và không được trùng với thiết bị khác tại cùng thời điểm. Vị trí mẫu minh họa trên sơ đồ cần được xác nhận khi khảo sát thực tế.
+- IT có thể kéo thả thiết bị trên map hoặc trong danh sách thiết bị đến một chỗ ngồi/vị trí mới. Thả vào khu vực để đổi Location và chưa gán vị trí cụ thể; có thể chỉnh sửa qua form để thay đổi hoặc bỏ Map Position. Equipment Code, Assigned User và lịch sử ticket vẫn giữ nguyên.
+- Map Position là tùy chọn, phải thuộc Location tương ứng. Nhiều thiết bị có thể liên kết cùng Map Position. Vị trí mẫu minh họa trên sơ đồ cần được xác nhận khi khảo sát thực tế.
 
 ## 5. Activity Diagram
 
@@ -268,7 +268,7 @@ flowchart TD
 | Device Type | Yes | Mã loại thiết bị; Category được suy ra từ loại. |
 | Location | Yes | Mã vị trí trong danh mục. |
 | Location Note | No | Mô tả vị trí cụ thể, tách khỏi tên và mã thiết bị. |
-| Map Position ID | No | Vị trí chỉ định trong Office Map, thuộc Location của thiết bị, tối đa một thiết bị tại một vị trí. |
+| Map Position ID | No | Vị trí chỉ định trong Office Map, thuộc Location của thiết bị; một vị trí có thể liên kết nhiều thiết bị. |
 | Assigned User | No | Account ID nhân viên được cấp thiết bị nếu xác định được. |
 | Condition | Yes | Unknown / Operational / Issue Reported / Under Repair / Unavailable. |
 | Maintenance Need | Yes | Unknown / Not Required / Needs Maintenance. |
@@ -282,7 +282,7 @@ flowchart TD
 | BR-01 | Chỉ IT Support có phiên hợp lệ xem toàn bộ hồ sơ, lịch sử và chỉnh sửa. |
 | BR-02 | Bộ chọn Employee/Guest chỉ cung cấp mã, tên và vị trí; không trả người sử dụng, ghi chú bảo trì hoặc lịch sử nội bộ. |
 | BR-03 | Equipment Code duy nhất, không rỗng; mã đã lưu được giữ ổn định để truy vết. |
-| BR-04 | Name, Device Type và Location bắt buộc; loại/vị trí tồn tại trong danh mục. Location Note là mô tả tùy chọn, được cập nhật theo vị trí và không dùng để xác định tên hoặc mã. Map Position là tùy chọn, phải thuộc Location và không trùng thiết bị khác. Assigned User có thể trống hoặc tham chiếu Employee hợp lệ. |
+| BR-04 | Name, Device Type và Location bắt buộc; loại/vị trí tồn tại trong danh mục. Location Note là mô tả tùy chọn, được cập nhật theo vị trí và không dùng để xác định tên hoặc mã. Map Position là tùy chọn và phải thuộc Location; nhiều thiết bị có thể cùng một vị trí. Assigned User có thể trống hoặc tham chiếu Employee hợp lệ. |
 | BR-05 | Hồ sơ mới chưa được kiểm tra mặc định Unknown cho Condition và Maintenance Need. |
 | BR-06 | Condition và Maintenance Need được đánh giá riêng bởi IT; ticket không tự thay đổi chúng. |
 | BR-07 | Needs Maintenance yêu cầu lý do không rỗng. Khi ghi nhận bảo trì đã thực hiện, cần có ngày thực tế không ở tương lai và kết quả. |
@@ -297,7 +297,7 @@ flowchart TD
 | ID | Given | When | Then |
 | --- | --- | --- | --- |
 | AC-01 | IT đăng nhập và có dữ liệu mẫu | Mở Equipment List | Hiển thị hồ sơ với mã, tên, loại, vị trí, Condition, Maintenance Need. |
-| AC-02 | Có nhiều khu vực và thiết bị | IT lọc BO-WS-01, BO-WS-02, BO-WS-00 hoặc BO-MR-01 | Lần lượt hiển thị 6 thiết bị Table 1, 8 thiết bị Table 2, Printer dùng chung hoặc 2 thiết bị Meeting Room trong dữ liệu mẫu. |
+| AC-02 | Có nhiều khu vực và thiết bị | IT lọc BO-WS-01, BO-WS-02, BO-WS-00 hoặc BO-MR-01 | Lần lượt hiển thị 6 thiết bị Table 1, 7 thiết bị Table 2, 2 thiết bị dùng chung (Printer và Scanner) hoặc 2 thiết bị Meeting Room trong dữ liệu mẫu. |
 | AC-03 | IT nhập hồ sơ hợp lệ | Chọn Create | Hồ sơ được tạo với mã duy nhất và hai trạng thái Unknown. |
 | AC-04 | Mã thiết bị đã tồn tại | IT tạo mã trùng | Từ chối; không tạo bản ghi trùng. |
 | AC-05 | Thiếu vị trí hoặc loại không hợp lệ | IT lưu | Báo lỗi; không lưu hồ sơ sai. |
@@ -313,9 +313,10 @@ flowchart TD
 | AC-15 | Hồ sơ đã được IT khác cập nhật | IT lưu phiên bản cũ | Báo xung đột và không ghi đè. |
 | AC-16 | Có thiết bị Unknown và Needs Maintenance | IT lọc Needs Maintenance | Chỉ hiển thị thiết bị Needs Maintenance. |
 | AC-17 | IT Support mở Office Map | Chọn một vị trí hoặc thiết bị trên sơ đồ | Hiển thị khu vực, vị trí trống, thiết bị và thông tin người sử dụng tương ứng. |
-| AC-18 | Vị trí map đang trống | IT tạo hồ sơ từ vị trí đó | Điền sẵn Location và Map Position, lưu thiết bị và hiển thị tại vị trí đã chọn. |
-| AC-19 | Vị trí map đã được dùng hoặc nằm ngoài Location | IT lưu hồ sơ | Từ chối liên kết vị trí không hợp lệ. |
-| AC-20 | Thiết bị đã liên kết map position | IT cập nhật hoặc bỏ vị trí | Sơ đồ phản ánh thay đổi, giữ mã thiết bị và ticket liên quan. |
+| AC-18 | Có một vị trí trên map | IT tạo thêm hồ sơ từ vị trí đó | Điền sẵn Location và Map Position, hiển thị thiết bị mới cùng thiết bị đang có (nếu có). |
+| AC-19 | Vị trí map nằm ngoài Location | IT lưu hồ sơ | Từ chối liên kết vị trí không hợp lệ. |
+| AC-20 | Thiết bị đã liên kết map position hoặc chưa được đặt | IT kéo thả sang chỗ ngồi, vị trí hoặc khu vực khác | Sơ đồ phản ánh thay đổi, giữ mã thiết bị, người sử dụng và ticket liên quan. |
+| AC-21 | Một chỗ ngồi đã có thiết bị | IT thêm hoặc kéo thiết bị khác vào cùng chỗ | Cả hai thiết bị cùng hiển thị tại chỗ ngồi và được quản lý độc lập. |
 
 ## 9. Dependencies and MVP Decisions
 

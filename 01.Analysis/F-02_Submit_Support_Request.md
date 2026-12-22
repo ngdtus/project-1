@@ -63,7 +63,7 @@ Sử dụng thống nhất danh mục nhóm yêu cầu tại [Device.md](../00.P
 | Hardware & Peripheral | Laptop không khởi động hoặc màn hình không hiển thị. | EQ-004 Laptop 01 hoặc EQ-002 Desktop 01 · BO-WS-02 |
 | Software & Application | Cài đặt, cấu hình hoặc sửa lỗi phần mềm văn phòng. | Desktop / Laptop / Mac mini, nếu xác định được |
 | Network & Connectivity | Không vào được Wi-Fi trong văn phòng. | Có thể bỏ trống |
-| Printing & Scanning | Không kết nối được máy in hoặc máy quét. | EQ-009 Printer 01 · BO-WS-00 hoặc EQ-010 Scanner 01 · BO-WS-02 |
+| Printing & Scanning | Không kết nối được máy in hoặc máy quét. | EQ-009 Printer 01 · BO-WS-00 hoặc EQ-010 Scanner 01 · BO-WS-00 |
 | Meeting & Presentation | Laptop không chia sẻ được màn hình lên TV phòng họp. | EQ-006 TV Display 01 hoặc EQ-007 Screen Sharing Device 01 |
 | Account & Access | Không truy cập được tài khoản hoặc dịch vụ nội bộ. | Có thể bỏ trống |
 | Other | Nhu cầu hỗ trợ IT chưa thuộc nhóm trên. | Có thể bỏ trống |
@@ -124,7 +124,7 @@ flowchart TD
     I --> END((End))
 ```
 
-Ví dụ, khi báo lỗi trình chiếu, nhân viên tìm theo vị trí BO-MR-01 và chọn EQ-006 TV Display 01 hoặc EQ-007 Screen Sharing Device 01. Tương tự, tìm BO-WS-00 để chọn EQ-009 Printer 01 hoặc BO-WS-02 để chọn EQ-010 Scanner 01. Nếu chưa biết thiết bị nào gây ra vấn đề, nhân viên có thể mô tả hiện tượng và để IT xác định khi xử lý.
+Ví dụ, khi báo lỗi trình chiếu, nhân viên tìm theo vị trí BO-MR-01 và chọn EQ-006 TV Display 01 hoặc EQ-007 Screen Sharing Device 01. Tương tự, tìm BO-WS-00 để chọn EQ-009 Printer 01 hoặc EQ-010 Scanner 01. Nếu chưa biết thiết bị nào gây ra vấn đề, nhân viên có thể mô tả hiện tượng và để IT xác định khi xử lý.
 
 ### 5.3 Submission Validation and Safe Retry
 
@@ -269,7 +269,7 @@ Các request dưới đây là dữ liệu minh họa được đưa vào protot
 | IT-1041 | Employee | Laptop cannot connect to Wi-Fi | Network & Connectivity | EQ-004 Laptop 01 | BO-WS-02 | Open | Unclassified |
 | IT-1042 | Guest | Screen sharing not working | Meeting & Presentation | EQ-007 Screen Sharing Device 01 | BO-MR-01 | In Progress | High |
 | IT-1043 | Employee | Shared printer queue is stuck | Printing & Scanning | EQ-009 Printer 01 | BO-WS-00 | Open | Unclassified |
-| IT-1044 | Guest | Scanner cannot save PDF | Printing & Scanning | EQ-010 Scanner 01 | BO-WS-02 | Resolved | Medium |
+| IT-1044 | Guest | Scanner cannot save PDF | Printing & Scanning | EQ-010 Scanner 01 | BO-WS-00 | Resolved | Medium |
 | IT-1045 | Employee | Desktop screen is blank | Hardware & Peripheral | EQ-011 Desktop 02 | BO-WS-01 | In Progress | High |
 | IT-1046 | Employee 2 | Mac mini cannot launch the work app | Software & Application | EQ-001 Mac mini 01 | BO-WS-02 | Resolved | Medium |
 | IT-1047 | Guest | Meeting room TV shows no input | Meeting & Presentation | EQ-006 TV Display 01 | BO-MR-01 | Open | Unclassified |

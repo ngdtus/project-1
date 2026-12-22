@@ -25,7 +25,7 @@ Nguồn: [F-02_Submit_Support_Request.md](../F-02_Submit_Support_Request.md).
 4. Nếu không tìm thấy, nhân viên có thể thay đổi từ khóa để tìm lại hoặc bỏ trống liên kết.
 5. Hệ thống quay lại form, giữ thông tin thiết bị đã chọn nếu có.
 
-**Ví dụ:** Tìm vị trí BO-MR-01 để chọn EQ-006 TV Display 01 hoặc EQ-007 Screen Sharing Device 01. Tìm BO-WS-00 để chọn EQ-009 Printer 01 khi hàng đợi in bị lỗi, hoặc BO-WS-02 để chọn EQ-010 Scanner 01 khi không lưu được PDF. Nếu chưa xác định thiết bị, nhân viên vẫn gửi được yêu cầu bằng cách mô tả sự cố.
+**Ví dụ:** Tìm vị trí BO-MR-01 để chọn EQ-006 TV Display 01 hoặc EQ-007 Screen Sharing Device 01. Tìm BO-WS-00 để chọn EQ-009 Printer 01 khi hàng đợi in bị lỗi hoặc EQ-010 Scanner 01 khi không lưu được PDF. Nếu chưa xác định thiết bị, nhân viên vẫn gửi được yêu cầu bằng cách mô tả sự cố.
 
 ## 3. Sơ đồ 5.3 – Kiểm tra dữ liệu và thử gửi lại an toàn
 

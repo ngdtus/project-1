@@ -44,7 +44,7 @@ Nếu chọn Still Need Support nhưng chưa có nội dung phản hồi, hệ t
 
 Hệ thống lưu quyết định, trạng thái và lịch sử cùng nhau. Nếu thành công, hiển thị kết quả mới và quay lại chi tiết. Nếu thất bại hoặc chưa xác định kết quả, kiểm tra lần gửi trước và cho phép thử lại an toàn.
 
-**Ví dụ:** IT đã hỗ trợ Scanner 01 (EQ-010) tại Table 2 không lưu được PDF và chuyển IT-1044 sang Resolved. Guest dùng mã tra cứu, thử quét và lưu tài liệu. Nếu thành công, chọn Confirm Resolved. Nếu vẫn lỗi lưu PDF, nhập hiện tượng còn gặp; ticket quay về In Progress.
+**Ví dụ:** IT đã hỗ trợ Scanner 01 (EQ-010) tại Shared Equipment không lưu được PDF và chuyển IT-1044 sang Resolved. Guest dùng mã tra cứu, thử quét và lưu tài liệu. Nếu thành công, chọn Confirm Resolved. Nếu vẫn lỗi lưu PDF, nhập hiện tượng còn gặp; ticket quay về In Progress.
 
 ## 3. Sơ đồ 5.3 – Xử lý xác nhận lặp hoặc đã cũ
 

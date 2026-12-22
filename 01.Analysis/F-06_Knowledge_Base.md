@@ -59,7 +59,7 @@ Tập trung hướng dẫn sử dụng thiết bị và khắc phục sự cố 
 | Sử dụng iPad để preview nội dung tại Table 1 | D-21 |
 | Sử dụng Desktop và khắc phục lỗi hiển thị tại Workspace | D-30 |
 | Sử dụng máy in dùng chung giữa hai bàn | D-11 |
-| Quét và lưu tài liệu tại Scanner ở Table 2 | D-13 |
+| Quét và lưu tài liệu tại Scanner dùng chung tại Shared Equipment | D-13 |
 | Kết nối Laptop với TV phòng họp | D-01, D-17 |
 | Chia sẻ và dừng chia sẻ màn hình | D-28 |
 | Khắc phục sự cố màn hình phòng họp không hiển thị | D-17, D-28 |

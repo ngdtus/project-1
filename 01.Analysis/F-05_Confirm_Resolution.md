@@ -239,7 +239,7 @@ flowchart TD
 
 ### 7.4 Business Example
 
-Guest báo Scanner 01 (EQ-010) tại Table 2 (BO-WS-02) không lưu được PDF. Sau khi IT kiểm tra ứng dụng quét và thư mục lưu, ticket IT-1044 chuyển Resolved. Guest nhập mã tra cứu riêng, thử quét lại và chọn Confirm Resolved nếu lưu thành công. Nếu vẫn lỗi khi lưu PDF, chọn Still Need Support và mô tả hiện tượng; ticket quay lại In Progress. Với Employee, ticket IT-1040 về iPad 01 (EQ-003) tại Table 1 được xác nhận tương tự trong My Requests sau khi đăng nhập.
+Guest báo Scanner 01 (EQ-010) tại Shared Equipment (BO-WS-00) không lưu được PDF. Sau khi IT kiểm tra ứng dụng quét và thư mục lưu, ticket IT-1044 chuyển Resolved. Guest nhập mã tra cứu riêng, thử quét lại và chọn Confirm Resolved nếu lưu thành công. Nếu vẫn lỗi khi lưu PDF, chọn Still Need Support và mô tả hiện tượng; ticket quay lại In Progress. Với Employee, ticket IT-1040 về iPad 01 (EQ-003) tại Table 1 được xác nhận tương tự trong My Requests sau khi đăng nhập.
 
 ## 8. Acceptance Criteria
 

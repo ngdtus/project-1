@@ -14,7 +14,7 @@ Nguồn: [F-11_Track_Request_by_Ticket_Code.md](../F-11_Track_Request_by_Ticket_
 6. Nếu mã không khớp, không tồn tại hoặc thuộc ticket Employee, hiển thị cùng thông báo chung để không tiết lộ ticket khác.
 7. Khi mã hợp lệ, hiển thị trạng thái và thông tin của đúng một ticket Guest, trong phạm vi người gửi được phép xem.
 
-**Ví dụ:** Guest tên An báo Scanner 01 (EQ-010) tại Table 2 không lưu được PDF. Trong prototype, An nhập mã demo DEMO-SC4N để xem IT-1044 và thử lại kết quả Resolved. Hệ thống chỉ cấp quyền trên ticket tương ứng với mã, không tra cứu theo tên An.
+**Ví dụ:** Guest tên An báo Scanner 01 (EQ-010) tại Shared Equipment không lưu được PDF. Trong prototype, An nhập mã demo DEMO-SC4N để xem IT-1044 và thử lại kết quả Resolved. Hệ thống chỉ cấp quyền trên ticket tương ứng với mã, không tra cứu theo tên An.
 
 ## 2. Sơ đồ 5.2 – Xem tiến độ và thao tác tiếp theo
 

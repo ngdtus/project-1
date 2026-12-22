@@ -61,8 +61,8 @@ Nguồn danh mục thiết bị, mã loại thiết bị và vị trí: [Device.
 | Location Code | Area | Location | Initial Equipment |
 | --- | --- | --- | --- |
 | BO-WS-01 | Workspace | Table 1 (Right) | 3 Desktop, 2 Laptop, 1 iPad (6 thiết bị). |
-| BO-WS-02 | Workspace | Table 2 (Left) | 5 Desktop, 1 Laptop, 1 Mac mini, 1 Scanner (8 thiết bị). |
-| BO-WS-00 | Workspace | Shared Equipment | EQ-009 Printer 01 (1 thiết bị). |
+| BO-WS-02 | Workspace | Table 2 (Left) | 5 Desktop, 1 Laptop và 1 Mac mini (7 thiết bị). |
+| BO-WS-00 | Workspace | Shared Equipment | EQ-009 Printer 01 và EQ-010 Scanner 01 (2 thiết bị). |
 | BO-MR-01 | Meeting Room | Meeting Room | EQ-006 TV Display 01, EQ-007 Screen Sharing Device 01 (2 thiết bị). |
 | BO-ST-01 | Storage | Storage | Chưa xác định thiết bị IT trên sơ đồ. |
 | BO-CR-01 | Corridor | Corridor | Chưa xác định thiết bị IT trên sơ đồ. |

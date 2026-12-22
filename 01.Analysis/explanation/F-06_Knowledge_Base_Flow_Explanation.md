@@ -13,7 +13,7 @@ Nguồn: [F-06_Knowledge_Base.md](../F-06_Knowledge_Base.md).
 5. Người dùng đọc hướng dẫn và thử thao tác thực tế. Nếu vấn đề được giải quyết, luồng kết thúc.
 6. Nếu vẫn cần hỗ trợ, người dùng có thể tạo ticket: Employee chuyển F-02, Guest chuyển F-10; IT quay về khu vực làm việc của mình.
 
-**Ví dụ:** Nhân viên tìm Printer hoặc Scanner để đọc hướng dẫn sử dụng EQ-009 tại Shared Workspace hoặc EQ-010 tại Table 2. Nếu chưa xử lý được sau khi đọc, mở Quick Support Request và chọn thiết bị tương ứng.
+**Ví dụ:** Nhân viên tìm Printer hoặc Scanner để đọc hướng dẫn sử dụng EQ-009 tại Shared Workspace hoặc EQ-010 tại Shared Equipment. Nếu chưa xử lý được sau khi đọc, mở Quick Support Request và chọn thiết bị tương ứng.
 
 ## 2. Sơ đồ 5.2 – Tạo, chỉnh sửa và công bố bài viết
 

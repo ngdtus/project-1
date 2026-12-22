@@ -10,17 +10,17 @@ Nguồn tham chiếu: [LayoutBO.png](LayoutBO.png).
 
 Sơ đồ Back Office có 4 nhóm khu vực: Workspace, Meeting Room, Storage và Corridor. Workspace nằm phía dưới bên phải, gồm Table 1 ở bên phải, Table 2 ở bên trái và máy in dùng chung ở giữa hai bàn gần tường phía dưới. Meeting Room nằm phía trên bên trái; Storage nằm phía trên bên phải. Cửa sổ nằm phía bên phải Workspace; khu vực cầu thang thông xuống tầng dưới thuộc Corridor.
 
-| Location Code | Area | Location | Thiết bị thể hiện trong sơ đồ |
+| Location Code | Area | Location | Thiết bị theo khu vực quản lý trong prototype |
 | --- | --- | --- | --- |
 | BO-WS-01 | Workspace | Table 1 (Right) | 3 Desktop, 2 Laptop, 1 iPad. |
-| BO-WS-02 | Workspace | Table 2 (Left) | 5 Desktop, 1 Laptop, 1 Mac mini, 1 Scanner. |
-| BO-WS-00 | Workspace | Shared Equipment | 1 Printer giữa hai bàn. |
+| BO-WS-02 | Workspace | Table 2 (Left) | 5 Desktop, 1 Laptop, 1 Mac mini. |
+| BO-WS-00 | Workspace | Shared Equipment | 1 Printer và 1 Scanner dùng chung. |
 | BO-MR-01 | Meeting Room | Meeting Room | 1 TV Display, 1 Screen Sharing Device. |
 | BO-ST-01 | Storage | Storage | Chưa thể hiện thiết bị IT. |
 | BO-CR-01 | Corridor | Corridor | Chưa thể hiện thiết bị IT. |
 | BO-CR-02 | Corridor | Stairs Down | Chưa thể hiện thiết bị IT. |
 
-Bảy mã vị trí được đề xuất theo 4 nhóm khu vực của sơ đồ. Số lượng 17 thiết bị là số biểu tượng nhận diện trên ảnh để tạo dữ liệu mẫu. Desktop được thể hiện bằng biểu tượng màn hình; cần xác minh từng máy/trạm làm việc và mối liên hệ giữa Desktop phía trên bên trái của Table 2 với Mac mini trước khi xác lập hồ sơ tài sản thực tế. Model, serial, người sử dụng, tình trạng và nhu cầu bảo trì cũng cần xác nhận tại văn phòng.
+Bảy mã vị trí được đề xuất theo 4 nhóm khu vực của sơ đồ. Scanner được thể hiện tại Table 2 trên ảnh nguồn, nhưng được bố trí cùng Printer trong Shared Equipment của prototype theo phương án quản lý mới. Số lượng 17 thiết bị là số biểu tượng nhận diện trên ảnh để tạo dữ liệu mẫu. Desktop được thể hiện bằng biểu tượng màn hình; cần xác minh từng máy/trạm làm việc và mối liên hệ giữa Desktop phía trên bên trái của Table 2 với Mac mini trước khi xác lập hồ sơ tài sản thực tế. Model, serial, người sử dụng, tình trạng và nhu cầu bảo trì cũng cần xác nhận tại văn phòng.
 
 ## 2. Device Type Catalog
 
@@ -74,16 +74,16 @@ Dữ liệu mẫu gồm 17 thiết bị được nhận diện trên LayoutBO.pn
 
 | Equipment Code | Device Type ID | Equipment Name | Location Code | Location Note (illustrated) | Map Position ID |
 | --- | --- | --- | --- | --- | --- | --- |
-| EQ-001 | D-02 | Mac mini 01 | BO-WS-02 | Upper section of Table 2, beside Desktop 01. | T2-MAC |
+| EQ-001 | D-02 | Mac mini 01 | BO-WS-02 | Upper section of Table 2, beside Desktop 01. | T2-L1 |
 | EQ-002 | D-30 | Desktop 01 | BO-WS-02 | Upper-left position of Table 2, beside Mac mini 01. | T2-L1 |
-| EQ-003 | D-21 | iPad 01 | BO-WS-01 | Upper section of Table 1. | T1-IPAD |
+| EQ-003 | D-21 | iPad 01 | BO-WS-01 | Upper section of Table 1. | T1-L1 |
 | EQ-004 | D-01 | Laptop 01 | BO-WS-02 | Middle-right position of Table 2. | T2-R2 |
 | EQ-005 | D-01 | Laptop 02 | BO-WS-01 | Upper-left position of Table 1. | T1-L1 |
 | EQ-006 | D-17 | TV Display 01 | BO-MR-01 | Wall-mounted display in the meeting room. | MR-TV |
 | EQ-007 | D-28 | Screen Sharing Device 01 | BO-MR-01 | On the meeting table. | MR-TABLE |
 | EQ-008 | D-01 | Laptop 03 | BO-WS-01 | Lower-right position of Table 1. | T1-R3 |
 | EQ-009 | D-11 | Printer 01 | BO-WS-00 | Between Table 1 and Table 2 near the lower wall. | SH-01 |
-| EQ-010 | D-13 | Scanner 01 | BO-WS-02 | Upper section of Table 2. | T2-SCAN |
+| EQ-010 | D-13 | Scanner 01 | BO-WS-00 | Shared equipment area. | SH-01 |
 | EQ-011 | D-30 | Desktop 02 | BO-WS-01 | Upper-right position of Table 1. | T1-R1 |
 | EQ-012 | D-30 | Desktop 03 | BO-WS-01 | Middle-left position of Table 1. | T1-L2 |
 | EQ-013 | D-30 | Desktop 04 | BO-WS-01 | Lower-left position of Table 1. | T1-L3 |
@@ -96,19 +96,19 @@ Tổng theo loại: 8 Desktop, 3 Laptop, 1 Mac mini, 1 iPad, 1 Printer, 1 Scanne
 
 ### 3.1 Office Map Positions
 
-Office Map mô phỏng 26 vị trí chỉ định trong các khu vực ở sơ đồ. 17 vị trí có thiết bị mẫu, các vị trí còn lại là chỗ trống để thử nghiệm thêm thiết bị. Các vị trí trống trên prototype cần xác nhận số lượng, điều kiện và vị trí thực tế trước khi sử dụng để bố trí thiết bị tại văn phòng.
+Office Map mô phỏng 20 vị trí chỉ định. Mỗi Table có 6 chỗ ngồi, 3 chỗ bên trái và 3 chỗ bên phải. Shared Equipment có một vị trí chung chứa nhiều thiết bị, gồm Printer 01 và Scanner 01. Bộ mẫu 17 thiết bị được đặt tại 14 vị trí; Mac mini 01 và Desktop 01 dùng chung Seat L1 của Table 2, iPad 01 và Laptop 02 dùng chung Seat L1 của Table 1. Các vị trí trống trên prototype cần xác nhận số lượng, điều kiện và vị trí thực tế trước khi sử dụng để bố trí thiết bị tại văn phòng.
 
 | Location Code | Position IDs |
 | --- | --- |
-| BO-WS-01 | T1-IPAD, T1-AUX, T1-L1, T1-R1, T1-L2, T1-R2, T1-L3, T1-R3 |
-| BO-WS-02 | T2-MAC, T2-SCAN, T2-L1, T2-R1, T2-L2, T2-R2, T2-L3, T2-R3, T2-AUX |
-| BO-WS-00 | SH-01, SH-02 |
+| BO-WS-01 | T1-L1, T1-R1, T1-L2, T1-R2, T1-L3, T1-R3 |
+| BO-WS-02 | T2-L1, T2-R1, T2-L2, T2-R2, T2-L3, T2-R3 |
+| BO-WS-00 | SH-01 |
 | BO-MR-01 | MR-TV, MR-TABLE, MR-AUX |
 | BO-ST-01 | ST-01, ST-02 |
 | BO-CR-01 | CR-01 |
 | BO-CR-02 | CR-02 |
 
-Map Position ID là trường tùy chọn và độc lập với Equipment Code. Mỗi vị trí map chỉ liên kết tối đa một thiết bị; IT có thể thay đổi hoặc bỏ liên kết vị trí mà vẫn giữ nguyên tên, mã và lịch sử thiết bị. Thiết bị đã có Location Code nhưng chưa được đặt trên sơ đồ vẫn hiển thị trong danh sách khu vực tương ứng.
+Map Position ID là trường tùy chọn và độc lập với Equipment Code. Một vị trí hoặc chỗ ngồi có thể liên kết nhiều thiết bị, phù hợp khi một nhân viên sử dụng đồng thời Desktop, Laptop, Mac mini hoặc iPad. IT có thể kéo thả thiết bị đến vị trí khác hoặc khu vực khác, hoặc chỉnh sửa/bỏ liên kết vị trí mà vẫn giữ nguyên tên, mã, người sử dụng và lịch sử thiết bị. Thiết bị đã có Location Code nhưng chưa được đặt trên sơ đồ vẫn hiển thị trong danh sách khu vực tương ứng.
 
 ## 4. Support Request Classification
 
@@ -120,7 +120,7 @@ Nhóm yêu cầu được chọn theo vấn đề người dùng cần hỗ tr�
 | Hardware & Peripheral | Desktop 02 (EQ-011) tại Table 1 không hiển thị; Laptop 03 (EQ-008) tại Table 1 ngắt sạc liên tục. |
 | Software & Application | Ứng dụng công việc trên Mac mini 01 (EQ-001) tại Table 2 không khởi chạy; Desktop 08 (EQ-017) cần cập nhật ứng dụng. |
 | Network & Connectivity | Laptop 01 (EQ-004) tại Table 2 thường xuyên mất kết nối Wi-Fi. |
-| Printing & Scanning | Lệnh in bị giữ tại Printer 01 (EQ-009) dùng chung (BO-WS-00); Scanner 01 (EQ-010) tại Table 2 không lưu được PDF. |
+| Printing & Scanning | Lệnh in bị giữ tại Printer 01 (EQ-009) dùng chung (BO-WS-00); Scanner 01 (EQ-010) tại Shared Equipment không lưu được PDF. |
 | Meeting & Presentation | Screen Sharing Device 01 (EQ-007) kết nối nhưng TV Display không hiển thị; TV Display 01 (EQ-006) báo No Signal trong Meeting Room. |
 | Account & Access | Nhân viên tại Table 2 không đăng nhập được dịch vụ nội bộ, có thể gửi ticket mà chưa xác định thiết bị. |
 | Other | Nhân viên cần IT khảo sát nhu cầu bố trí thiết bị tại Workspace, chưa xác định thiết bị liên quan. |
@@ -141,7 +141,7 @@ Với các yêu cầu liên quan đến phần mềm, tài khoản hoặc kết 
 | Should | Hướng dẫn khắc phục lỗi laptop không kết nối Wi-Fi. | D-01, D-22 |
 | Must | Hướng dẫn sử dụng Desktop và khắc phục lỗi hiển thị tại Workspace. | D-30 |
 | Must | Hướng dẫn sử dụng máy in dùng chung và kiểm tra lỗi in. | D-11 |
-| Must | Hướng dẫn quét và lưu tài liệu từ Scanner tại Table 2. | D-13 |
+| Must | Hướng dẫn quét và lưu tài liệu từ Scanner tại Shared Equipment. | D-13 |
 
 ## 6. Equipment Record Information
 
@@ -153,7 +153,7 @@ Với các yêu cầu liên quan đến phần mềm, tài khoản hoặc kết 
 | Assigned User | No | Nhân viên đang sử dụng; để trống đối với thiết bị dùng chung hoặc chưa xác định. |
 | Location | Yes | Mã khu vực sử dụng thiết bị trong văn phòng. |
 | Location Note | No | Mô tả vị trí cụ thể, ví dụ cạnh bàn hoặc máy in dùng chung; có thể thay đổi khi thiết bị di chuyển. |
-| Map Position ID | No | Vị trí chỉ định trong Office Map, thuộc Location Code tương ứng; tối đa một thiết bị mỗi vị trí. |
+| Map Position ID | No | Vị trí chỉ định trong Office Map, thuộc Location Code tương ứng; một vị trí có thể chứa nhiều thiết bị. |
 | Condition | Yes | Tình trạng sử dụng: Unknown, Operational, Issue Reported, Under Repair, hoặc Unavailable. |
 | Maintenance Need | Yes | Unknown, Not Required hoặc Needs Maintenance. |
 | Maintenance Note | Conditional | Lý do cần bảo trì và kết quả sau khi xử lý. |
